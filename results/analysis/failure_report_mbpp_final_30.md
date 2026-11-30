@@ -414,36 +414,49 @@ From `manual_notes_mbpp_final_30.csv` (hand-written after reading the task, the 
 | MBPP/125 | DeepSeek | B | wrong_algorithm | Tracks (zeros - ones) from the start of the string (a prefix) instead of the best substring (Kadane's method), gives 4 instead of 6. Same program in all 3 attempts. Qwen solved it with Kadane's method. |
 | MBPP/407 | DeepSeek | B | task_spec_mismatch | Same as Qwen: correct next-permutation algorithm, returns -1 instead of the False that a hidden test expects. Not stated in the task text. |
 | MBPP/468 | DeepSeek | B | task_spec_mismatch | Same task problem as for Qwen. DeepSeek first gave 45000 (correct for the text), then changed the code after the feedback and got 15000; no version can match the tests while following the text. |
-| MBPP/67 | Qwen | C1 | - | not analysed yet |
-| MBPP/407 | Qwen | C1 | - | not analysed yet |
-| MBPP/468 | Qwen | C1 | - | not analysed yet |
-| MBPP/79 | DeepSeek | C1 | - | not analysed yet |
-| MBPP/105 | DeepSeek | C1 | - | not analysed yet |
-| MBPP/19 | DeepSeek | C1 | - | not analysed yet |
-| MBPP/108 | DeepSeek | C1 | - | not analysed yet |
-| MBPP/129 | DeepSeek | C1 | - | not analysed yet |
-| MBPP/67 | DeepSeek | C1 | - | not analysed yet |
-| MBPP/84 | DeepSeek | C1 | - | not analysed yet |
-| MBPP/125 | DeepSeek | C1 | - | not analysed yet |
-| MBPP/407 | DeepSeek | C1 | - | not analysed yet |
-| MBPP/463 | DeepSeek | C1 | - | not analysed yet |
-| MBPP/468 | DeepSeek | C1 | - | not analysed yet |
-| MBPP/103 | Qwen | C2 | - | not analysed yet |
-| MBPP/407 | Qwen | C2 | - | not analysed yet |
-| MBPP/468 | Qwen | C2 | - | not analysed yet |
-| MBPP/108 | DeepSeek | C2 | - | not analysed yet |
-| MBPP/84 | DeepSeek | C2 | - | not analysed yet |
-| MBPP/103 | DeepSeek | C2 | - | not analysed yet |
-| MBPP/125 | DeepSeek | C2 | - | not analysed yet |
-| MBPP/407 | DeepSeek | C2 | - | not analysed yet |
-| MBPP/468 | DeepSeek | C2 | - | not analysed yet |
+| MBPP/67 | Qwen | C1 | wrong_algorithm | Same as in the first C run: B[i] = sum of all earlier values gives 2^(n-1). That matches test 1 (bell_number(2) = 2), so the agent submitted, but it is wrong for larger n. Qwen solved this in A, B and C2. |
+| MBPP/407 | Qwen | C1 | task_spec_mismatch | Correct algorithm, returns -1 where a hidden test expects False. Passed test 1 and submitted. |
+| MBPP/468 | Qwen | C1 | task_spec_mismatch | Answers the subsequence version (45000); the tests expect the contiguous run (3000). The agent changed the code several times after the failed test and was stopped by repeated_code. |
+| MBPP/79 | DeepSeek | C1 | wrong_function_name | Defines is_length_odd, the test calls word_len. NameError shown by run_tests, the agent saved the same code again. Solved in A, B and C2. |
+| MBPP/105 | DeepSeek | C1 | wrong_function_name | Defines count_true, the test calls count. NameError shown twice, same code saved again. Solved in A, B and C2. |
+| MBPP/19 | DeepSeek | C1 | wrong_function_name | Defines contains_duplicate, the test calls test_duplicate. NameError shown once, then the same code twice. Solved in A, B and C2. |
+| MBPP/108 | DeepSeek | C1 | wrong_function_name | Defines merge_sorted_lists, the test calls merge_sorted_list. It also uses sorted(set(...)), which removes duplicates (the same mistake as in A and B). The agent never ran the tests. |
+| MBPP/129 | DeepSeek | C1 | wrong_function_name | Defines is_magic_square, the test calls magic_square_test. NameError shown once, then the same code twice. Solved in A, B and C2. |
+| MBPP/67 | DeepSeek | C1 | syntax_error_kept | Unclosed bracket ('[' was never closed). check_syntax and run_tests reported it, but the agent kept saving code with the same error. Solved in A, B and C2. |
+| MBPP/84 | DeepSeek | C1 | broken_without_testing | The first code was correct (Newman-Conway: P(P(n-1)) + P(n - P(n-1))). Without running any test the agent kept rewriting it, ending with P(n - P(n-1)), which is wrong. It tried to save a 7th version and was stopped (max_versions_reached). Solved in A and B. |
+| MBPP/125 | DeepSeek | C1 | wrong_algorithm | Takes abs(zeros - ones) over all substrings, so it also counts substrings with more ones (gives 3 instead of 1 on test 2). The agent never ran the tests. |
+| MBPP/407 | DeepSeek | C1 | task_spec_mismatch | Returns the number itself when no bigger number exists (10 -> 10) instead of the False a hidden test expects; it also does not sort the digits after the swap. Passed test 1 and submitted. |
+| MBPP/463 | DeepSeek | C1 | wrong_algorithm | Max-product subarray with a bug: for a negative number it updates max_so_far first and then uses the new value for min_so_far. Gives 16 instead of 112. The agent never ran the tests. Solved in A, B and C2. |
+| MBPP/468 | DeepSeek | C1 | task_spec_mismatch | Subsequence in the text, contiguous run in the tests. The agent saved 6 different versions without passing test 1 and was stopped when it tried a 7th (max_versions_reached). |
+| MBPP/103 | Qwen | C2 | wrong_edge_case | A's code (wrong base case, gives 8 instead of 4). run_tests showed the error twice; the agent saved the same program again and was stopped (repeated_code). Same result as in B. (C1, with its own first code, solved this task.) |
+| MBPP/407 | Qwen | C2 | task_spec_mismatch | A's code passes test 1 (returns -1 where a hidden test expects False), so the agent submitted it. |
+| MBPP/468 | Qwen | C2 | task_spec_mismatch | The agent tried 5 versions (45000, 5400000, 360, ...), none matches the contiguous-run tests, then submitted. |
+| MBPP/108 | DeepSeek | C2 | wrong_algorithm | A's code: sorted(set(...)) removes duplicates. The agent never ran the tests, saved the same code twice and was stopped (repeated_code). |
+| MBPP/84 | DeepSeek | C2 | broken_without_testing | A's code was correct. Without running any test the agent changed P(P(n-1)) to P(n - P(n-1)), which never ends (RecursionError), and saved that twice more. This is the one task where the agent made a correct first code wrong. |
+| MBPP/103 | DeepSeek | C2 | wrong_edge_case | A's code (extra wrong special case for m == 1, gives 2 instead of 4). run_tests showed the error; the agent saved the same code twice and was stopped. Same result as in A and B. |
+| MBPP/125 | DeepSeek | C2 | wrong_algorithm | A's code (prefix instead of the best substring). The agent never ran the tests and saved the same code twice. |
+| MBPP/407 | DeepSeek | C2 | task_spec_mismatch | A's code returns -1 instead of the False a hidden test expects. The agent rewrote it once without testing, then saved the same code twice. |
+| MBPP/468 | DeepSeek | C2 | task_spec_mismatch | Subsequence in the text, contiguous run in the tests. The agent changed the code 3 times without running the tests and was stopped by repeated_code. |
 
 | Model | Strategy | cause | tasks |
 |---|---|---|---|
 | DeepSeek | B | task_spec_mismatch | 2 |
 | DeepSeek | B | wrong_algorithm | 2 |
 | DeepSeek | B | wrong_edge_case | 1 |
+| DeepSeek | C1 | broken_without_testing | 1 |
+| DeepSeek | C1 | syntax_error_kept | 1 |
+| DeepSeek | C1 | task_spec_mismatch | 2 |
+| DeepSeek | C1 | wrong_algorithm | 2 |
+| DeepSeek | C1 | wrong_function_name | 5 |
+| DeepSeek | C2 | broken_without_testing | 1 |
+| DeepSeek | C2 | task_spec_mismatch | 2 |
+| DeepSeek | C2 | wrong_algorithm | 2 |
+| DeepSeek | C2 | wrong_edge_case | 1 |
 | Qwen | B | task_spec_mismatch | 2 |
 | Qwen | B | wrong_edge_case | 1 |
+| Qwen | C1 | task_spec_mismatch | 2 |
+| Qwen | C1 | wrong_algorithm | 1 |
+| Qwen | C2 | task_spec_mismatch | 2 |
+| Qwen | C2 | wrong_edge_case | 1 |
 
-task_spec_mismatch = the hidden tests require something the task text does not say; wrong_algorithm = the method does not solve the task; wrong_edge_case = right method, wrong base or special case; wrong_function_name = the code does not define the function the test calls; syntax_error_kept = the code has a syntax error the model did not fix; incomplete_code = the code is missing a part (e.g. no return).
+task_spec_mismatch = the hidden tests require something the task text does not say; wrong_algorithm = the method does not solve the task; wrong_edge_case = right method, wrong base or special case; wrong_function_name = the code does not define the function the test calls; syntax_error_kept = the code has a syntax error the model did not fix; incomplete_code = the code is missing a part (e.g. no return); broken_without_testing = the first code was correct, the agent changed it without running the tests and made it wrong.

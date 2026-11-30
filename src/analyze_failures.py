@@ -413,7 +413,8 @@ if notes:
            "wrong_algorithm = the method does not solve the task; wrong_edge_case = right method, wrong base or "
            "special case; wrong_function_name = the code does not define the function the test calls; "
            "syntax_error_kept = the code has a syntax error the model did not fix; incomplete_code = the code is "
-           "missing a part (e.g. no return)."]
+           "missing a part (e.g. no return); broken_without_testing = the first code was correct, the agent changed it "
+           "without running the tests and made it wrong."]
 
 (OUT / f"failure_report_{D}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 with open(OUT / f"failures_{D}.csv", "w", newline="", encoding="utf-8") as fh:

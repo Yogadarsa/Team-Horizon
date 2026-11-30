@@ -352,7 +352,10 @@ and the model returned the same code again.
   by the example in the system message.
 * C's results for DeepSeek change for single tasks when the prompt changes a little (section 8), so results for
   single tasks should not be read too much into. Repeating the runs with a few prompt versions would show how large
-  this effect is.
+  this effect is. Another example: adding the sentence about the 6-version limit to the system message changed one
+  DeepSeek task in C1 (MBPP/84: solved in the first C run, not solved in C1).
+* C2 starts from A's first code, and this was checked: its first code gives the same result as A on 30/30 tasks
+  for both models.
 * C's `repeated_code` stop is a practical rule, not a proof as in B (section 8).
 * The current 30 tasks are the development set: the agent rules were tried out on them. Following the professor's
   advice, the main evaluation will use new tasks (MBPP+, about 30 per difficulty level) that were not used to develop
