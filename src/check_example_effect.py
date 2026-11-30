@@ -2,8 +2,9 @@
 """
 Does the write_code example in C's system message change how the model names its function?
 
-Compares the normal C run (example: def add(a, b)) with the run that uses a placeholder example
-(no real function, --example placeholder, saved in results/ablation_example/). For each model:
+Compares the first C run (example: def add(a, b), before the 6-version limit was added, now in
+results/archive_c_before_version_limit/) with the run that uses a placeholder example (no real function,
+--example placeholder, saved in results/ablation_example/). For each model:
 solved tasks, first code correct, how often the saved code does not define the function from the
 test (wrong function name), format errors, and the tasks that changed.
 
@@ -40,7 +41,7 @@ def wrong_name(log, fn):
 
 print(f"{'Model':<10}{'Example':<13}{'Solved':>8}{'First code ok':>15}{'Tasks w. wrong name':>21}"
       f"{'Codes w. wrong name':>21}{'Format errors':>15}")
-for normal in sorted(glob.glob(f"results/agent_s24_*_mbpp_{DATA}.csv")):
+for normal in sorted(glob.glob(f"results/archive_c_before_version_limit/agent_s24_*_mbpp_{DATA}.csv")):
     label = Path(normal).stem[len("agent_s24_"):]
     other = f"results/ablation_example/agent_s24_ex-placeholder_{label}.csv"
     if not Path(other).exists():

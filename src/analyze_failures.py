@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-Failure report for A, B and C (no model needed).
+Failure report for A, B, C1 and C2 (no model needed).
 
-Reads the runs of one data file (A = oneshot_*, B = feedback_r*, C = agent_s*, C is optional) and writes to
+Reads the runs of one data file (A = oneshot_*, B = feedback_r*, C1 = agent_c1_*, C2 = agent_c2_*; the C runs
+are optional, and older C runs without the version limit, agent_s*, are shown as "C") and writes to
 results/analysis/:
     failure_report_<data>.md   comparison tables + every failed task with its history
     failures_<data>.csv        one row per failed task (B and C)
@@ -13,6 +14,10 @@ Our notes on why each task failed go in results/analysis/manual_notes_<data>.csv
 Categories for tasks still wrong at the end:
     passes_visible_fails_hidden  passes test 1 but fails the hidden tests
     never_tested                 C only: the agent never ran its code (no run_tests / check_syntax)
+
+Statistics: solve rate with a 95% Wilson interval; for every pair of strategies the exact McNemar test and
+the difference in solve rate (effect size) with a 95% Newcombe interval for paired data. The tables are also
+given without the two tasks whose tests don't match their description (FLAWED).
     feedback_ignored             the model kept returning the same program after the feedback
     changed_but_still_wrong      the code changed but never passed test 1
 
@@ -41,6 +46,8 @@ R, D = Path(a.results), a.data
 OUT = R / "analysis"
 OUT.mkdir(parents=True, exist_ok=True)
 ORDER = {"Easy": 0, "Medium": 1, "Hard": 2}
+FLAWED = {"MBPP/407", "MBPP/468"}  # tests don't match the task text (see manual_notes)
+Z = 1.959964  # 95%
 
 TESTS = {}
 for f in glob.glob("Dataset/mbpp_*.jsonl"):
@@ -86,7 +93,7 @@ def ambiguous(strategy, logs):
     """Answers with several different candidate code blocks (A/B re-checked with the rule, C from its log)."""
     n = 0
     for t, g in logs.items():
-        if strategy == "C":
+        if strategy.startswith("C"):
             n += sum(bool(s.get("extraction") and s["extraction"].get("ambiguous")) for s in g["steps"])
             continue
         fn = base.called_function(TESTS[t]) if t in TESTS else None
@@ -102,6 +109,37 @@ def first_ok(strategy, r):
     return r["first_status" if strategy == "B" else "first_code_status"] == "passed"
 
 
+def wilson(k, n):
+    """95% Wilson interval for k successes out of n."""
+    if not n:
+        return 0.0, 0.0
+    p = k / n
+    c = (p + Z * Z / (2 * n)) / (1 + Z * Z / n)
+    h = Z * ((p * (1 - p) / n + Z * Z / (4 * n * n)) ** 0.5) / (1 + Z * Z / n)
+    return max(0.0, c - h), min(1.0, c + h)
+
+
+def paired_diff(x, y):
+    """Difference in solve rate (second - first) on the same tasks, with the 95% Newcombe interval for paired
+    proportions (Newcombe 1998, method 10)."""
+    ts = list(x)
+    n = len(ts)
+    a = sum(1 for t in ts if x[t] and y[t])
+    b = sum(1 for t in ts if x[t] and not y[t])
+    c = sum(1 for t in ts if not x[t] and y[t])
+    d = n - a - b - c
+    p1, p2 = (a + b) / n, (a + c) / n
+    l1, u1 = wilson(a + b, n)
+    l2, u2 = wilson(a + c, n)
+    num = a * d - b * c
+    den = ((a + b) * (c + d) * (a + c) * (b + d)) ** 0.5
+    phi = 0.0 if not den else (max(num - n / 2, 0) if num > 0 else num) / den
+    diff = p2 - p1
+    lo = diff - ((p2 - l2) ** 2 - 2 * phi * (p2 - l2) * (u1 - p1) + (u1 - p1) ** 2) ** 0.5
+    hi = diff + ((u2 - p2) ** 2 - 2 * phi * (u2 - p2) * (p1 - l1) + (p1 - l1) ** 2) ** 0.5
+    return diff, max(-1.0, lo), min(1.0, hi)
+
+
 def mcnemar(x, y):
     """Exact McNemar test on paired results (same tasks). Returns (only x solved, only y solved, p)."""
     b = sum(1 for t in x if x[t] and not y[t])
@@ -111,20 +149,30 @@ def mcnemar(x, y):
     return b, c, round(p, 3)
 
 
-# ---- find runs per model: A, B (feedback_r* preferred), C (agent_s*, optional)
+# ---- find runs per model: A, B (feedback_r* preferred), C1/C2 (agent_c1_*, agent_c2_*), older C (agent_s*)
 runs = {}
 for f in sorted(glob.glob(str(R / f"oneshot_*_mbpp_{D}.csv"))):
     label = Path(f).stem[len("oneshot_"):-len(f"_mbpp_{D}")]
     bs = sorted(glob.glob(str(R / f"feedback_r*_{label}_mbpp_{D}.csv"))) or \
         sorted(glob.glob(str(R / f"feedback_it*_{label}_mbpp_{D}.csv")))
-    cs = sorted(glob.glob(str(R / f"agent_s*_{label}_mbpp_{D}.csv")))
-    if bs:
-        runs[short_model(label)] = {"A": f[:-4], "B": bs[-1][:-4], **({"C": cs[-1][:-4]} if cs else {})}
+    if not bs:
+        continue
+    st = {"A": f[:-4], "B": bs[-1][:-4]}
+    for key, pat in (("C1", "agent_c1_*"), ("C2", "agent_c2_*")):
+        cs = sorted(glob.glob(str(R / f"{pat}_{label}_mbpp_{D}.csv")))
+        if cs:
+            st[key] = cs[-1][:-4]
+    if "C1" not in st:
+        cs = sorted(glob.glob(str(R / f"agent_s*_{label}_mbpp_{D}.csv")))
+        if cs:
+            st["C"] = cs[-1][:-4]
+    runs[short_model(label)] = st
 if not runs:
     raise SystemExit(f"No A/B runs found for {D} in {R}")
 
 data = {m: {s: read(stem) for s, stem in st.items()} for m, st in runs.items()}
-strategies = [s for s in "ABC" if all(s in d for d in data.values())]
+strategies = [s for s in ("A", "B", "C", "C1", "C2") if all(s in d for d in data.values())]
+agents = [s for s in strategies if s.startswith("C")]
 title = " and ".join([", ".join(strategies[:-1]), strategies[-1]]) if len(strategies) > 1 else strategies[0]
 md = [f"# Failure analysis: Strategy {title} on {D}", "",
       "Generated by `src/analyze_failures.py` from the saved runs (no LLM). Files used:", ""]
@@ -137,38 +185,73 @@ solved = {(m, s): {t: data[m][s][0][t]["solved"] == "1" for t in tids} for m in 
 
 # ---- 1. overview
 md += ["", "## 1. Overview", "",
-       "| Model | Strategy | Solved | First code wrong | Repaired | Still wrong | Avg LLM calls | "
-       "Avg input tokens | Avg output tokens | Ambiguous extractions |",
-       "|---|---|---|---|---|---|---|---|---|---|"]
+       "| Model | Strategy | Solved | 95% CI | First code wrong | Repaired | Still wrong | Broken by later steps | "
+       "Avg LLM calls | Avg input tokens | Avg output tokens | Avg gen. time (s) | Ambiguous extractions |",
+       "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
 for m in data:
     for s in strategies:
         rows, logs = data[m][s]
         n = len(rows)
+        k = sum(int(r["solved"]) for r in rows.values())
+        lo, hi = wilson(k, n)
         bad = [r for r in rows.values() if not first_ok(s, r)]
         rep = sum(int(r["solved"]) for r in bad)
-        avg = lambda k: sum(int(r[k]) for r in rows.values()) / n
-        md += [f"| {m} | {s} | {pct(sum(int(r['solved']) for r in rows.values()), n)} | {len(bad)} | "
-               f"{'-' if s == 'A' else rep} | {len(bad) - rep} | {avg('llm_calls'):.2f} | {avg('input_tokens'):.0f} | "
-               f"{avg('output_tokens'):.0f} | {ambiguous(s, logs)} |"]
-md += ["", "First code wrong = the first code (A: the answer; B: attempt 1; C: the first code the agent saved) fails "
-       "on all tests. B's attempt 1 uses the same prompt as A, so it should match A:"]
+        broken = sum(1 for r in rows.values() if first_ok(s, r) and r["solved"] != "1")
+        avg = lambda key: sum(float(r[key]) for r in rows.values()) / n
+        md += [f"| {m} | {s} | {pct(k, n)} | {100 * lo:.0f}-{100 * hi:.0f}% | {len(bad)} | "
+               f"{'-' if s == 'A' else rep} | {len(bad) - rep} | {'-' if s == 'A' else broken} | "
+               f"{avg('llm_calls'):.2f} | {avg('input_tokens'):.0f} | {avg('output_tokens'):.0f} | "
+               f"{avg('gen_time_s'):.1f} | {ambiguous(s, logs)} |"]
+md += ["", "First code wrong = the first code (A: the answer; B: attempt 1; C: the first code the agent saved; "
+       "C2: A's code) fails on all tests. Repaired = first code wrong, final code right. Broken by later steps = "
+       "first code right, final code wrong. Times depend on the server load; tokens and LLM calls are the main "
+       "cost numbers. B's attempt 1 and C2's first code use the same prompt as A, so they should match A:"]
 for m in data:
-    ra, rb = data[m]["A"][0], data[m]["B"][0]
-    diff = [t for t in ra if (ra[t]["status"] == "passed") != (rb[t]["first_status"] == "passed")]
-    md += [f"* {m}: A = B attempt 1 on {len(ra) - len(diff)}/{len(ra)} tasks" + (f" (different: {', '.join(diff)})" if diff else "")]
-if "C" in strategies:
-    md += ["", "C uses its own system prompt (the agent rules), so its first code can differ from A's."]
+    ra = data[m]["A"][0]
+    for s, key in (("B", "first_status"), ("C2", "first_code_status")):
+        if s not in data[m]:
+            continue
+        rs = data[m][s][0]
+        diff = [t for t in ra if (ra[t]["status"] == "passed") != (rs[t][key] == "passed")]
+        md += [f"* {m}: A = {s} first code on {len(ra) - len(diff)}/{len(ra)} tasks"
+               + (f" (different: {', '.join(diff)})" if diff else "")]
+if "C" in strategies or "C1" in strategies:
+    md += ["", "C/C1 uses its own system prompt (the agent rules), so its first code can differ from A's."]
 
 # ---- 2. paired comparison
-md += ["", "## 2. Strategies compared on the same tasks (exact McNemar test)", "",
-       "| Model | Comparison | Solved only by the first | Solved only by the second | p-value |", "|---|---|---|---|---|"]
+def paired_table(task_ids, header):
+    out = ["", header, "",
+           "| Model | Comparison | Solved only by the first | Solved only by the second | Difference (second - first) "
+           "| 95% CI | McNemar p |", "|---|---|---|---|---|---|---|"]
+    for m in data:
+        for i, s1 in enumerate(strategies):
+            for s2 in strategies[i + 1:]:
+                x = {t: solved[(m, s1)][t] for t in task_ids}
+                y = {t: solved[(m, s2)][t] for t in task_ids}
+                b, c, p = mcnemar(x, y)
+                d, lo, hi = paired_diff(x, y)
+                out += [f"| {m} | {s1} vs {s2} | {b} | {c} | {100 * d:+.1f} pp | {100 * lo:+.1f} to {100 * hi:+.1f} pp "
+                        f"| {p} |"]
+    return out
+
+
+md += paired_table(tids, "## 2. Strategies compared on the same tasks")
+md += ["", "Only the tasks where the two strategies disagree count for McNemar. The difference in solve rate "
+       "(percentage points) is the effect size; its 95% interval uses Newcombe's method for paired data. "
+       "p < 0.05, or an interval that does not include 0, would mean the difference is unlikely to be chance."]
+
+# ---- 2b. without the flawed tasks
+kept = [t for t in tids if t not in FLAWED]
+md += ["", f"## 2b. Without the two flawed tasks ({', '.join(sorted(FLAWED))})", "",
+       "Their tests don't match the task description, so no model can solve them by following the text "
+       "(see the manual analysis). Same tables on the other tasks:", "",
+       "| Model | Strategy | Solved | 95% CI |", "|---|---|---|---|"]
 for m in data:
-    for i, s1 in enumerate(strategies):
-        for s2 in strategies[i + 1:]:
-            b, c, p = mcnemar(solved[(m, s1)], solved[(m, s2)])
-            md += [f"| {m} | {s1} vs {s2} | {b} | {c} | {p} |"]
-md += ["", "Only the tasks where the two strategies disagree count. p < 0.05 would mean the difference is unlikely "
-       "to be chance; with 30 tasks a difference of a few tasks is not enough."]
+    for s in strategies:
+        k = sum(solved[(m, s)][t] for t in kept)
+        lo, hi = wilson(k, len(kept))
+        md += [f"| {m} | {s} | {pct(k, len(kept))} | {100 * lo:.0f}-{100 * hi:.0f}% |"]
+md += paired_table(kept, "Paired comparison without the flawed tasks:")
 
 # ---- 3. by difficulty
 levels = sorted({data[m]["A"][0][t]["difficulty"] for m in data for t in tids}, key=lambda x: ORDER.get(x, 9))
@@ -207,18 +290,23 @@ for m in data:
             md += [f"| {m} | {s} | {k} | {len(v)} | {sum(int(r['solved']) for r in v)} |"]
 
 # ---- 6. C behaviour
-if "C" in strategies:
+if agents:
     md += ["", "## 6. C: how the agent behaved", "",
-           "| Model | Avg steps | write_code | check_syntax | run_tests | read_code | Submitted after a test | "
-           "Format errors | Replies cut after the 1st action | Code under another action |",
-           "|---|---|---|---|---|---|---|---|---|---|"]
+           "| Model | Strategy | Avg steps | Code versions | write_code | check_syntax | run_tests | read_code | "
+           "Submitted after a test | Format errors | Replies cut after the 1st action | Code under another action |",
+           "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for m in data:
-        rows = list(data[m]["C"][0].values())
-        tot = lambda k: sum(int(r.get(k) or 0) for r in rows)
-        subm = sum(r["stop_reason"] == "submitted" for r in rows)
-        md += [f"| {m} | {tot('steps') / len(rows):.1f} | {tot('n_write_code')} | {tot('n_check_syntax')} | "
-               f"{tot('n_run_tests')} | {tot('n_read_code')} | {tot('tested_before_submit')} of {subm} | "
-               f"{tot('format_errors')} | {tot('multi_action_replies')} | {tot('code_ignored')} |"]
+        for s in agents:
+            rows = list(data[m][s][0].values())
+            tot = lambda k: sum(int(r.get(k) or 0) for r in rows)
+            subm = sum(r["stop_reason"] == "submitted" for r in rows)
+            vers = tot("code_versions") if "code_versions" in rows[0] else tot("n_write_code")
+            md += [f"| {m} | {s} | {tot('steps') / len(rows):.1f} | {vers} | {tot('n_write_code')} | "
+                   f"{tot('n_check_syntax')} | {tot('n_run_tests')} | {tot('n_read_code')} | "
+                   f"{tot('tested_before_submit')} of {subm} | {tot('format_errors')} | "
+                   f"{tot('multi_action_replies')} | {tot('code_ignored')} |"]
+    md += ["", "In C2 the first code version comes from A's prompt, so write_code counts only the agent's own "
+           "versions."]
 
 # ---- 7. task matrix
 md += ["", "## 7. Every task (S = solved, x = not solved)", "",
@@ -262,17 +350,19 @@ for m in data:
                f"* final error on all tests: `{(r['error'] or '').strip()[:160]}`", ""]
         add_fail(m, "B", t, cat, r, r["llm_calls"], codes, hist, {})
 
-if "C" in strategies:
-    md += ["## 9. Tasks still wrong after C, with the agent's steps", ""]
+for sc_ in agents:
+    md += [f"## 9{'' if sc_ == agents[0] else chr(ord('a') + agents.index(sc_))}. Tasks still wrong after {sc_}, "
+           "with the agent's steps", ""]
     for m in data:
         md += [f"### {m}", ""]
-        rc, lc = data[m]["C"]
+        rc, lc = data[m][sc_]
         for t in tids:
             r = rc[t]
             if r["solved"] == "1":
                 continue
             steps = lc[t]["steps"]
-            codes = len({same_program(s_["code"]) for s_ in steps if s_["action"] == "write_code" and s_["code"]})
+            codes = len({same_program(s_["code"]) for s_ in steps
+                         if s_["action"] in ("write_code", "start_code_from_A") and s_["code"]})
             tested = int(r["n_run_tests"]) + int(r["n_check_syntax"]) > 0
             cat = ("passes_visible_fails_hidden" if int(r["final_dev_passed"]) else
                    "never_tested" if not tested else
@@ -280,13 +370,13 @@ if "C" in strategies:
             acts = " ".join(s_["action"] or "?" for s_ in steps)
             seen = [s_["observation"].split("\n")[0] for s_ in steps if s_["action"] in ("run_tests", "check_syntax")]
             hist = " -> ".join(feedback_kind(o if o.startswith("FAILED") or "Error" in o else "") for o in seen) or "-"
-            md += [f"**{t}** ({r['difficulty']}): {cat}. A: {data[m]['A'][0][t]['status']}. C: first code "
+            md += [f"**{t}** ({r['difficulty']}): {cat}. A: {data[m]['A'][0][t]['status']}. {sc_}: first code "
                    f"{r['first_code_status']} -> {r['status']}, {r['steps']} steps, {codes} different program(s), "
                    f"stop: {r['stop_reason']}", "",
                    f"* actions: {acts}",
                    f"* test / syntax results the agent saw: {hist}",
                    f"* final error on all tests: `{(r['error'] or '').strip()[:160]}`", ""]
-            add_fail(m, "C", t, cat, r, r["llm_calls"], codes, hist, {})
+            add_fail(m, sc_, t, cat, r, r["llm_calls"], codes, hist, {})
 
 # ---- manual notes
 notes_file = OUT / f"manual_notes_{D}.csv"

@@ -106,12 +106,18 @@ if c_files:
             g = json.loads(line)
             fn = tasks[g["task_id"]]["func_name"]
             for st in g["steps"]:
+                c_total += 1
+                if st["action"] == "start_code_from_A":  # C2: A's answer, checked with A's rule
+                    code, ext = base.extract_code_info(st["raw_output"], fn)
+                    c_cases["start_from_A_" + ext["case"]] += 1
+                    if base.remove_model_tests(code) != st["code"]:
+                        c_bad.append(f"{run} {g['task_id']} step 0 (A's code)")
+                    continue
                 reply, _ = sc.first_action(st["raw_output"])
                 action, code, fmt, ext = sc.parse_action(reply, fn)
-                c_total += 1
                 if action != st["action"]:
                     c_bad.append(f"{run} {g['task_id']} step {st['step']} (action)")
-                if action == "write_code":
+                if action == "write_code" and st["code"] is not None:  # None = refused (version limit)
                     c_cases[ext["case"]] += 1
                     if base.remove_model_tests(code) != st["code"]:
                         c_bad.append(f"{run} {g['task_id']} step {st['step']} (code)")
