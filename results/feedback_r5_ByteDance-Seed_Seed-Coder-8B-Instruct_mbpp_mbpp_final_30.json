@@ -1,0 +1,204 @@
+{
+  "strategy": "B_feedback",
+  "model": "ByteDance-Seed/Seed-Coder-8B-Instruct",
+  "tasks": 30,
+  "solved": 25,
+  "solve_rate": 0.8333,
+  "total_llm_calls": 34,
+  "total_repair_calls": 4,
+  "avg_llm_calls": 1.133,
+  "total_gen_time_s": 125.072,
+  "total_initial_gen_time_s": 92.642,
+  "total_repair_gen_time_s": 32.429,
+  "total_eval_exec_time_s": 1.95,
+  "total_feedback_exec_time_s": 2.21,
+  "total_exec_time_s": 4.146,
+  "avg_exec_time_s": 0.138,
+  "total_input_tokens": 3763,
+  "total_output_tokens": 4700,
+  "initial_input_tokens": 2799,
+  "initial_output_tokens": 3480,
+  "repair_input_tokens": 964,
+  "repair_output_tokens": 1220,
+  "tokens_per_solved_task": 338.5,
+  "ambiguous_extractions": 0,
+  "status_counts": {
+    "passed": 25,
+    "test_failure": 5
+  },
+  "by_difficulty": {
+    "Easy": {
+      "tasks": 10,
+      "solved": 10,
+      "solve_rate": 1.0,
+      "total_llm_calls": 10,
+      "total_repair_calls": 0,
+      "avg_llm_calls": 1.0,
+      "total_gen_time_s": 13.284,
+      "total_initial_gen_time_s": 13.284,
+      "total_repair_gen_time_s": 0,
+      "total_eval_exec_time_s": 0.65,
+      "total_feedback_exec_time_s": 0.65,
+      "total_exec_time_s": 1.295,
+      "avg_exec_time_s": 0.13,
+      "total_input_tokens": 748,
+      "total_output_tokens": 478,
+      "initial_input_tokens": 748,
+      "initial_output_tokens": 478,
+      "repair_input_tokens": 0,
+      "repair_output_tokens": 0,
+      "tokens_per_solved_task": 122.6,
+      "ambiguous_extractions": 0,
+      "status_counts": {
+        "passed": 10
+      }
+    },
+    "Medium": {
+      "tasks": 10,
+      "solved": 10,
+      "solve_rate": 1.0,
+      "total_llm_calls": 10,
+      "total_repair_calls": 0,
+      "avg_llm_calls": 1.0,
+      "total_gen_time_s": 35.37,
+      "total_initial_gen_time_s": 35.37,
+      "total_repair_gen_time_s": 0,
+      "total_eval_exec_time_s": 0.65,
+      "total_feedback_exec_time_s": 0.65,
+      "total_exec_time_s": 1.298,
+      "avg_exec_time_s": 0.13,
+      "total_input_tokens": 1213,
+      "total_output_tokens": 1340,
+      "initial_input_tokens": 1213,
+      "initial_output_tokens": 1340,
+      "repair_input_tokens": 0,
+      "repair_output_tokens": 0,
+      "tokens_per_solved_task": 255.3,
+      "ambiguous_extractions": 0,
+      "status_counts": {
+        "passed": 10
+      }
+    },
+    "Hard": {
+      "tasks": 10,
+      "solved": 5,
+      "solve_rate": 0.5,
+      "total_llm_calls": 14,
+      "total_repair_calls": 4,
+      "avg_llm_calls": 1.4,
+      "total_gen_time_s": 76.418,
+      "total_initial_gen_time_s": 43.988,
+      "total_repair_gen_time_s": 32.429,
+      "total_eval_exec_time_s": 0.65,
+      "total_feedback_exec_time_s": 0.91,
+      "total_exec_time_s": 1.553,
+      "avg_exec_time_s": 0.155,
+      "total_input_tokens": 1802,
+      "total_output_tokens": 2882,
+      "initial_input_tokens": 838,
+      "initial_output_tokens": 1662,
+      "repair_input_tokens": 964,
+      "repair_output_tokens": 1220,
+      "tokens_per_solved_task": 936.8,
+      "ambiguous_extractions": 0,
+      "status_counts": {
+        "passed": 5,
+        "test_failure": 5
+      }
+    }
+  },
+  "settings": {
+    "model": "ByteDance-Seed/Seed-Coder-8B-Instruct",
+    "max_new_tokens": 512,
+    "decoding": "greedy",
+    "timeout_s": 10,
+    "mem_limit_mb": 1024,
+    "quant": "none",
+    "remote_code": false,
+    "max_repairs": 5,
+    "max_llm_calls": 6,
+    "stop_rules": "dev_test_passed, max_repairs_reached, repeated_code (same code + same error as before)",
+    "feedback": "compiler + dev test (test 1, shown in prompt)",
+    "final_tests": "all 3 tests",
+    "data": "Dataset/mbpp_final_30.jsonl",
+    "code_extraction": "Python code blocks that define the function called in the visible test; one or identical -> that block, several different -> the last one (flagged ambiguous); model's own top-level test code removed",
+    "environment": {
+      "python": "3.13.14",
+      "host": "jupyter-ilkrza-ktu-lt---70392703",
+      "code_execution": "namespaces: net+pid; audit hook: reads only in the temp folder and Python's own folders, writes/deletes only in the temp folder, project folder (dataset, results) and private config never readable, no new processes, no sockets, no ctypes; limits: time, CPU, memory, file size, output size",
+      "cuda_visible_devices": "1",
+      "torch": "2.11.0+cu128",
+      "transformers": "5.20.2",
+      "bitsandbytes": null,
+      "accelerate": "1.15.0",
+      "gpus": [
+        "NVIDIA A100-PCIE-40GB"
+      ],
+      "cuda": "12.8",
+      "model_revision": "1c5af72afa21c22c9272a0b60a3a404195e88fcd",
+      "model_class": "LlamaForCausalLM",
+      "dtype": "torch.bfloat16",
+      "device_map": ""
+    }
+  },
+  "final_success_rate": 0.8333,
+  "first_attempt_solve_rate": 0.8333,
+  "fixed_by_repair": 0,
+  "stop_reason_counts": {
+    "dev_test_passed": 26,
+    "repeated_code": 4
+  },
+  "dev_passed_but_hidden_failed": 1,
+  "first_status_counts": {
+    "passed": 25,
+    "test_failure": 5
+  },
+  "repair_summary": {
+    "tasks": 30,
+    "initially_correct": 25,
+    "initially_failed": 5,
+    "repaired": 0,
+    "still_failed": 5,
+    "broken_by_repair": 0,
+    "repair_success_rate": 0.0,
+    "repair_calls": 4
+  },
+  "repair_by_difficulty": {
+    "Easy": {
+      "tasks": 10,
+      "initially_correct": 10,
+      "initially_failed": 0,
+      "repaired": 0,
+      "still_failed": 0,
+      "broken_by_repair": 0,
+      "repair_success_rate": null,
+      "repair_calls": 0
+    },
+    "Medium": {
+      "tasks": 10,
+      "initially_correct": 10,
+      "initially_failed": 0,
+      "repaired": 0,
+      "still_failed": 0,
+      "broken_by_repair": 0,
+      "repair_success_rate": null,
+      "repair_calls": 0
+    },
+    "Hard": {
+      "tasks": 10,
+      "initially_correct": 5,
+      "initially_failed": 5,
+      "repaired": 0,
+      "still_failed": 5,
+      "broken_by_repair": 0,
+      "repair_success_rate": 0.0,
+      "repair_calls": 4
+    }
+  },
+  "repair_by_first_error": {
+    "test_failure": {
+      "tasks": 5,
+      "repaired": 0
+    }
+  }
+}

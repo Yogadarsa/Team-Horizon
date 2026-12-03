@@ -67,7 +67,10 @@ def read(stem):
 
 
 def short_model(label):
-    return "Qwen" if "Qwen" in label else "DeepSeek" if "DeepSeek" in label else label.split("/")[-1]
+    for key, name in (("Qwen", "Qwen"), ("DeepSeek", "DeepSeek"), ("Seed-Coder", "Seed-Coder")):
+        if key in label:
+            return name
+    return label.split("/")[-1]
 
 
 def pct(x, n):
