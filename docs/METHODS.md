@@ -160,6 +160,10 @@ the hook is killed together with the run (PID namespace).
 
 After the changes we ran the final evaluation of all saved solutions again inside the sandbox
 (`src/reevaluate_sandbox.py`) and got the same result for 280 of 280, so the changes don't affect earlier results.
+The same script also runs every visible-test check of B and C again, the feedback the model saw during the run.
+With the Seed-Coder runs added, all 420 final solutions and all 322 feedback checks give the same result as in the
+runs. So Qwen and DeepSeek (run with the older sandbox) and Seed-Coder (run with the new one) worked under the same
+conditions.
 The self-tests (`--selftest`) of A, B and C pass as well.
 
 A run ends as one of: `passed`, `test_failure` (AssertionError), `syntax_error` (SyntaxError, IndentationError,

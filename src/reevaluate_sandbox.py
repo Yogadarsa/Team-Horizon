@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """
 Runs the final evaluation of all saved solutions again inside the sandbox and compares
-with the CSV results. If everything matches, the old runs are still valid.
+with the CSV results. Then runs every visible-test check of B and C again (the feedback the model saw
+during the run) and compares the feedback text. If everything matches, the old runs are still valid
+with the current sandbox.
 
     python src/reevaluate_sandbox.py
 """
@@ -13,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import baseline_oneshot as base  # noqa: E402
+import strategy_b as sb  # noqa: E402
 
 print("Sandbox:", base.sandbox_info(), "\n")
 
@@ -43,3 +46,37 @@ for code_file in sorted(glob.glob("results/oneshot_*_code.jsonl") + glob.glob("r
 
 print(f"\n{same}/{total} solutions give the same result inside the sandbox.")
 print("Sandbox:", base.sandbox_info())
+
+# Part 2: the feedback the model saw during B and C (visible test only)
+dev_tasks = {t["task_id"]: t for f in glob.glob("Dataset/mbpp_*.jsonl") for t in sb.load_tasks("mbpp", f)}
+checks = changed = 0
+print()
+for code_file in sorted(glob.glob("results/feedback_*_code.jsonl") + glob.glob("results/agent_c[12]_*_code.jsonl")):
+    diffs = []
+    for line in open(code_file, encoding="utf-8"):
+        g = json.loads(line)
+        task = dev_tasks[g["task_id"]]
+        if "attempts" in g:  # B: every attempt that got to the test
+            for a in g["attempts"]:
+                if not a["code"].strip() or a["check_stage"] in ("no_code", "compile_error"):
+                    continue
+                ok, fb, _, stage = sb.run_tester(task, a["code"], 10)
+                checks += 1
+                if stage != a["check_stage"] or fb != a["feedback"]:
+                    diffs.append(f"{g['task_id']} attempt {a['attempt']}")
+        else:  # C: every run_tests action, on the code saved at that moment
+            code = ""
+            for st in g["steps"]:
+                obs = st.get("observation") or ""
+                if st["action"] in ("write_code", "start_code_from_A") and st.get("code") and obs.startswith("Code saved"):
+                    code = base.remove_model_tests(st["code"])
+                if st["action"] == "run_tests" and code:
+                    ok, fb, _, _ = sb.run_tester(task, code, 10)
+                    checks += 1
+                    if not obs.startswith("PASSED: the example test passed." if ok else "FAILED: " + fb):
+                        diffs.append(f"{g['task_id']} step {st['step']}")
+    changed += len(diffs)
+    name = Path(code_file).name.replace("_code.jsonl", "")
+    print(f"{name[:75]:<77} {'same feedback' if not diffs else 'DIFFERENT: ' + '; '.join(diffs)}")
+
+print(f"\n{checks - changed}/{checks} visible-test checks of B and C give the same feedback inside the sandbox.")
