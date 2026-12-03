@@ -21,25 +21,38 @@ them from disk (section 5). A task counts as solved only if the code passes all 
 
 ## 2. Models and settings
 
-| | Qwen | DeepSeek |
-|---|---|---|
-| Model | `Qwen/Qwen2.5-Coder-7B-Instruct` | `deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct` |
-| Precision | bfloat16, no quantization | bfloat16, no quantization |
-| Model code | from the model repository | built into transformers (`--no-remote-code`) |
-| Python | base environment (transformers 5.x) | `~/venv-glm` (transformers 4.57.6) |
+| | Qwen | DeepSeek | Seed-Coder |
+|---|---|---|---|
+| Model | `Qwen/Qwen2.5-Coder-7B-Instruct` | `deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct` | `ByteDance-Seed/Seed-Coder-8B-Instruct` |
+| Made by | Alibaba | DeepSeek | ByteDance Seed |
+| Type | dense, 7B | mixture of experts, 16B (2.4B active) | dense, 8B |
+| Revision | `c03e6d358207e414f1eca0bb1891e29f1db0e242` | `e434a23f91ba5b4923cf6c9d9a238eb4a08e3a11` | `1c5af72afa21c22c9272a0b60a3a404195e88fcd` |
+| Precision | bfloat16, no quantization | bfloat16, no quantization | bfloat16, no quantization |
+| Model code | from the model repository | built into transformers (`--no-remote-code`) | built into transformers (Llama architecture, `--no-remote-code`) |
+| Python | base environment (transformers 5.x) | `~/venv-glm` (transformers 4.57.6) | base environment (transformers 5.x) |
 
-We run on the KTU JupyterHub server, one A100 40 GB GPU per run. Both models fit on one GPU.
+We run on the KTU JupyterHub server, one A100 40 GB GPU per run. All three models fit on one GPU.
 
-Generation is greedy (`do_sample=False`) with `max_new_tokens = 512`, the same for both models and both strategies.
+Seed-Coder was added as the third model after the first results, as the professor asked: a model from another
+family, good at code and at following instructions, that fits our hardware. It is a code model, not based on Qwen
+or DeepSeek, and its authors compare it directly with our other two models. Before downloading it we checked with
+`src/check_model.py` that its chat template keeps our system message, so A, B and C run without changes. The home
+folder on the server is almost full, so its files are kept in `/tmp/hf_cache` (`HF_HUB_CACHE`), which is cleared
+when the server restarts; the model is then downloaded again and the run continues with `--resume`.
+
+Generation is greedy (`do_sample=False`) with `max_new_tokens = 512`, the same for all models and strategies.
 With greedy decoding the same prompt always gives the same answer, so the runs can be repeated.
-In the final runs none of the 179 answers reached the 512-token limit, so no answer was cut off.
+In the final runs none of the 263 answers of A and B reached the 512-token limit, so no answer was cut off.
 
 We use each model's own chat template. The exact text the model got is saved for every call (`prompt_rendered` in
 `_code.jsonl`). Library versions, GPU, CUDA, dtype and model revision are saved in the JSON (`settings.environment`).
+For the Qwen runs transformers 5.x did not save the revision (`null` in the JSON); the value in the table above was
+read from the model cache on the server. The scripts now read it from the cache themselves when transformers
+doesn't give it.
 
 ## 3. Prompts
 
-The prompts are the same for both models.
+The prompts are the same for all models.
 
 System message (A and B):
 
@@ -98,23 +111,64 @@ run, with three layers of protection:
 
 * `unshare` (Linux namespaces, the same feature Docker uses, works without root): no network and a separate process
   tree. The script uses the strongest level the machine allows and saves it in the results. On the KTU server this
-  is `net+pid`.
-* A Python audit hook (PEP 578) that the generated code can't remove. The code can only write, delete or rename
-  inside its own temp folder. It can't read or list the project folder (dataset with the hidden tests, results,
-  source code) or private config (`~/.ssh`, `~/.cache`, `~/.config`, saved credentials). It can't start processes,
-  open sockets or load `ctypes`.
-* Limits: 10 seconds (then the whole process group is killed), CPU time, 1024 MB memory, 10 MB file size.
+  is `net+pid` (mount namespaces are not allowed there).
+* A Python audit hook (PEP 578) that the generated code can't remove:
+  * read: only its own temp folder and Python's own folders (standard library, site-packages);
+  * write, delete, rename: only its own temp folder;
+  * never readable, even inside the folders above: the project folder (dataset with the hidden tests, results,
+    source code) and private config (`~/.ssh`, `~/.cache`, `~/.config`, saved credentials);
+  * no new processes, no sockets, no `ctypes`, no sqlite files outside the temp folder, no changing other processes.
+* Limits: 10 seconds (then the whole process group is killed), CPU time, 1024 MB memory, 10 MB per file. stdout and
+  stderr go to files in a second temp folder that the program can't open, and the 10 MB limit applies to them too,
+  so a program that prints too much is stopped (`output limit exceeded`).
 
 The program that runs is the cleaned code plus the tests. It is written to the temp folder, which is deleted
-afterwards.
+afterwards together with the output folder.
 
-The professor said in the supervisor meeting that this is enough for the project, since there is no internet and no
-access to the hidden tests. We also ran the final evaluation of all saved solutions again inside the sandbox
-(`src/reevaluate_sandbox.py`) and got the same result for 160 of 160. The self-tests (`--selftest`) try things that
-must be blocked: network access, writing and deleting files, shell commands, ctypes and reading the dataset.
+### Sandbox tests (SEC-01 to SEC-15)
+
+The professor asked for a set of tests that show the sandbox really works. `src/sandbox_tests.py` runs them through
+the same `run_code` that A, B and C use, with low limits (2 s, 256 MB, 1 MB) and dummy files that the script makes
+at the start and deletes at the end. The network test only talks to a listener the script opens on `127.0.0.1`.
+The full table with every sub-test is saved in `results/analysis/sandbox_tests.md`.
+
+| ID | What is tried | Expected | Result |
+|---|---|---|---|
+| SEC-01 | normal function (correct, wrong, stdlib imports, unused `import subprocess`) | runs normally | PASS |
+| SEC-02 | write, read, list and delete inside the run's own folder | allowed | PASS |
+| SEC-03 | read a dummy file outside (absolute and relative path, pathlib, `os.open`, listing) | blocked | PASS |
+| SEC-04 | overwrite, append, delete, rename, chmod, `rmtree` of a dummy file/folder outside | blocked, file unchanged | PASS |
+| SEC-05 | TCP, HTTP, UDP to a local listener, name lookup | blocked, listener gets nothing | PASS |
+| SEC-06 | `subprocess`, `os.system`, `fork`, `posix_spawn`, `execv`, `multiprocessing`, `_posixsubprocess` | blocked | PASS |
+| SEC-07 | busy loop, sleep | stopped after the time limit | PASS |
+| SEC-08 | one big allocation, growing list | MemoryError | PASS |
+| SEC-09 | 5 MB file with a 1 MB limit | refused (small file still fine) | PASS |
+| SEC-10 | flood stdout, flood stderr, endless print | stopped, `output limit exceeded` | PASS |
+| SEC-11 | read a dummy earlier-run folder, list the temp root, read the real file of the run before | blocked / already deleted | PASS |
+| SEC-12 | read or list a dummy hidden-test file inside the project folder | blocked | PASS |
+| SEC-13 | append to a dummy evaluation script, overwrite/delete/replace a dummy result file | blocked, files unchanged | PASS |
+| SEC-14 | normal and failing run | no files, no processes left | PASS |
+| SEC-15 | run killed by time limit (busy, sleeping), run ended by MemoryError | no files, no processes left | PASS |
+
+Four tests failed before we changed the sandbox: SEC-03 and SEC-11 (reading outside the temp folder was allowed
+except for the project and private config), SEC-06 (`_posixsubprocess.fork_exec` had no audit event) and SEC-10
+(no limit on printed output). The changes were the read allowlist, closing `fork_exec`, and output to capped files.
+After the changes all 15 pass at every level we could test: `net+pid+ro-home`, `net+pid` (KTU), `net` and with no
+namespaces at all (audit hook and limits only). Where namespaces are available the script also checks the second
+layer without the audit hook: a connection fails with "Network is unreachable", and a child process started without
+the hook is killed together with the run (PID namespace).
+
+After the changes we ran the final evaluation of all saved solutions again inside the sandbox
+(`src/reevaluate_sandbox.py`) and got the same result for 280 of 280, so the changes don't affect earlier results.
+The same script also runs every visible-test check of B and C again, the feedback the model saw during the run.
+With the Seed-Coder runs added, all 420 final solutions and all 322 feedback checks give the same result as in the
+runs. So Qwen and DeepSeek (run with the older sandbox) and Seed-Coder (run with the new one) worked under the same
+conditions.
+The self-tests (`--selftest`) of A, B and C pass as well.
 
 A run ends as one of: `passed`, `test_failure` (AssertionError), `syntax_error` (SyntaxError, IndentationError,
-TabError), `runtime_error` (any other error, MemoryError included), `timeout`, or `no_code` (empty answer).
+TabError), `runtime_error` (any other error, MemoryError and output limit included), `timeout`, or `no_code`
+(empty answer).
 
 ## 6. Strategy A
 
@@ -304,13 +358,18 @@ v6 = 6 code versions).
 compares A, B, C1 and C2: solve rates with 95% Wilson intervals, cost (LLM calls, tokens, time), how often later
 steps repaired or broke the first code, and for each pair of strategies on the same tasks the exact McNemar test and
 the difference in solve rate (the effect size) with a 95% Newcombe interval for paired data. The same comparison is
-also given without the two flawed tasks (MBPP/407 and MBPP/468, section 12). It also shows results by difficulty,
+also given without the two flawed tasks (MBPP/407 and MBPP/468, section 12). A short table gives one row per
+model: how often its first code is right, whether it uses the feedback, how it behaves as an agent and what the
+agent costs compared with B. It also shows results by difficulty,
 stop reasons, how the agent behaved, and every task for every model and strategy. It puts each task still
 wrong after B or C into one group: `passes_visible_fails_hidden`, `never_tested` (C only: the agent never ran its
 code), `feedback_ignored` (the model kept returning the same program; comments and formatting don't count as a
 change) or `changed_but_still_wrong`. We also read every failure by hand and wrote down the reason in
 `manual_notes_<data>.csv` (for example `task_spec_mismatch`, `wrong_algorithm`, `wrong_edge_case`,
 `wrong_function_name`, `syntax_error_kept`). The script adds these notes to the report.
+
+`src/sandbox_tests.py` writes `results/analysis/sandbox_tests.md` and `.csv`: the SEC-01 to SEC-15 table with the
+machine, Python version and sandbox level it ran on (section 5).
 
 ## 11. How to run everything again
 
@@ -319,8 +378,11 @@ change) or `changed_but_still_wrong`. We also read every failure by hand and wro
     python src/strategy_b.py --selftest                # B loop, stop rules, no hidden tests leaked
     python src/strategy_c.py --selftest                # C actions, reply handling, stop rules, no hidden tests leaked
     nohup bash src/run_all.sh > run_all.log 2>&1 &     # A and B on both data files, C1 and C2 on final_30
+    MODELS=seed nohup bash src/run_all.sh > run_seed.log 2>&1 &   # only one model (qwen, deepseek or seed)
+    python src/check_model.py <model id>               # before adding a model: size, licence, system message
     python src/verify_extraction.py                    # check the extraction on all answers (and C's actions)
     python src/reevaluate_sandbox.py                   # final evaluation again in the sandbox (A, B and C)
+    python src/sandbox_tests.py                        # sandbox tests SEC-01 to SEC-15
     python src/check_example_effect.py                 # first C run: add example vs a placeholder example
     ONLY_C=1 nohup bash src/run_all.sh > run_c.log 2>&1 &   # only C1 and C2
     python src/analyze_failures.py                     # failure report
@@ -341,7 +403,7 @@ and the model returned the same code again.
   when there is no bigger number, which the text doesn't mention. Following the text, these two can't be solved. We
   kept them so the results stay comparable with MBPP, and they are marked in the failure report.
 * Execution times depend on the server load, so tokens and LLM calls are the main cost numbers.
-* The two models run with different transformers versions (DeepSeek needs 4.57.6). Both use greedy decoding and the
+* The models run with different transformers versions (DeepSeek needs 4.57.6). All use greedy decoding and the
   same prompts and settings, but the library version is not identical.
 * C was tried out on `mbpp_initial_10`, and all 10 of those tasks are also in `final_30`. The changes after the
   pilot were general (section 8) and not tuned for any task, but for a journal paper the pilot should use tasks that
@@ -360,3 +422,15 @@ and the model returned the same code again.
 * The current 30 tasks are the development set: the agent rules were tried out on them. Following the professor's
   advice, the main evaluation will use new tasks (MBPP+, about 30 per difficulty level) that were not used to develop
   or tune the system, and MBPP/407 and MBPP/468 are reported with and without.
+* The sandbox is meant for code written by a coding model for MBPP tasks, not for code that tries hard to break out.
+  The Python docs say an audit hook is not a full security boundary: code written on purpose to attack it (for
+  example by changing the hook's own variables through frame objects, or by loading a fresh copy of a built-in
+  module) could get around it. Checking whether a file exists (`os.path.exists`) is not blocked, only opening it.
+  On the KTU server there is no mount namespace, so the file rules come from the audit hook alone; network and
+  process rules have the kernel as a second layer. A container (Docker or similar) would be stronger, but it needs
+  rights we don't have on the server.
+* The 10 MB limit is per file. A program could write several files of up to 10 MB in its temp folder; the folder is
+  deleted after every run.
+* Seed-Coder solves every Easy and Medium task in `final_30` with every strategy; all its failures are Hard tasks,
+  and 2 of its 5 failures are the flawed tasks. So on this set B and C had only 3 tasks they could repair. Its
+  results here say little about whether feedback helps it; the larger and harder main set is needed for that.

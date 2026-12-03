@@ -1,0 +1,11 @@
+task_id,difficulty,model,strategy,solved,status,error,llm_calls,repair_calls,input_tokens,output_tokens,initial_input_tokens,initial_output_tokens,repair_input_tokens,repair_output_tokens,gen_time_s,initial_gen_time_s,repair_gen_time_s,eval_exec_time_s,feedback_exec_time_s,exec_time_s,total_time_s,ambiguous_extractions,first_status,dev_passed,stop_reason
+MBPP/17,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,B_feedback,1,passed,,1,0,72,40,72,40,0,0,1.561,1.561,0.0,0.065,0.065,0.13,1.691,0,passed,1,dev_test_passed
+MBPP/62,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,B_feedback,1,passed,,1,0,82,64,82,64,0,0,1.692,1.692,0.0,0.064,0.065,0.129,1.822,0,passed,1,dev_test_passed
+MBPP/79,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,B_feedback,1,passed,,1,0,71,36,71,36,0,0,0.958,0.958,0.0,0.065,0.065,0.13,1.088,0,passed,1,dev_test_passed
+MBPP/82,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,B_feedback,1,passed,,1,0,97,81,97,81,0,0,2.156,2.156,0.0,0.065,0.065,0.13,2.286,0,passed,1,dev_test_passed
+MBPP/68,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,B_feedback,1,passed,,1,0,81,111,81,111,0,0,2.937,2.937,0.0,0.065,0.065,0.13,3.066,0,passed,1,dev_test_passed
+MBPP/69,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,B_feedback,1,passed,,1,0,83,99,83,99,0,0,2.616,2.616,0.0,0.065,0.065,0.129,2.745,0,passed,1,dev_test_passed
+MBPP/88,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,B_feedback,1,passed,,1,0,144,142,144,142,0,0,3.751,3.751,0.0,0.065,0.065,0.13,3.88,0,passed,1,dev_test_passed
+MBPP/61,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,B_feedback,1,passed,,1,0,81,118,81,118,0,0,3.126,3.126,0.0,0.065,0.065,0.13,3.256,0,passed,1,dev_test_passed
+MBPP/67,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,B_feedback,1,passed,,1,0,69,151,69,151,0,0,3.979,3.979,0.0,0.065,0.065,0.13,4.109,0,passed,1,dev_test_passed
+MBPP/463,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,B_feedback,1,passed,,1,0,91,147,91,147,0,0,3.88,3.88,0.0,0.065,0.065,0.13,4.01,0,passed,1,dev_test_passed
