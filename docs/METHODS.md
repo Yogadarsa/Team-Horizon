@@ -26,6 +26,7 @@ them from disk (section 5). A task counts as solved only if the code passes all 
 | Model | `Qwen/Qwen2.5-Coder-7B-Instruct` | `deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct` | `ByteDance-Seed/Seed-Coder-8B-Instruct` |
 | Made by | Alibaba | DeepSeek | ByteDance Seed |
 | Type | dense, 7B | mixture of experts, 16B (2.4B active) | dense, 8B |
+| Revision | `c03e6d358207e414f1eca0bb1891e29f1db0e242` | `e434a23f91ba5b4923cf6c9d9a238eb4a08e3a11` | `1c5af72afa21c22c9272a0b60a3a404195e88fcd` |
 | Precision | bfloat16, no quantization | bfloat16, no quantization | bfloat16, no quantization |
 | Model code | from the model repository | built into transformers (`--no-remote-code`) | built into transformers (Llama architecture, `--no-remote-code`) |
 | Python | base environment (transformers 5.x) | `~/venv-glm` (transformers 4.57.6) | base environment (transformers 5.x) |
@@ -45,6 +46,9 @@ In the final runs none of the 263 answers of A and B reached the 512-token limit
 
 We use each model's own chat template. The exact text the model got is saved for every call (`prompt_rendered` in
 `_code.jsonl`). Library versions, GPU, CUDA, dtype and model revision are saved in the JSON (`settings.environment`).
+For the Qwen runs transformers 5.x did not save the revision (`null` in the JSON); the value in the table above was
+read from the model cache on the server. The scripts now read it from the cache themselves when transformers
+doesn't give it.
 
 ## 3. Prompts
 
