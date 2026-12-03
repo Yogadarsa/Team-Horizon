@@ -1,5 +1,6 @@
 #!/bin/bash
-# Runs A and B (1 + 5 repairs) for both models on both datasets, then C (agent, 24 steps) on final_30.
+# Runs A and B (1 + 5 repairs) for both models on both datasets, then C1 and C2 (agent, at most 6 code
+# versions and 24 steps) on final_30.
 # At the end it runs the checks and writes the failure reports to results/analysis/.
 #
 #   cd ~/Team-Horizon
@@ -15,6 +16,7 @@ GPU_D=${GPU_D:-$GPU}
 RESUME=${RESUME:-}
 REPAIRS=${REPAIRS:-5}   # Strategy B: repairs after the first try (5 -> at most 6 LLM calls)
 STEPS=${STEPS:-24}      # Strategy C: max agent steps
+VERSIONS=${VERSIONS:-6} # Strategy C: max saved code versions (same as B: 1 + 5)
 ONLY_C=${ONLY_C:-}      # ONLY_C=1: skip A and B, run only C
 
 Q=Qwen/Qwen2.5-Coder-7B-Instruct
@@ -40,10 +42,14 @@ for DATA in final_30 initial_10; do
 done
 # C only on final_30: initial_10 was used to try out the agent (pilot), and all its tasks are in final_30
 F=Dataset/mbpp_final_30.jsonl
-echo "===== $(date '+%H:%M') Qwen C  final_30 ====="
-CUDA_VISIBLE_DEVICES=$GPU $PY_Q -u src/strategy_c.py --backend hf --model $Q --data-file $F --max-steps $STEPS $COMMON
-echo "===== $(date '+%H:%M') DeepSeek C  final_30 ====="
-CUDA_VISIBLE_DEVICES=$GPU_D $PY_D -u src/strategy_c.py --backend hf --model $D --no-remote-code --data-file $F --max-steps $STEPS $COMMON
+for START in own a; do   # own = C1 (agent writes its first code), a = C2 (first code from A's prompt)
+  echo "===== $(date '+%H:%M') Qwen C (start=$START)  final_30 ====="
+  CUDA_VISIBLE_DEVICES=$GPU $PY_Q -u src/strategy_c.py --backend hf --model $Q --data-file $F \
+    --max-steps $STEPS --max-code-versions $VERSIONS --start $START $COMMON
+  echo "===== $(date '+%H:%M') DeepSeek C (start=$START)  final_30 ====="
+  CUDA_VISIBLE_DEVICES=$GPU_D $PY_D -u src/strategy_c.py --backend hf --model $D --no-remote-code --data-file $F \
+    --max-steps $STEPS --max-code-versions $VERSIONS --start $START $COMMON
+done
 echo "===== $(date '+%H:%M') checks ====="
 $PY_Q src/verify_extraction.py --quiet
 $PY_Q src/reevaluate_sandbox.py

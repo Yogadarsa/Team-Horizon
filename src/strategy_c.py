@@ -17,12 +17,21 @@ Actions (plain text format, no JSON tool calls):
 Same as A and B: model, greedy decoding, max_new_tokens per call, the task prompt, code extraction
 and cleaning, sandbox, and the final evaluation on all tests. Tests 2 and 3 are never shown.
 
-Budget: --max-steps LLM calls (default 24). B can make up to 6 code versions (1 + 5 repairs). In the
-pilot the agent used 4 steps per round (write_code, check_syntax, run_tests, read_code), so 24 steps
-give it room for the same 6 versions. If the steps run out, the saved code is the answer.
+Two variants:
+    C1 (--start own)  the agent writes its own first code (its first step)
+    C2 (--start a)    the agent starts from exactly the same first code as A and B: the first LLM call uses
+                      A's prompt, and its code is saved as the agent's first version. That call's tokens and
+                      time are counted in C2's cost. After that the agent works the same way as in C1.
+C1 vs C2 shows how much of the result comes from the first code; C2 vs B shows how good the agent's own
+decisions are, starting from the same code.
 
-Stop rules: the agent submits; the steps run out (max_steps_reached); or the agent saves exactly the
-same code for the third time in a row (repeated_code, the same idea as in B: it is stuck).
+Budget: at most --max-code-versions saved code versions (default 6, the same as B: 1 + 5 repairs) and at
+most --max-steps LLM calls (default 24; in the pilot the agent used about 4 steps per version). If the
+agent tries to save one more version, or the steps run out, the saved code is the answer.
+
+Stop rules: the agent submits; it tries to save more than 6 versions (max_versions_reached); the steps run
+out (max_steps_reached); or it saves exactly the same code for the third time in a row (repeated_code, the
+same idea as in B: it is stuck).
 
 Only the first action of a reply is run. Some models keep writing the next THOUGHT/ACTION themselves.
 Generation stops as soon as that starts (like the stop sequences in ReAct), the extra part is cut off
@@ -36,7 +45,8 @@ Format problems are counted separately from wrong answers:
 
     python src/strategy_c.py --selftest
     python -u src/strategy_c.py --backend hf --model Qwen/Qwen2.5-Coder-7B-Instruct \
-        --dataset mbpp --data-file Dataset/mbpp_initial_10.jsonl --max-new-tokens 512
+        --dataset mbpp --data-file Dataset/mbpp_final_30.jsonl --max-new-tokens 512 --start own   # C1
+    (same with --start a for C2)
 """
 import argparse
 import csv
@@ -56,7 +66,7 @@ ACTIONS = ("write_code", "read_code", "check_syntax", "run_tests", "submit")
 CSV_FIELDS = base.CSV_FIELDS + [
     "steps", "stop_reason", "n_write_code", "n_read_code", "n_check_syntax", "n_run_tests",
     "format_errors", "format_fixes", "code_ignored", "multi_action_replies", "tested_before_submit",
-    "first_code_status", "final_dev_passed",
+    "first_code_status", "final_dev_passed", "start", "code_versions",
 ]
 
 
@@ -69,7 +79,7 @@ EXAMPLES = {
 EXAMPLE = "add"  # set by --example
 
 
-def agent_system_prompt(max_steps, example=None):
+def agent_system_prompt(max_steps, example=None, max_versions=6):
     return (
         "You are an expert Python programmer working as an agent. You solve one programming task "
         "step by step. In every reply, choose exactly ONE action.\n\n"
@@ -84,7 +94,8 @@ def agent_system_prompt(max_steps, example=None):
         "ACTION: <one action name>\n\n"
         "For write_code, the code must be in the SAME reply, right after the ACTION line. Example:\n"
         + EXAMPLES[example or EXAMPLE] + "\n\n"
-        f"You can take at most {max_steps} actions. If you run out of actions, the saved code is submitted."
+        f"You can save at most {max_versions} code versions (write_code) and take at most {max_steps} actions. "
+        "If you run out, the saved code is submitted."
     )
 
 
@@ -115,8 +126,9 @@ def parse_action(text, func_name=None):
     return None, None, "error", None
 
 
-def run_task(task, backend, model_label, timeout, max_steps):
-    messages = [{"role": "system", "content": agent_system_prompt(max_steps)},
+def run_task(task, backend, model_label, timeout, max_steps, max_versions=6, start="own"):
+    """start="own": C1, the agent writes its first code. start="a": C2, the first code comes from A's prompt."""
+    messages = [{"role": "system", "content": agent_system_prompt(max_steps, max_versions=max_versions)},
                 {"role": "user", "content": base.make_prompt(task)}]
     gen_t, tok_in, tok_out = [0.0, 0.0], [0, 0], [0, 0]  # [first call, later calls]
     t_feedback = 0.0
@@ -126,8 +138,33 @@ def run_task(task, backend, model_label, timeout, max_steps):
     same_in_row = 0  # how many times in a row the agent saved the code it already had
     steps, first_prompt = [], ""
     limit = getattr(backend, "max_new_tokens", 10**9)
+    versions, first_step = 0, 0
 
-    for step in range(max_steps):
+    if start == "a":  # C2: first LLM call = exactly A's call (same system message and prompt)
+        t0 = time.perf_counter()
+        text, i, o = backend.generate(base.SYSTEM_PROMPT, base.make_prompt(task), task)
+        g = time.perf_counter() - t0
+        gen_t[0], tok_in[0], tok_out[0] = g, i, o
+        first_prompt = getattr(backend, "last_prompt", "")
+        extracted, ext = base.extract_code_info(text, task.get("func_name"))
+        code = base.remove_model_tests(extracted)
+        counts["ambiguous_extractions"] += ext["ambiguous"]
+        obs = "A's answer has no code."
+        if code.strip():
+            versions = 1
+            first_code_status = base.run_code(base.add_tests_to_code(task, code), timeout)[0]
+            obs = f"Code saved ({len(code.splitlines())} lines)."
+            # shown to the agent as if its first step had been write_code with this code
+            messages += [{"role": "assistant", "content": "THOUGHT: I write a first solution.\nACTION: write_code\n"
+                                                          "```python\n" + code + "\n```"},
+                         {"role": "user", "content": "OBSERVATION: " + obs}]
+        steps.append({"step": 0, "raw_output": text, "cut_after_first_action": False,
+                      "action": "start_code_from_A", "format": "ok", "extraction": ext, "code_ignored": False,
+                      "code": code, "observation": obs, "input_tokens": i, "output_tokens": o,
+                      "hit_token_limit": o >= limit, "gen_time_s": round(g, 3), "feedback_exec_time_s": 0.0})
+        first_step = 1
+
+    for step in range(first_step, max_steps):
         k = 0 if step == 0 else 1
         t0 = time.perf_counter()
         text, i, o = backend.generate_chat(messages, stop_when=lambda t: first_action(t)[1])
@@ -155,7 +192,11 @@ def run_task(task, backend, model_label, timeout, max_steps):
             obs = ("No valid action found. Use the format:\nTHOUGHT: ...\nACTION: <write_code | read_code | "
                    "check_syntax | run_tests | submit>\nFor write_code, put the full code in a ```python block "
                    "in the same reply.")
+        elif action == "write_code" and versions >= max_versions:
+            obs = f"Not saved: the limit of {max_versions} code versions is reached."
+            stop = "max_versions_reached"
         elif action == "write_code":
+            versions += 1
             new = base.remove_model_tests(new_code)
             same = bool(code) and new.strip() == code.strip()
             same_in_row = same_in_row + 1 if same else 0
@@ -191,11 +232,14 @@ def run_task(task, backend, model_label, timeout, max_steps):
         steps.append({"step": step, "raw_output": text, "cut_after_first_action": cut,
                       "action": action, "format": fmt, "extraction": ext,
                       "code_ignored": bool(ignored),
-                      "code": code if action == "write_code" else None, "observation": obs,
+                      "code": code if action == "write_code" and stop != "max_versions_reached" else None,
+                      "observation": obs,
                       "input_tokens": i, "output_tokens": o, "hit_token_limit": o >= limit,
                       "gen_time_s": round(g, 3), "feedback_exec_time_s": round(dt, 3)})
         if action == "submit":
             stop, tested_before_submit = "submitted", tested_since_write
+            break
+        if stop == "max_versions_reached":
             break
         if same_in_row >= 2:  # third time the same code: the agent is stuck, like B's repeated_code
             stop = "repeated_code"
@@ -211,7 +255,7 @@ def run_task(task, backend, model_label, timeout, max_steps):
     t_gen = sum(gen_t)
     row = {
         "task_id": task["task_id"], "difficulty": task.get("difficulty", ""),
-        "model": model_label, "strategy": STRATEGY,
+        "model": model_label, "strategy": "C2_agent" if start == "a" else "C1_agent",
         "solved": int(status == "passed"), "status": status, "error": err,
         "llm_calls": len(steps), "repair_calls": len(steps) - 1,  # in C: all calls after the first one
         "input_tokens": sum(tok_in), "output_tokens": sum(tok_out),
@@ -227,7 +271,7 @@ def run_task(task, backend, model_label, timeout, max_steps):
         "format_errors": counts["format_errors"], "format_fixes": counts["format_fixes"],
         "code_ignored": counts["code_ignored"], "multi_action_replies": counts["multi_action_replies"],
         "tested_before_submit": int(tested_before_submit), "first_code_status": first_code_status or "no_code",
-        "final_dev_passed": final_dev,
+        "final_dev_passed": final_dev, "start": "A" if start == "a" else "own", "code_versions": versions,
     }
     log = {"task_id": task["task_id"], "status": status, "error": err, "stop_reason": stop,
            "first_prompt_rendered": first_prompt, "final_code": code, "steps": steps}
@@ -235,12 +279,13 @@ def run_task(task, backend, model_label, timeout, max_steps):
 
 
 INT_C = ["steps", "n_write_code", "n_read_code", "n_check_syntax", "n_run_tests", "format_errors",
-         "format_fixes", "code_ignored", "multi_action_replies", "tested_before_submit", "final_dev_passed"]
+         "format_fixes", "code_ignored", "multi_action_replies", "tested_before_submit", "final_dev_passed",
+         "code_versions"]
 
 
 def summarize(rows, settings=None):
     s = base.summarize(rows, settings)
-    s["strategy"] = STRATEGY
+    s["strategy"] = rows[0]["strategy"] if rows else STRATEGY
     s["final_success_rate"] = s["solve_rate"]
     n = len(rows) or 1
     s["avg_steps"] = round(sum(r["steps"] for r in rows) / n, 3)
@@ -264,9 +309,15 @@ def summarize(rows, settings=None):
 class ScriptedAgent:
     """Selftest helper: returns a fixed list of replies per task, records what it was shown."""
 
-    def __init__(self, replies):
+    def __init__(self, replies, a_answers=None):
         self.replies, self.calls, self.seen = replies, Counter(), []
+        self.a_answers, self.a_calls = a_answers or {}, []
         self.max_new_tokens = 512
+
+    def generate(self, system, user, task=None):  # A's call, used by C2 for the first code
+        self.a_calls.append((system, user))
+        out = self.a_answers[user]
+        return out, len(system.split()) + len(user.split()), 7  # 7 = recognisable output token count
 
     def generate_chat(self, messages, stop_when=None):
         tid = messages[1]["content"]  # task text identifies the script
@@ -329,6 +380,44 @@ def selftest():
                     ("only the first action of a reply is run", multi)]:
         ok &= g
         print(f"  {'OK ' if g else 'FAIL'} {name}")
+    # ---- version limit: a third version is refused when the limit is 2
+    bad2 = "```python\ndef add(a, b):\n    return a * b\n```"
+    t = dict(base.normalize(row, "mbpp"), setup="", dev_test=row["test_list"][0])
+    t["task_id"], t["prompt"] = "version_limit", "[version_limit] " + t["prompt"]
+    lim = ScriptedAgent({base.make_prompt(t): [W(bad), T, W(bad2), T, W(good), S]})
+    r = run_task(t, lim, "mock", timeout=3, max_steps=10, max_versions=2)[0]
+    g = (r["stop_reason"], r["code_versions"], r["solved"], r["steps"]) == ("max_versions_reached", 2, 0, 5)
+    ok &= g
+    print(f"  {'OK ' if g else 'FAIL'} version limit: the 3rd version (limit 2) is not saved, the run stops "
+          f"(stop={r['stop_reason']}, versions={r['code_versions']}, steps={r['steps']})")
+    g = "at most 6 code versions" in agent_system_prompt(24)
+    ok &= g
+    print(f"  {'OK ' if g else 'FAIL'} the version limit is stated in the system message")
+
+    # ---- C2: the first code comes from A's call
+    c2 = {}
+    for name, a_ans, replies, want in [
+            ("c2_good_start", good, [T, S], (1, 3, "passed", 1)),
+            ("c2_bad_start", bad, [T, W(good), T, S], (1, 5, "test_failure", 2))]:
+        t = dict(base.normalize(row, "mbpp"), setup="", dev_test=row["test_list"][0])
+        t["task_id"], t["prompt"] = name, f"[{name}] " + t["prompt"]
+        ag = ScriptedAgent({base.make_prompt(t): replies}, {base.make_prompt(t): a_ans})
+        r, log = run_task(t, ag, "mock", timeout=3, max_steps=24, start="a")
+        c2[name] = (r, t, ag)
+        got = (r["solved"], r["steps"], r["first_code_status"], r["code_versions"])
+        g = got == want and r["strategy"] == "C2_agent" and log["steps"][0]["action"] == "start_code_from_A"
+        ok &= g
+        print(f"  {'OK ' if g else 'FAIL'} C2 {name:<14} solved={r['solved']} steps={r['steps']} "
+              f"first={r['first_code_status']} versions={r['code_versions']}")
+    r, t, ag = c2["c2_bad_start"]
+    g = ag.a_calls == [(base.SYSTEM_PROMPT, base.make_prompt(t))] and r["initial_output_tokens"] == 7 \
+        and r["llm_calls"] == 5
+    ok &= g
+    print(f"  {'OK ' if g else 'FAIL'} C2 first call = A's system message and prompt; its tokens are counted")
+    g = "ACTION: write_code\n```python\ndef add(a, b):\n    return a - b" in ag.seen[0] and \
+        "OBSERVATION: Code saved" in ag.seen[0]
+    ok &= g
+    print(f"  {'OK ' if g else 'FAIL'} C2 agent sees A's code as its first saved version")
     print("summary:", json.dumps(summarize(rows)))
     print("SELFTEST PASSED" if ok else "SELFTEST FAILED")
     return 0 if ok else 1
@@ -355,6 +444,10 @@ def main():
     ap.add_argument("--limit", type=int)
     ap.add_argument("--max-steps", type=int, default=24,
                     help="max agent actions = LLM calls per task (default 24: room for 6 code versions like B)")
+    ap.add_argument("--max-code-versions", type=int, default=6,
+                    help="max saved code versions per task (default 6, the same as B: 1 + 5 repairs)")
+    ap.add_argument("--start", choices=["own", "a"], default="own",
+                    help="own = C1 (the agent writes its first code), a = C2 (first code from A's prompt)")
     ap.add_argument("--timeout", type=int, default=10)
     ap.add_argument("--mem-mb", type=int, default=1024)
     ap.add_argument("--max-new-tokens", type=int, default=512, help="per LLM call, same as A and B")
@@ -380,16 +473,23 @@ def main():
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     ex = "" if a.example == "add" else f"ex-{a.example}_"
-    stem = f"agent_s{a.max_steps}_{ex}{re.sub(r'[^\w.-]', '_', label)}_{a.dataset}_{Path(a.data_file).stem}"
+    variant = "c2" if a.start == "a" else "c1"
+    stem = (f"agent_{variant}_s{a.max_steps}_v{a.max_code_versions}_{ex}{re.sub(r'[^\w.-]', '_', label)}_"
+            f"{a.dataset}_{Path(a.data_file).stem}")
     csv_path, log_path = out / f"{stem}.csv", out / f"{stem}_code.jsonl"
     settings = {"model": a.model, "max_new_tokens": a.max_new_tokens, "decoding": "greedy", "timeout_s": a.timeout,
                 "mem_limit_mb": a.mem_mb, "quant": a.quant or "none", "remote_code": not a.no_remote_code,
-                "max_steps": a.max_steps, "max_llm_calls": a.max_steps, "actions": list(ACTIONS),
-                "stop_rules": "submit; max_steps reached; repeated_code (same code saved 3 times in a row)",
+                "variant": variant.upper(), "start": "first code from A's prompt" if a.start == "a" else "own",
+                "max_steps": a.max_steps, "max_llm_calls": a.max_steps, "max_code_versions": a.max_code_versions,
+                "actions": list(ACTIONS),
+                "stop_rules": "submit; max_versions_reached (tries to save more than max_code_versions); "
+                              "max_steps reached; repeated_code (same code saved 3 times in a row)",
                 "one_action_per_reply": "generation stops when a second action starts; the rest is cut off",
                 "code_extraction": base.EXTRACTION_RULE,
                 "dev_tests": "test 1 (shown in prompt), same as B", "final_tests": "all 3 tests",
-                "data": a.data_file, "system_prompt": agent_system_prompt(a.max_steps),
+                "data": a.data_file,
+                "system_prompt": agent_system_prompt(a.max_steps, max_versions=a.max_code_versions),
+                "first_call_system_prompt_c2": base.SYSTEM_PROMPT if a.start == "a" else None,
                 "example": a.example,
                 "environment": base.env_info(backend)}
 
@@ -407,7 +507,7 @@ def main():
         for i, task in enumerate(tasks, 1):
             if task["task_id"] in done:
                 continue
-            row, log = run_task(task, backend, label, a.timeout, a.max_steps)
+            row, log = run_task(task, backend, label, a.timeout, a.max_steps, a.max_code_versions, a.start)
             rows.append(row)
             w.writerow(row)
             fh.flush()

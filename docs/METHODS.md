@@ -150,11 +150,27 @@ the hidden ones. We count those cases as `dev_passed_but_hidden_failed`.
 To compare with A, B also runs attempt 1 on all tests (`first_status`). This run is only for checking: it isn't
 timed and the model never sees it.
 
-## 8. Strategy C
+## 8. Strategy C (C1 and C2)
 
 C is a single agent in the ReAct style (think, act, see the result). We wrote it ourselves in
-`src/strategy_c.py`, about 400 lines, without an agent framework, so every step is under our control and logged.
+`src/strategy_c.py`, about 500 lines, without an agent framework, so every step is under our control and logged.
 It is close to mini-SWE-agent: one model, one loop, the whole history in the conversation.
+
+There are two variants, which differ only in where the first code comes from:
+
+| Variant | First code | Option |
+|---|---|---|
+| C1 | the agent writes it itself (its first step) | `--start own` |
+| C2 | exactly the same first code as A and B: the first LLM call uses A's system message and prompt, and its code is saved as the agent's first version | `--start a` |
+
+The agent's system message tells it it can save at most 6 versions, so C1 and C2 get the same instructions. In C2,
+the code from A's call is shown to the agent as if its first step had been `write_code` with that code, followed by
+`OBSERVATION: Code saved (N lines).`, and the agent goes on from there. The tokens and time of that first call count
+in C2's cost, and it counts as one of the 24 steps and as the first of the 6 versions.
+
+Why two variants: the agent's system message is different from A's, so in C1 the first code can differ from A's
+(for DeepSeek it was correct less often). C1 vs C2 shows how much the first code matters; C2 vs B shows how good the
+agent's own decisions are when it starts from the same code as B.
 
 In every step the model writes a short THOUGHT and one ACTION. We run the action and send the result back as
 `OBSERVATION: ...`. The actions are:
@@ -174,15 +190,17 @@ The first user message is the same as in A and B (the task and the visible test)
 it explains the actions and the reply format, with a small example of a `write_code` reply (a function `add`, not
 related to any task). The exact system message is saved in the JSON (`settings.system_prompt`).
 
-Budget: at most 24 steps, one LLM call each (`--max-steps 24`). B can write up to 6 versions of the code. In the pilot
-the agent needed about 4 steps for each version (write, check, test, and read or submit), so 24 steps give it room
-for the same 6 versions.
+Budget, the same for C1 and C2: at most 6 saved code versions (`--max-code-versions 6`, the same as B: 1 first try
++ 5 repairs) and at most 24 steps, one LLM call each (`--max-steps 24`). In the pilot the agent needed about 4 steps
+for each version (write, check, test, and read or submit), so 24 steps leave room for the 6 versions. The limit on
+versions is checked by the code: a 7th `write_code` is not saved and ends the run.
 
-The loop stops in one of three cases:
+The loop stops in one of four cases:
 
 | stop_reason | When |
 |---|---|
 | `submitted` | the agent chose `submit` |
+| `max_versions_reached` | the agent tried to save a 7th version; the 6th version is the answer |
 | `max_steps_reached` | the 24 steps are used up; the saved code is the answer |
 | `repeated_code` | the agent saved exactly the same code for the third time in a row. This is the same idea as B's rule, but in C it is a practical choice and not a proof: the history grows, so the model could in theory still do something else later. |
 
@@ -203,8 +221,12 @@ running only the first action, the `repeated_code` stop, and the budget of 24 st
 was checked: with and without the early stop, every task got the same status and the same actions; only the number
 of generated tokens and the time went down.
 
-For comparison with A and B, the first code the agent saves is also run on all tests (`first_code_status`). The
-agent never sees this run and it isn't timed.
+For comparison with A and B, the first code (the agent's own in C1, A's in C2) is also run on all tests
+(`first_code_status`). The agent never sees this run and it isn't timed. In C2 it should match A's result.
+
+The first C runs (before the 6-version limit and before C2) are kept in `results/archive_c_before_version_limit/`.
+In those runs no task had more than 5 versions, but the limit was not checked by the code, so we ran C1 again with
+the limit and with the same system message as C2.
 
 **Check of the example in the system message.** With DeepSeek, the agent used another function name than the test in
 4 of 30 tasks. To see if the example (`def add(a, b)`) caused this, we ran C again on `final_30` with both models and
@@ -242,6 +264,7 @@ Per task (CSV). A, B and C have the same columns, and B and C have some more:
 | C only: `steps`, `stop_reason`, `n_write_code`, `n_read_code`, `n_check_syntax`, `n_run_tests` | how many steps and which actions |
 | C only: `format_errors`, `format_fixes`, `code_ignored`, `multi_action_replies` | the reply problems from section 8 |
 | C only: `tested_before_submit`, `first_code_status`, `final_dev_passed` | whether the agent ran the tests before submitting, its first code on all tests, whether the final code passes the visible test |
+| C only: `start`, `code_versions` | where the first code came from (own / A) and how many versions were saved |
 
 Execution times include starting Python and the sandbox. The server is shared, so times can only be compared within
 the same setup. Tokens and LLM calls don't depend on the hardware, so they are the main cost numbers.
@@ -274,11 +297,15 @@ Each run writes three files to `results/`:
   for C every step: the raw reply, the action, the saved code, the observation, tokens and times
 
 `<name>` is `oneshot_<model>_mbpp_<data>` for A, `feedback_r5_<model>_mbpp_<data>` for B (r5 means 5 repairs) and
-`agent_s24_<model>_mbpp_<data>` for C (s24 means 24 steps).
+`agent_c1_s24_v6_<model>_mbpp_<data>` and `agent_c2_s24_v6_<model>_mbpp_<data>` for C1 and C2 (s24 = 24 steps,
+v6 = 6 code versions).
 
 `src/analyze_failures.py` writes the failure report and a CSV of the failed tasks to `results/analysis/`. The report
-compares A, B and C: solve rates, cost, an exact McNemar test for each pair of strategies (same tasks), results by
-difficulty, stop reasons, how the agent behaved, and every task for every model and strategy. It puts each task still
+compares A, B, C1 and C2: solve rates with 95% Wilson intervals, cost (LLM calls, tokens, time), how often later
+steps repaired or broke the first code, and for each pair of strategies on the same tasks the exact McNemar test and
+the difference in solve rate (the effect size) with a 95% Newcombe interval for paired data. The same comparison is
+also given without the two flawed tasks (MBPP/407 and MBPP/468, section 12). It also shows results by difficulty,
+stop reasons, how the agent behaved, and every task for every model and strategy. It puts each task still
 wrong after B or C into one group: `passes_visible_fails_hidden`, `never_tested` (C only: the agent never ran its
 code), `feedback_ignored` (the model kept returning the same program; comments and formatting don't count as a
 change) or `changed_but_still_wrong`. We also read every failure by hand and wrote down the reason in
@@ -291,10 +318,11 @@ change) or `changed_but_still_wrong`. We also read every failure by hand and wro
     python src/baseline_oneshot.py --selftest          # A, sandbox and extraction
     python src/strategy_b.py --selftest                # B loop, stop rules, no hidden tests leaked
     python src/strategy_c.py --selftest                # C actions, reply handling, stop rules, no hidden tests leaked
-    nohup bash src/run_all.sh > run_all.log 2>&1 &     # A and B on both data files, C on final_30, both models
+    nohup bash src/run_all.sh > run_all.log 2>&1 &     # A and B on both data files, C1 and C2 on final_30
     python src/verify_extraction.py                    # check the extraction on all answers (and C's actions)
     python src/reevaluate_sandbox.py                   # final evaluation again in the sandbox (A, B and C)
-    python src/check_example_effect.py                 # C with the add example vs a placeholder example
+    python src/check_example_effect.py                 # first C run: add example vs a placeholder example
+    ONLY_C=1 nohup bash src/run_all.sh > run_c.log 2>&1 &   # only C1 and C2
     python src/analyze_failures.py                     # failure report
 
 On 22 Nov we ran all A and B experiments again with the final code. Every task in all 8 runs got the same result as
@@ -324,5 +352,11 @@ and the model returned the same code again.
   by the example in the system message.
 * C's results for DeepSeek change for single tasks when the prompt changes a little (section 8), so results for
   single tasks should not be read too much into. Repeating the runs with a few prompt versions would show how large
-  this effect is.
+  this effect is. Another example: adding the sentence about the 6-version limit to the system message changed one
+  DeepSeek task in C1 (MBPP/84: solved in the first C run, not solved in C1).
+* C2 starts from A's first code, and this was checked: its first code gives the same result as A on 30/30 tasks
+  for both models.
 * C's `repeated_code` stop is a practical rule, not a proof as in B (section 8).
+* The current 30 tasks are the development set: the agent rules were tried out on them. Following the professor's
+  advice, the main evaluation will use new tasks (MBPP+, about 30 per difficulty level) that were not used to develop
+  or tune the system, and MBPP/407 and MBPP/468 are reported with and without.
