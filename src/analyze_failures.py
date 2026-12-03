@@ -170,6 +170,8 @@ for f in sorted(glob.glob(str(R / f"oneshot_*_mbpp_{D}.csv"))):
         if cs:
             st["C"] = cs[-1][:-4]
     runs[short_model(label)] = st
+MODEL_ORDER = ["Qwen", "DeepSeek", "Seed-Coder"]  # order in which the models were added to the study
+runs = dict(sorted(runs.items(), key=lambda kv: (MODEL_ORDER.index(kv[0]) if kv[0] in MODEL_ORDER else 99, kv[0])))
 if not runs:
     raise SystemExit(f"No A/B runs found for {D} in {R}")
 
@@ -220,6 +222,33 @@ for m in data:
                + (f" (different: {', '.join(diff)})" if diff else "")]
 if "C" in strategies or "C1" in strategies:
     md += ["", "C/C1 uses its own system prompt (the agent rules), so its first code can differ from A's."]
+
+# ---- 1b. one row per model: the behaviour behind the numbers
+if all(x in strategies for x in ("A", "B", "C1", "C2")):
+    md += ["", "## 1b. How each model behaves", "",
+           "| Model | First code right (A) | B: repaired / first code wrong | B: same code sent back | "
+           "C1 first code right (agent prompt) | C1 format errors | Agent repaired / broke (C1; C2) | "
+           "Never ran run_tests, of them wrong (C1; C2) | C2 cost vs B (LLM calls; input tokens) |",
+           "|---|---|---|---|---|---|---|---|---|"]
+    for m in data:
+        A, B, C1, C2 = (list(data[m][x][0].values()) for x in ("A", "B", "C1", "C2"))
+        n = len(A)
+        right = lambda s_, rows: sum(first_ok(s_, r) for r in rows)
+        rep = lambda s_, rows: sum(1 for r in rows if not first_ok(s_, r) and r["solved"] == "1")
+        brk = lambda s_, rows: sum(1 for r in rows if first_ok(s_, r) and r["solved"] != "1")
+        def untested(rows):
+            no = [r for r in rows if int(r.get("n_run_tests") or 0) == 0]
+            return f"{len(no)} ({sum(r['solved'] != '1' for r in no)})"
+        tot = lambda rows, k: sum(float(r[k]) for r in rows)
+        md += [f"| {m} | {right('A', A)}/{n} | {rep('B', B)} / {n - right('B', B)} | "
+               f"{sum(r['stop_reason'] == 'repeated_code' for r in B)} | {right('C1', C1)}/{n} | "
+               f"{int(tot(C1, 'format_errors'))} | {rep('C1', C1)}/{brk('C1', C1)}; {rep('C2', C2)}/{brk('C2', C2)} | "
+               f"{untested(C1)}; {untested(C2)} | {tot(C2, 'llm_calls') / tot(B, 'llm_calls'):.1f}x; "
+               f"{tot(C2, 'input_tokens') / tot(B, 'input_tokens'):.0f}x |"]
+    md += ["", "B: same code sent back = B stopped because the model answered the feedback with the same program "
+           "(repeated_code). C1 first code right shows how well the model writes code under the agent's system "
+           "prompt, compared with A. Never ran run_tests = tasks where the agent never "
+           "ran the visible test (in brackets: how many of them ended wrong)."]
 
 # ---- 2. paired comparison
 def paired_table(task_ids, header):

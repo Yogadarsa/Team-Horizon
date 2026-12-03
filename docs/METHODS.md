@@ -21,25 +21,34 @@ them from disk (section 5). A task counts as solved only if the code passes all 
 
 ## 2. Models and settings
 
-| | Qwen | DeepSeek |
-|---|---|---|
-| Model | `Qwen/Qwen2.5-Coder-7B-Instruct` | `deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct` |
-| Precision | bfloat16, no quantization | bfloat16, no quantization |
-| Model code | from the model repository | built into transformers (`--no-remote-code`) |
-| Python | base environment (transformers 5.x) | `~/venv-glm` (transformers 4.57.6) |
+| | Qwen | DeepSeek | Seed-Coder |
+|---|---|---|---|
+| Model | `Qwen/Qwen2.5-Coder-7B-Instruct` | `deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct` | `ByteDance-Seed/Seed-Coder-8B-Instruct` |
+| Made by | Alibaba | DeepSeek | ByteDance Seed |
+| Type | dense, 7B | mixture of experts, 16B (2.4B active) | dense, 8B |
+| Precision | bfloat16, no quantization | bfloat16, no quantization | bfloat16, no quantization |
+| Model code | from the model repository | built into transformers (`--no-remote-code`) | built into transformers (Llama architecture, `--no-remote-code`) |
+| Python | base environment (transformers 5.x) | `~/venv-glm` (transformers 4.57.6) | base environment (transformers 5.x) |
 
-We run on the KTU JupyterHub server, one A100 40 GB GPU per run. Both models fit on one GPU.
+We run on the KTU JupyterHub server, one A100 40 GB GPU per run. All three models fit on one GPU.
 
-Generation is greedy (`do_sample=False`) with `max_new_tokens = 512`, the same for both models and both strategies.
+Seed-Coder was added as the third model after the first results, as the professor asked: a model from another
+family, good at code and at following instructions, that fits our hardware. It is a code model, not based on Qwen
+or DeepSeek, and its authors compare it directly with our other two models. Before downloading it we checked with
+`src/check_model.py` that its chat template keeps our system message, so A, B and C run without changes. The home
+folder on the server is almost full, so its files are kept in `/tmp/hf_cache` (`HF_HUB_CACHE`), which is cleared
+when the server restarts; the model is then downloaded again and the run continues with `--resume`.
+
+Generation is greedy (`do_sample=False`) with `max_new_tokens = 512`, the same for all models and strategies.
 With greedy decoding the same prompt always gives the same answer, so the runs can be repeated.
-In the final runs none of the 179 answers reached the 512-token limit, so no answer was cut off.
+In the final runs none of the 263 answers of A and B reached the 512-token limit, so no answer was cut off.
 
 We use each model's own chat template. The exact text the model got is saved for every call (`prompt_rendered` in
 `_code.jsonl`). Library versions, GPU, CUDA, dtype and model revision are saved in the JSON (`settings.environment`).
 
 ## 3. Prompts
 
-The prompts are the same for both models.
+The prompts are the same for all models.
 
 System message (A and B):
 
@@ -341,7 +350,9 @@ v6 = 6 code versions).
 compares A, B, C1 and C2: solve rates with 95% Wilson intervals, cost (LLM calls, tokens, time), how often later
 steps repaired or broke the first code, and for each pair of strategies on the same tasks the exact McNemar test and
 the difference in solve rate (the effect size) with a 95% Newcombe interval for paired data. The same comparison is
-also given without the two flawed tasks (MBPP/407 and MBPP/468, section 12). It also shows results by difficulty,
+also given without the two flawed tasks (MBPP/407 and MBPP/468, section 12). A short table gives one row per
+model: how often its first code is right, whether it uses the feedback, how it behaves as an agent and what the
+agent costs compared with B. It also shows results by difficulty,
 stop reasons, how the agent behaved, and every task for every model and strategy. It puts each task still
 wrong after B or C into one group: `passes_visible_fails_hidden`, `never_tested` (C only: the agent never ran its
 code), `feedback_ignored` (the model kept returning the same program; comments and formatting don't count as a
@@ -359,6 +370,8 @@ machine, Python version and sandbox level it ran on (section 5).
     python src/strategy_b.py --selftest                # B loop, stop rules, no hidden tests leaked
     python src/strategy_c.py --selftest                # C actions, reply handling, stop rules, no hidden tests leaked
     nohup bash src/run_all.sh > run_all.log 2>&1 &     # A and B on both data files, C1 and C2 on final_30
+    MODELS=seed nohup bash src/run_all.sh > run_seed.log 2>&1 &   # only one model (qwen, deepseek or seed)
+    python src/check_model.py <model id>               # before adding a model: size, licence, system message
     python src/verify_extraction.py                    # check the extraction on all answers (and C's actions)
     python src/reevaluate_sandbox.py                   # final evaluation again in the sandbox (A, B and C)
     python src/sandbox_tests.py                        # sandbox tests SEC-01 to SEC-15
@@ -382,7 +395,7 @@ and the model returned the same code again.
   when there is no bigger number, which the text doesn't mention. Following the text, these two can't be solved. We
   kept them so the results stay comparable with MBPP, and they are marked in the failure report.
 * Execution times depend on the server load, so tokens and LLM calls are the main cost numbers.
-* The two models run with different transformers versions (DeepSeek needs 4.57.6). Both use greedy decoding and the
+* The models run with different transformers versions (DeepSeek needs 4.57.6). All use greedy decoding and the
   same prompts and settings, but the library version is not identical.
 * C was tried out on `mbpp_initial_10`, and all 10 of those tasks are also in `final_30`. The changes after the
   pilot were general (section 8) and not tuned for any task, but for a journal paper the pilot should use tasks that
@@ -410,3 +423,6 @@ and the model returned the same code again.
   rights we don't have on the server.
 * The 10 MB limit is per file. A program could write several files of up to 10 MB in its temp folder; the folder is
   deleted after every run.
+* Seed-Coder solves every Easy and Medium task in `final_30` with every strategy; all its failures are Hard tasks,
+  and 2 of its 5 failures are the flawed tasks. So on this set B and C had only 3 tasks they could repair. Its
+  results here say little about whether feedback helps it; the larger and harder main set is needed for that.
