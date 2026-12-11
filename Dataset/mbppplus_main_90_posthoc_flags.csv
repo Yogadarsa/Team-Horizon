@@ -1,1 +1,9 @@
 task_id,criterion,evidence
+109,B unstated choice,"Hidden tests count rotations 1..n (canonical counts '1' in s[0..n-1]); counting rotations 0..n-1 also fits the text, and the visible test (n = len(s), a full cycle) cannot tell them apart. Example: ('10000100110011', 5) expects 1, the other reading gives 2."
+311,B unstated choice,"For a number whose bits are all set (e.g. 15) the hidden tests expect the number unchanged; setting the next higher bit (31) also fits 'set the left most unset bit'. Not stated in the text or the visible test."
+398,C inputs outside the task,"Hidden inputs are nested lists with strings, e.g. [[10, 20, 4, 5, 'b', 70, 'a']], although the task asks for the digits of each number of a list. All 12 runs pass the visible test and fail with an error on these inputs."
+427,C inputs outside the task,"Hidden inputs include malformed dates such as '2021-1-026' (expected '02-1-20216', produced by the reference regex). All 12 runs pass the visible test."
+448,C inputs outside the task,"Hidden inputs include negative n (e.g. -5, expected 5) for a sum of Perrin numbers; a correct Perrin sum returns 0 or fails for negative n."
+597,C inputs outside the task,"The task says 'two sorted arrays', but hidden inputs include unsorted arrays and booleans, e.g. ([1, 2, 3, 1], [], 3). All 12 runs pass the visible test."
+771,B unstated choice,"The hidden tests expect False for the empty expression ''; an empty expression is usually considered balanced. Not stated in the text or the visible test. All 12 runs pass the visible test."
+792,B unstated choice,"The hidden tests count only top-level lists ([[2, 3, [4, [5, ...]]]] -> 1); counting nested lists also fits 'count the number of lists'. The visible test has no nesting. All 12 runs pass the visible test."

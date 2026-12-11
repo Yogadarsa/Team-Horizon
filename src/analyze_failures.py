@@ -325,20 +325,27 @@ for m in data:
 if agents:
     md += ["", "## 6. C: how the agent behaved", "",
            "| Model | Strategy | Avg steps | Code versions | write_code | check_syntax | run_tests | read_code | "
-           "Submitted after a test | Format errors | Replies cut after the 1st action | Code under another action |",
-           "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+           "Submitted after a test | Never ran run_tests | Different action sequences | Format errors | "
+           "Replies cut after the 1st action | Code under another action |",
+           "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for m in data:
         for s in agents:
             rows = list(data[m][s][0].values())
             tot = lambda k: sum(int(r.get(k) or 0) for r in rows)
             subm = sum(r["stop_reason"] == "submitted" for r in rows)
             vers = tot("code_versions") if "code_versions" in rows[0] else tot("n_write_code")
+            never = sum(int(r.get("n_run_tests") or 0) == 0 for r in rows)
+            # the order of actions the agent chose in each task (A's injected first code not counted)
+            seqs = {" ".join(st["action"] or "invalid" for st in g["steps"] if st["action"] != "start_code_from_A")
+                    for g in data[m][s][1].values()}
             md += [f"| {m} | {s} | {tot('steps') / len(rows):.1f} | {vers} | {tot('n_write_code')} | "
                    f"{tot('n_check_syntax')} | {tot('n_run_tests')} | {tot('n_read_code')} | "
-                   f"{tot('tested_before_submit')} of {subm} | {tot('format_errors')} | "
-                   f"{tot('multi_action_replies')} | {tot('code_ignored')} |"]
+                   f"{tot('tested_before_submit')} of {subm} | {never} | {len(seqs)} of {len(rows)} | "
+                   f"{tot('format_errors')} | {tot('multi_action_replies')} | {tot('code_ignored')} |"]
     md += ["", "In C2 the first code version comes from A's prompt, so write_code counts only the agent's own "
-           "versions."]
+           "versions. Different action sequences: how many different orders of actions the agent chose over the "
+           "tasks. A fixed loop like B would always give the same order; a low number means the model chose to "
+           "behave almost like a fixed loop."]
 
 # ---- 7. task matrix
 md += ["", "## 7. Every task (S = solved, x = not solved)", "",
