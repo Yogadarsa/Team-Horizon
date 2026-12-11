@@ -117,6 +117,7 @@ class HFBackend:
     def __init__(self, model_id, max_new_tokens, quant=None, remote_code=True):
         from transformers import AutoModelForCausalLM, AutoTokenizer
         self.max_new_tokens = max_new_tokens
+        self.model_id = model_id
         self.tok = AutoTokenizer.from_pretrained(model_id, trust_remote_code=remote_code)
         kwargs = dict(device_map="auto", trust_remote_code=remote_code)
         if quant == "8bit":  # not used in the final runs, kept for the old notebook setting
@@ -129,7 +130,16 @@ class HFBackend:
 
     def info(self):
         cfg = self.model.config
-        return {"model_revision": getattr(cfg, "_commit_hash", None), "model_class": type(self.model).__name__,
+        rev = getattr(cfg, "_commit_hash", None)
+        if not rev:  # some transformers versions don't set it; read it from the cache folder (.../snapshots/<rev>/)
+            try:
+                from huggingface_hub import try_to_load_from_cache
+                path = try_to_load_from_cache(self.model_id, "config.json")
+                if isinstance(path, str) and "/snapshots/" in path:
+                    rev = path.split("/snapshots/")[1].split("/")[0]
+            except Exception:
+                pass
+        return {"model_revision": rev, "model_class": type(self.model).__name__,
                 "dtype": str(self.model.dtype), "device_map": str(getattr(self.model, "hf_device_map", ""))[:300]}
 
     def generate(self, system, user, task=None):
