@@ -1,0 +1,223 @@
+{
+  "strategy": "B_feedback",
+  "model": "deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct",
+  "tasks": 90,
+  "solved": 60,
+  "solve_rate": 0.6667,
+  "total_llm_calls": 131,
+  "total_repair_calls": 41,
+  "avg_llm_calls": 1.456,
+  "total_gen_time_s": 1558.346,
+  "total_initial_gen_time_s": 960.173,
+  "total_repair_gen_time_s": 598.174,
+  "total_eval_exec_time_s": 8.102,
+  "total_feedback_exec_time_s": 8.24,
+  "total_exec_time_s": 16.31,
+  "avg_exec_time_s": 0.181,
+  "total_input_tokens": 17307,
+  "total_output_tokens": 14110,
+  "initial_input_tokens": 8339,
+  "initial_output_tokens": 8665,
+  "repair_input_tokens": 8968,
+  "repair_output_tokens": 5445,
+  "tokens_per_solved_task": 523.6,
+  "ambiguous_extractions": 2,
+  "status_counts": {
+    "test_failure": 19,
+    "passed": 60,
+    "runtime_error": 9,
+    "syntax_error": 2
+  },
+  "by_difficulty": {
+    "Easy": {
+      "tasks": 30,
+      "solved": 21,
+      "solve_rate": 0.7,
+      "total_llm_calls": 38,
+      "total_repair_calls": 8,
+      "avg_llm_calls": 1.267,
+      "total_gen_time_s": 252.522,
+      "total_initial_gen_time_s": 228.703,
+      "total_repair_gen_time_s": 23.82,
+      "total_eval_exec_time_s": 2.05,
+      "total_feedback_exec_time_s": 2.521,
+      "total_exec_time_s": 4.56,
+      "avg_exec_time_s": 0.152,
+      "total_input_tokens": 3723,
+      "total_output_tokens": 2233,
+      "initial_input_tokens": 2535,
+      "initial_output_tokens": 2033,
+      "repair_input_tokens": 1188,
+      "repair_output_tokens": 200,
+      "tokens_per_solved_task": 283.6,
+      "ambiguous_extractions": 0,
+      "status_counts": {
+        "test_failure": 7,
+        "passed": 21,
+        "runtime_error": 2
+      }
+    },
+    "Medium": {
+      "tasks": 30,
+      "solved": 25,
+      "solve_rate": 0.8333,
+      "total_llm_calls": 35,
+      "total_repair_calls": 5,
+      "avg_llm_calls": 1.167,
+      "total_gen_time_s": 384.303,
+      "total_initial_gen_time_s": 310.119,
+      "total_repair_gen_time_s": 74.183,
+      "total_eval_exec_time_s": 2.2,
+      "total_feedback_exec_time_s": 2.275,
+      "total_exec_time_s": 4.465,
+      "avg_exec_time_s": 0.149,
+      "total_input_tokens": 3798,
+      "total_output_tokens": 3481,
+      "initial_input_tokens": 2848,
+      "initial_output_tokens": 2802,
+      "repair_input_tokens": 950,
+      "repair_output_tokens": 679,
+      "tokens_per_solved_task": 291.2,
+      "ambiguous_extractions": 0,
+      "status_counts": {
+        "passed": 25,
+        "runtime_error": 2,
+        "test_failure": 3
+      }
+    },
+    "Hard": {
+      "tasks": 30,
+      "solved": 14,
+      "solve_rate": 0.4667,
+      "total_llm_calls": 58,
+      "total_repair_calls": 28,
+      "avg_llm_calls": 1.933,
+      "total_gen_time_s": 921.521,
+      "total_initial_gen_time_s": 421.351,
+      "total_repair_gen_time_s": 500.171,
+      "total_eval_exec_time_s": 3.852,
+      "total_feedback_exec_time_s": 3.444,
+      "total_exec_time_s": 7.285,
+      "avg_exec_time_s": 0.243,
+      "total_input_tokens": 9786,
+      "total_output_tokens": 8396,
+      "initial_input_tokens": 2956,
+      "initial_output_tokens": 3830,
+      "repair_input_tokens": 6830,
+      "repair_output_tokens": 4566,
+      "tokens_per_solved_task": 1298.7,
+      "ambiguous_extractions": 2,
+      "status_counts": {
+        "passed": 14,
+        "test_failure": 9,
+        "syntax_error": 2,
+        "runtime_error": 5
+      }
+    }
+  },
+  "settings": {
+    "model": "deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct",
+    "max_new_tokens": 512,
+    "decoding": "greedy",
+    "timeout_s": 10,
+    "mem_limit_mb": 1024,
+    "quant": "none",
+    "remote_code": false,
+    "max_repairs": 5,
+    "max_llm_calls": 6,
+    "stop_rules": "dev_test_passed, max_repairs_reached, repeated_code (same code + same error as before)",
+    "feedback": "compiler + visible test (test_list[0], shown in prompt)",
+    "final_tests": "all hidden tests (MBPP: the 3 tests; MBPP+: all base + plus inputs)",
+    "data": "Dataset/mbppplus_main_90.jsonl",
+    "code_extraction": "Python code blocks that define the function called in the visible test; one or identical -> that block, several different -> the last one (flagged ambiguous); model's own top-level test code removed",
+    "environment": {
+      "python": "3.13.14",
+      "host": "jupyter-ilkrza-ktu-lt---70392703",
+      "code_execution": "namespaces: net+pid; audit hook: reads only in the temp folder and Python's own folders, writes/deletes only in the temp folder, project folder (dataset, results) and private config never readable, no new processes, no sockets, no ctypes; limits: time, CPU, memory, file size, output size",
+      "cuda_visible_devices": "1",
+      "torch": "2.11.0+cu128",
+      "transformers": "4.57.6",
+      "bitsandbytes": "0.50.2",
+      "accelerate": "1.15.0",
+      "gpus": [
+        "NVIDIA A100-PCIE-40GB"
+      ],
+      "cuda": "12.8",
+      "model_revision": "e434a23f91ba5b4923cf6c9d9a238eb4a08e3a11",
+      "model_class": "DeepseekV2ForCausalLM",
+      "dtype": "torch.bfloat16",
+      "device_map": "{'': 0}"
+    }
+  },
+  "final_success_rate": 0.6667,
+  "first_attempt_solve_rate": 0.6556,
+  "fixed_by_repair": 1,
+  "stop_reason_counts": {
+    "repeated_code": 17,
+    "dev_test_passed": 71,
+    "max_repairs_reached": 2
+  },
+  "dev_passed_but_hidden_failed": 11,
+  "first_status_counts": {
+    "test_failure": 19,
+    "passed": 59,
+    "runtime_error": 10,
+    "syntax_error": 2
+  },
+  "repair_summary": {
+    "tasks": 90,
+    "initially_correct": 59,
+    "initially_failed": 31,
+    "repaired": 1,
+    "still_failed": 30,
+    "broken_by_repair": 0,
+    "repair_success_rate": 0.0323,
+    "repair_calls": 41
+  },
+  "repair_by_difficulty": {
+    "Easy": {
+      "tasks": 30,
+      "initially_correct": 21,
+      "initially_failed": 9,
+      "repaired": 0,
+      "still_failed": 9,
+      "broken_by_repair": 0,
+      "repair_success_rate": 0.0,
+      "repair_calls": 8
+    },
+    "Medium": {
+      "tasks": 30,
+      "initially_correct": 25,
+      "initially_failed": 5,
+      "repaired": 0,
+      "still_failed": 5,
+      "broken_by_repair": 0,
+      "repair_success_rate": 0.0,
+      "repair_calls": 5
+    },
+    "Hard": {
+      "tasks": 30,
+      "initially_correct": 13,
+      "initially_failed": 17,
+      "repaired": 1,
+      "still_failed": 16,
+      "broken_by_repair": 0,
+      "repair_success_rate": 0.0588,
+      "repair_calls": 28
+    }
+  },
+  "repair_by_first_error": {
+    "runtime_error": {
+      "tasks": 10,
+      "repaired": 1
+    },
+    "syntax_error": {
+      "tasks": 2,
+      "repaired": 0
+    },
+    "test_failure": {
+      "tasks": 19,
+      "repaired": 0
+    }
+  }
+}

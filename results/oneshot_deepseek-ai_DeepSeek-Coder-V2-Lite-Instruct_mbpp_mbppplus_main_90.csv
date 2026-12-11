@@ -1,0 +1,91 @@
+task_id,difficulty,model,strategy,solved,status,error,llm_calls,repair_calls,input_tokens,output_tokens,initial_input_tokens,initial_output_tokens,repair_input_tokens,repair_output_tokens,gen_time_s,initial_gen_time_s,repair_gen_time_s,eval_exec_time_s,feedback_exec_time_s,exec_time_s,total_time_s,ambiguous_extractions,first_code_status,visible_passed,tested_final,test_runs,code_versions,distinct_code_versions,diagnostic_exec_time_s
+MBPP/14,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 1 of 111 failed,1,0,72,51,72,51,0,0,6.417,6.417,0.0,0.065,0.0,0.065,6.482,0,test_failure,0,0,0,1,1,0.065
+MBPP/59,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 1 of 104 failed,1,0,66,46,66,46,0,0,5.163,5.163,0.0,0.065,0.0,0.065,5.228,0,test_failure,0,0,0,1,1,0.065
+MBPP/72,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 2 of 107 failed,1,0,73,84,73,84,0,0,9.226,9.226,0.0,0.065,0.0,0.065,9.291,0,test_failure,1,0,0,1,1,0.065
+MBPP/118,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 4 of 109 failed,1,0,76,46,76,46,0,0,5.173,5.173,0.0,0.065,0.0,0.065,5.238,0,test_failure,1,0,0,1,1,0.065
+MBPP/133,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,102,81,102,81,0,0,8.936,8.936,0.0,0.065,0.0,0.065,9.001,0,passed,1,0,0,1,1,0.065
+MBPP/135,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,66,44,66,44,0,0,4.928,4.928,0.0,0.065,0.0,0.065,4.993,0,passed,1,0,0,1,1,0.065
+MBPP/138,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 2 of 106 failed,1,0,87,92,87,92,0,0,10.017,10.017,0.0,0.065,0.0,0.065,10.082,0,test_failure,1,0,0,1,1,0.065
+MBPP/139,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,98,82,98,82,0,0,8.925,8.925,0.0,0.065,0.0,0.065,8.99,0,passed,1,0,0,1,1,0.065
+MBPP/145,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,78,124,78,124,0,0,13.438,13.438,0.0,0.065,0.0,0.065,13.503,0,passed,1,0,0,1,1,0.065
+MBPP/161,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,125,106,125,106,0,0,11.564,11.564,0.0,0.065,0.0,0.065,11.629,0,passed,1,0,0,1,1,0.065
+MBPP/227,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,68,57,68,57,0,0,6.268,6.268,0.0,0.065,0.0,0.065,6.333,0,passed,1,0,0,1,1,0.065
+MBPP/250,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,116,77,116,77,0,0,8.4,8.4,0.0,0.065,0.0,0.065,8.464,0,passed,1,0,0,1,1,0.065
+MBPP/272,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,114,82,114,82,0,0,8.977,8.977,0.0,0.115,0.0,0.115,9.092,0,passed,1,0,0,1,1,0.065
+MBPP/394,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,78,64,78,64,0,0,7.099,7.099,0.0,0.065,0.0,0.065,7.164,0,passed,1,0,0,1,1,0.065
+MBPP/427,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 4 of 115 failed,1,0,96,83,96,83,0,0,9.115,9.115,0.0,0.065,0.0,0.065,9.18,0,test_failure,1,0,0,1,1,0.065
+MBPP/436,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,75,59,75,59,0,0,6.535,6.535,0.0,0.065,0.0,0.065,6.6,0,passed,1,0,0,1,1,0.065
+MBPP/441,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,69,44,69,44,0,0,4.901,4.901,0.0,0.065,0.0,0.065,4.966,0,passed,1,0,0,1,1,0.065
+MBPP/447,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,137,114,137,114,0,0,12.38,12.38,0.0,0.065,0.0,0.065,12.445,0,passed,1,0,0,1,1,0.065
+MBPP/454,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,66,77,66,77,0,0,8.434,8.434,0.0,0.065,0.0,0.065,8.499,0,passed,1,0,0,1,1,0.065
+MBPP/477,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,67,37,67,37,0,0,4.19,4.19,0.0,0.065,0.0,0.065,4.255,0,passed,1,0,0,1,1,0.065
+MBPP/565,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,72,47,72,47,0,0,5.257,5.257,0.0,0.065,0.0,0.065,5.322,0,passed,1,0,0,1,1,0.065
+MBPP/600,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,66,39,66,39,0,0,4.416,4.416,0.0,0.065,0.0,0.065,4.481,0,passed,1,0,0,1,1,0.065
+MBPP/611,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,107,93,107,93,0,0,10.109,10.109,0.0,0.065,0.0,0.065,10.174,0,passed,1,0,0,1,1,0.065
+MBPP/624,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,runtime_error,NameError: name 'is_upper' is not defined. Did you mean: 'to_upper'?,1,0,66,37,66,37,0,0,4.19,4.19,0.0,0.065,0.0,0.065,4.255,0,runtime_error,0,0,0,1,1,0.065
+MBPP/732,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,83,63,83,63,0,0,6.999,6.999,0.0,0.065,0.0,0.065,7.064,0,passed,1,0,0,1,1,0.065
+MBPP/742,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,83,75,83,75,0,0,8.297,8.297,0.0,0.065,0.0,0.065,8.362,0,passed,1,0,0,1,1,0.065
+MBPP/764,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,69,46,69,46,0,0,5.164,5.164,0.0,0.065,0.0,0.065,5.229,0,passed,1,0,0,1,1,0.065
+MBPP/788,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,runtime_error,NameError: name 'new_tuple' is not defined,1,0,80,64,80,64,0,0,7.084,7.084,0.0,0.065,0.0,0.065,7.149,0,runtime_error,0,0,0,1,1,0.065
+MBPP/792,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 16 of 118 failed,1,0,98,66,98,66,0,0,7.307,7.307,0.0,0.115,0.0,0.115,7.422,0,test_failure,1,0,0,1,1,0.065
+MBPP/808,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,82,53,82,53,0,0,5.908,5.908,0.0,0.065,0.0,0.065,5.973,0,passed,1,0,0,1,1,0.065
+MBPP/63,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,92,102,92,102,0,0,11.172,11.172,0.0,0.065,0.0,0.065,11.237,0,passed,1,0,0,1,1,0.065
+MBPP/87,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,152,175,152,175,0,0,19.069,19.069,0.0,0.115,0.0,0.115,19.184,0,passed,1,0,0,1,1,0.065
+MBPP/98,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,102,90,102,90,0,0,9.931,9.931,0.0,0.065,0.0,0.065,9.996,0,passed,1,0,0,1,1,0.065
+MBPP/124,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,runtime_error,TypeError: angle_complex() takes 1 positional argument but 2 were given,1,0,99,81,99,81,0,0,8.988,8.988,0.0,0.115,0.0,0.115,9.103,0,runtime_error,0,0,0,1,1,0.065
+MBPP/222,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,85,71,85,71,0,0,7.918,7.918,0.0,0.115,0.0,0.115,8.032,0,passed,1,0,0,1,1,0.065
+MBPP/235,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 1 of 105 failed,1,0,72,95,72,95,0,0,10.481,10.481,0.0,0.065,0.0,0.065,10.546,0,test_failure,0,0,0,1,1,0.065
+MBPP/238,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,74,58,74,58,0,0,6.42,6.42,0.0,0.065,0.0,0.065,6.485,0,passed,1,0,0,1,1,0.065
+MBPP/270,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,94,92,94,92,0,0,10.082,10.082,0.0,0.065,0.0,0.065,10.146,0,passed,1,0,0,1,1,0.065
+MBPP/276,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,106,89,106,89,0,0,9.776,9.776,0.0,0.065,0.0,0.065,9.841,0,passed,1,0,0,1,1,0.065
+MBPP/280,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,131,116,131,116,0,0,12.651,12.651,0.0,0.065,0.0,0.065,12.716,0,passed,1,0,0,1,1,0.065
+MBPP/294,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,80,63,80,63,0,0,6.968,6.968,0.0,0.065,0.0,0.065,7.033,0,passed,1,0,0,1,1,0.065
+MBPP/312,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,98,98,98,98,0,0,10.753,10.753,0.0,0.065,0.0,0.065,10.818,0,passed,1,0,0,1,1,0.065
+MBPP/395,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,74,126,74,126,0,0,13.694,13.694,0.0,0.065,0.0,0.065,13.759,0,passed,1,0,0,1,1,0.065
+MBPP/398,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,runtime_error,ValueError: invalid literal for int() with base 10: '[',1,0,77,61,77,61,0,0,6.683,6.683,0.0,0.065,0.0,0.065,6.748,0,runtime_error,1,0,0,1,1,0.065
+MBPP/585,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,121,120,121,120,0,0,13.009,13.009,0.0,0.115,0.0,0.115,13.124,0,passed,1,0,0,1,1,0.065
+MBPP/591,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,100,96,100,96,0,0,10.478,10.478,0.0,0.115,0.0,0.115,10.593,0,passed,1,0,0,1,1,0.065
+MBPP/597,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 11 of 107 failed,1,0,96,241,96,241,0,0,26.112,26.112,0.0,0.065,0.0,0.065,26.176,0,test_failure,1,0,0,1,1,0.065
+MBPP/610,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,114,98,114,98,0,0,10.613,10.613,0.0,0.065,0.0,0.065,10.678,0,passed,1,0,0,1,1,0.065
+MBPP/618,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,85,92,85,92,0,0,10.005,10.005,0.0,0.065,0.0,0.065,10.069,0,passed,1,0,0,1,1,0.065
+MBPP/644,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,103,96,103,96,0,0,10.419,10.419,0.0,0.065,0.0,0.065,10.484,0,passed,1,0,0,1,1,0.065
+MBPP/723,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,123,130,123,130,0,0,14.05,14.05,0.0,0.065,0.0,0.065,14.115,0,passed,1,0,0,1,1,0.065
+MBPP/724,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,83,67,83,67,0,0,7.46,7.46,0.0,0.115,0.0,0.115,7.575,0,passed,1,0,0,1,1,0.065
+MBPP/730,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,141,64,141,64,0,0,7.193,7.193,0.0,0.065,0.0,0.065,7.258,0,passed,1,0,0,1,1,0.065
+MBPP/741,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,68,49,68,49,0,0,5.52,5.52,0.0,0.065,0.0,0.065,5.585,0,passed,1,0,0,1,1,0.065
+MBPP/755,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,81,78,81,78,0,0,8.58,8.58,0.0,0.065,0.0,0.065,8.645,0,passed,1,0,0,1,1,0.065
+MBPP/760,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,74,46,74,46,0,0,5.167,5.167,0.0,0.065,0.0,0.065,5.232,0,passed,1,0,0,1,1,0.065
+MBPP/772,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,80,84,80,84,0,0,9.207,9.207,0.0,0.065,0.0,0.065,9.271,0,passed,1,0,0,1,1,0.065
+MBPP/799,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,82,72,82,72,0,0,7.95,7.95,0.0,0.065,0.0,0.065,8.015,0,passed,1,0,0,1,1,0.065
+MBPP/807,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,73,62,73,62,0,0,6.896,6.896,0.0,0.065,0.0,0.065,6.961,0,passed,1,0,0,1,1,0.065
+MBPP/809,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 1 of 125 failed,1,0,88,90,88,90,0,0,9.777,9.777,0.0,0.065,0.0,0.065,9.842,0,test_failure,0,0,0,1,1,0.065
+MBPP/6,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,79,117,79,117,0,0,12.639,12.639,0.0,0.065,0.0,0.065,12.704,0,passed,1,0,0,1,1,0.065
+MBPP/11,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,74,117,74,117,0,0,12.691,12.691,0.0,0.065,0.0,0.065,12.756,0,passed,1,0,0,1,1,0.065
+MBPP/109,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 6 of 105 failed,1,0,85,118,85,118,0,0,12.93,12.93,0.0,0.065,0.0,0.065,12.995,0,test_failure,1,0,0,1,1,0.065
+MBPP/130,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,107,133,107,133,0,0,14.512,14.512,0.0,0.065,0.0,0.065,14.577,0,passed,1,0,0,1,1,0.065
+MBPP/296,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,75,117,75,117,0,0,12.796,12.796,0.0,0.065,0.0,0.065,12.861,0,passed,1,0,0,1,1,0.065
+MBPP/301,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,syntax_error,SyntaxError: closing parenthesis ')' does not match opening parenthesis '{',1,0,76,87,76,87,0,0,9.494,9.494,0.0,0.065,0.0,0.065,9.559,0,syntax_error,0,0,0,1,1,0.065
+MBPP/306,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 1 of 104 failed,1,0,127,192,127,192,0,0,20.517,20.517,0.0,0.065,0.0,0.065,20.582,0,test_failure,0,0,0,1,1,0.065
+MBPP/308,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,119,127,119,127,0,0,13.666,13.666,0.0,0.115,0.0,0.115,13.781,0,passed,1,0,0,1,1,0.065
+MBPP/311,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 3 of 112 failed,1,0,72,87,72,87,0,0,9.441,9.441,0.0,0.065,0.0,0.065,9.506,0,test_failure,1,0,0,1,1,0.065
+MBPP/389,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,67,87,67,87,0,0,9.465,9.465,0.0,1.567,0.0,1.567,11.032,0,passed,1,0,0,1,1,0.065
+MBPP/391,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,runtime_error,IndexError: list index out of range,1,0,185,186,185,186,0,0,19.886,19.886,0.0,0.115,0.0,0.115,20.001,0,runtime_error,1,0,0,1,1,0.065
+MBPP/421,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,87,67,87,67,0,0,7.284,7.284,0.0,0.065,0.0,0.065,7.349,0,passed,1,0,0,1,1,0.065
+MBPP/445,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,runtime_error,TypeError: can't multiply sequence by non-int of type 'tuple',1,0,143,134,143,134,0,0,14.411,14.411,0.0,0.065,0.0,0.065,14.476,0,runtime_error,0,0,0,1,1,0.065
+MBPP/448,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 1 of 104 failed,1,0,65,107,65,107,0,0,11.542,11.542,0.0,0.065,0.0,0.065,11.607,0,test_failure,0,0,0,1,1,0.065
+MBPP/453,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 1 of 108 failed,1,0,70,77,70,77,0,0,8.459,8.459,0.0,0.065,0.0,0.065,8.524,0,test_failure,0,0,0,1,1,0.065
+MBPP/473,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,syntax_error,SyntaxError: invalid syntax,1,0,137,214,137,214,0,0,22.917,22.917,0.0,0.065,0.0,0.065,22.982,0,syntax_error,0,0,0,1,1,0.065
+MBPP/594,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,87,171,87,171,0,0,18.457,18.457,0.0,0.065,0.0,0.065,18.522,0,passed,1,0,0,1,1,0.065
+MBPP/602,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,71,72,71,72,0,0,7.923,7.923,0.0,0.065,0.0,0.065,7.987,0,passed,1,0,0,1,1,0.065
+MBPP/605,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,65,128,65,128,0,0,13.859,13.859,0.0,0.115,0.0,0.115,13.974,0,passed,1,0,0,1,1,0.065
+MBPP/633,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,runtime_error,NameError: name 'pair_xor_Sum' is not defined. Did you mean: 'pair_xor_sum'?,1,0,85,117,85,117,0,0,12.63,12.63,0.0,0.065,0.0,0.065,12.695,0,runtime_error,0,0,0,1,1,0.065
+MBPP/721,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 1 of 105 failed,1,0,168,269,168,269,0,0,28.859,28.859,0.0,0.065,0.0,0.065,28.924,0,test_failure,0,0,0,1,1,0.065
+MBPP/731,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,91,91,91,91,0,0,9.89,9.89,0.0,0.065,0.0,0.065,9.955,0,passed,1,0,0,1,1,0.065
+MBPP/745,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,runtime_error,ZeroDivisionError: integer modulo by zero,1,0,124,95,124,95,0,0,10.324,10.324,0.0,0.115,0.0,0.115,10.439,0,runtime_error,0,0,0,1,1,0.065
+MBPP/752,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 1 of 106 failed,1,0,127,113,127,113,0,0,12.204,12.204,0.0,0.065,0.0,0.065,12.269,0,test_failure,0,0,0,1,1,0.065
+MBPP/754,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,163,164,163,164,0,0,17.567,17.567,0.0,0.065,0.0,0.065,17.632,0,passed,1,0,0,1,1,0.065
+MBPP/763,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,runtime_error,TypeError: find_min_diff() takes 1 positional argument but 2 were given,1,0,87,116,87,116,0,0,12.65,12.65,0.0,0.065,0.0,0.065,12.715,0,runtime_error,0,0,0,1,1,0.065
+MBPP/765,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 1 of 111 failed,1,0,80,213,80,213,0,0,22.839,22.839,0.0,0.065,0.0,0.065,22.904,0,test_failure,0,0,0,1,1,0.065
+MBPP/767,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,runtime_error,TypeError: get_pairs_count() missing 1 required positional argument: 'sum',1,0,96,112,96,112,0,0,12.132,12.132,0.0,0.065,0.0,0.065,12.197,0,runtime_error,0,0,0,1,1,0.065
+MBPP/771,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 4 of 106 failed,1,0,68,123,68,123,0,0,13.359,13.359,0.0,0.065,0.0,0.065,13.424,0,test_failure,1,0,0,1,1,0.115
+MBPP/797,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,76,79,76,79,0,0,8.664,8.664,0.0,0.215,0.0,0.215,8.879,0,passed,1,0,0,1,1,0.065

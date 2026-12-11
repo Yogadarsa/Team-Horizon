@@ -1,0 +1,91 @@
+task_id,difficulty,model,strategy,solved,status,error,llm_calls,repair_calls,input_tokens,output_tokens,initial_input_tokens,initial_output_tokens,repair_input_tokens,repair_output_tokens,gen_time_s,initial_gen_time_s,repair_gen_time_s,eval_exec_time_s,feedback_exec_time_s,exec_time_s,total_time_s,ambiguous_extractions,first_code_status,visible_passed,tested_final,test_runs,code_versions,distinct_code_versions,diagnostic_exec_time_s
+MBPP/14,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,76,56,76,56,0,0,1.97,1.97,0.0,0.065,0.0,0.065,2.035,0,passed,1,0,0,1,1,0.065
+MBPP/59,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 1 of 104 failed,1,0,69,63,69,63,0,0,1.655,1.655,0.0,0.065,0.0,0.065,1.72,0,test_failure,0,0,0,1,1,0.065
+MBPP/72,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 1 of 107 failed,1,0,76,86,76,86,0,0,2.253,2.253,0.0,0.065,0.0,0.065,2.318,0,test_failure,0,0,0,1,1,0.065
+MBPP/118,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 4 of 109 failed,1,0,78,40,78,40,0,0,1.046,1.046,0.0,0.065,0.0,0.065,1.111,0,test_failure,1,0,0,1,1,0.065
+MBPP/133,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,103,75,103,75,0,0,1.973,1.973,0.0,0.065,0.0,0.065,2.037,0,passed,1,0,0,1,1,0.065
+MBPP/135,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,68,42,68,42,0,0,1.097,1.097,0.0,0.065,0.0,0.065,1.162,0,passed,1,0,0,1,1,0.065
+MBPP/138,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 2 of 106 failed,1,0,88,95,88,95,0,0,2.492,2.492,0.0,0.065,0.0,0.065,2.557,0,test_failure,1,0,0,1,1,0.065
+MBPP/139,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,100,78,100,78,0,0,2.048,2.048,0.0,0.115,0.0,0.115,2.163,0,passed,1,0,0,1,1,0.065
+MBPP/145,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,81,81,81,81,0,0,2.138,2.138,0.0,0.065,0.0,0.065,2.203,0,passed,1,0,0,1,1,0.065
+MBPP/161,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,127,104,127,104,0,0,2.738,2.738,0.0,0.065,0.0,0.065,2.803,0,passed,1,0,0,1,1,0.065
+MBPP/227,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,70,52,70,52,0,0,1.379,1.379,0.0,0.065,0.0,0.065,1.444,0,passed,1,0,0,1,1,0.065
+MBPP/250,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,118,76,118,76,0,0,2.043,2.043,0.0,0.065,0.0,0.065,2.108,0,passed,1,0,0,1,1,0.065
+MBPP/272,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,120,88,120,88,0,0,2.358,2.358,0.0,0.115,0.0,0.115,2.473,0,passed,1,0,0,1,1,0.065
+MBPP/394,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,81,54,81,54,0,0,1.44,1.44,0.0,0.065,0.0,0.065,1.504,0,passed,1,0,0,1,1,0.065
+MBPP/427,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 4 of 115 failed,1,0,95,98,95,98,0,0,2.622,2.622,0.0,0.065,0.0,0.065,2.686,0,test_failure,1,0,0,1,1,0.065
+MBPP/436,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,78,58,78,58,0,0,1.548,1.548,0.0,0.065,0.0,0.065,1.613,0,passed,1,0,0,1,1,0.065
+MBPP/441,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,72,41,72,41,0,0,1.096,1.096,0.0,0.065,0.0,0.065,1.161,0,passed,1,0,0,1,1,0.065
+MBPP/447,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,139,113,139,113,0,0,3.031,3.031,0.0,0.065,0.0,0.065,3.096,0,passed,1,0,0,1,1,0.065
+MBPP/454,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 1 of 106 failed,1,0,68,57,68,57,0,0,1.518,1.518,0.0,0.065,0.0,0.065,1.583,0,test_failure,0,0,0,1,1,0.065
+MBPP/477,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,70,34,70,34,0,0,0.908,0.908,0.0,0.065,0.0,0.065,0.973,0,passed,1,0,0,1,1,0.065
+MBPP/565,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,75,39,75,39,0,0,1.038,1.038,0.0,0.065,0.0,0.065,1.103,0,passed,1,0,0,1,1,0.065
+MBPP/600,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,69,36,69,36,0,0,0.964,0.964,0.0,0.065,0.0,0.065,1.029,0,passed,1,0,0,1,1,0.065
+MBPP/611,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,109,75,109,75,0,0,2.021,2.021,0.0,0.065,0.0,0.065,2.086,0,passed,1,0,0,1,1,0.065
+MBPP/624,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,69,35,69,35,0,0,0.914,0.914,0.0,0.065,0.0,0.065,0.979,0,passed,1,0,0,1,1,0.065
+MBPP/732,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,89,63,89,63,0,0,1.648,1.648,0.0,0.065,0.0,0.065,1.713,0,passed,1,0,0,1,1,0.064
+MBPP/742,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,85,111,85,111,0,0,2.927,2.927,0.0,0.065,0.0,0.065,2.992,0,passed,1,0,0,1,1,0.065
+MBPP/764,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,72,42,72,42,0,0,1.094,1.094,0.0,0.065,0.0,0.065,1.159,0,passed,1,0,0,1,1,0.065
+MBPP/788,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,82,52,82,52,0,0,1.354,1.354,0.0,0.065,0.0,0.065,1.419,0,passed,1,0,0,1,1,0.065
+MBPP/792,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 16 of 118 failed,1,0,100,63,100,63,0,0,1.647,1.647,0.0,0.115,0.0,0.115,1.762,0,test_failure,1,0,0,1,1,0.065
+MBPP/808,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,85,51,85,51,0,0,1.327,1.327,0.0,0.065,0.0,0.065,1.392,0,passed,1,0,0,1,1,0.065
+MBPP/63,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,96,97,96,97,0,0,2.535,2.535,0.0,0.065,0.0,0.065,2.6,0,passed,1,0,0,1,1,0.065
+MBPP/87,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,156,164,156,164,0,0,4.299,4.299,0.0,0.115,0.0,0.115,4.414,0,passed,1,0,0,1,1,0.065
+MBPP/98,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,104,87,104,87,0,0,2.276,2.276,0.0,0.065,0.0,0.065,2.341,0,passed,1,0,0,1,1,0.065
+MBPP/124,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,0,runtime_error,TypeError: angle_complex() takes 1 positional argument but 2 were given,1,0,101,80,101,80,0,0,2.094,2.094,0.0,0.065,0.0,0.065,2.159,0,runtime_error,0,0,0,1,1,0.065
+MBPP/222,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,87,78,87,78,0,0,2.032,2.032,0.0,0.065,0.0,0.065,2.097,0,passed,1,0,0,1,1,0.065
+MBPP/235,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 1 of 105 failed,1,0,72,108,72,108,0,0,2.824,2.824,0.0,0.065,0.0,0.065,2.889,0,test_failure,0,0,0,1,1,0.065
+MBPP/238,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,74,51,74,51,0,0,1.327,1.327,0.0,0.065,0.0,0.065,1.391,0,passed,1,0,0,1,1,0.065
+MBPP/270,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,95,88,95,88,0,0,2.313,2.313,0.0,0.065,0.0,0.065,2.378,0,passed,1,0,0,1,1,0.065
+MBPP/276,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,108,79,108,79,0,0,2.107,2.107,0.0,0.065,0.0,0.065,2.173,0,passed,1,0,0,1,1,0.065
+MBPP/280,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,133,96,133,96,0,0,2.567,2.567,0.0,0.065,0.0,0.065,2.632,0,passed,1,0,0,1,1,0.065
+MBPP/294,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 101 of 111 failed,1,0,82,87,82,87,0,0,2.282,2.282,0.0,0.065,0.0,0.065,2.347,0,test_failure,1,0,0,1,1,0.065
+MBPP/312,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,100,85,100,85,0,0,2.232,2.232,0.0,0.065,0.0,0.065,2.297,0,passed,1,0,0,1,1,0.065
+MBPP/395,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,76,129,76,129,0,0,3.379,3.379,0.0,0.065,0.0,0.065,3.444,0,passed,1,0,0,1,1,0.065
+MBPP/398,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,0,runtime_error,ValueError: invalid literal for int() with base 10: '[',1,0,80,77,80,77,0,0,2.015,2.015,0.0,0.065,0.0,0.065,2.08,0,runtime_error,1,0,0,1,1,0.065
+MBPP/585,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,123,131,123,131,0,0,3.422,3.422,0.0,0.115,0.0,0.115,3.537,0,passed,1,0,0,1,1,0.065
+MBPP/591,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,102,94,102,94,0,0,2.457,2.457,0.0,0.115,0.0,0.115,2.572,0,passed,1,0,0,1,1,0.065
+MBPP/597,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 11 of 107 failed,1,0,98,308,98,308,0,0,8.226,8.226,0.0,0.065,0.0,0.065,8.291,0,test_failure,1,0,0,1,1,0.065
+MBPP/610,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,115,98,115,98,0,0,2.652,2.652,0.0,0.065,0.0,0.065,2.716,0,passed,1,0,0,1,1,0.065
+MBPP/618,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,87,77,87,77,0,0,2.039,2.039,0.0,0.065,0.0,0.065,2.104,0,passed,1,0,0,1,1,0.065
+MBPP/644,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 7 of 105 failed,1,0,105,99,105,99,0,0,2.631,2.631,0.0,0.065,0.0,0.065,2.696,0,test_failure,1,0,0,1,1,0.065
+MBPP/723,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,125,102,125,102,0,0,2.711,2.711,0.0,0.065,0.0,0.065,2.776,0,passed,1,0,0,1,1,0.065
+MBPP/724,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,84,103,84,103,0,0,2.76,2.76,0.0,0.115,0.0,0.115,2.876,0,passed,1,0,0,1,1,0.065
+MBPP/730,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,144,165,144,165,0,0,4.459,4.459,0.0,0.065,0.0,0.065,4.523,0,passed,1,0,0,1,1,0.065
+MBPP/741,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,71,45,71,45,0,0,1.192,1.192,0.0,0.065,0.0,0.065,1.257,0,passed,1,0,0,1,1,0.065
+MBPP/755,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,0,runtime_error,ValueError: List does not contain two distinct elements,1,0,83,151,83,151,0,0,3.99,3.99,0.0,0.065,0.0,0.065,4.055,0,runtime_error,1,0,0,1,1,0.065
+MBPP/760,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,77,44,77,44,0,0,1.161,1.161,0.0,0.065,0.0,0.065,1.226,0,passed,1,0,0,1,1,0.065
+MBPP/772,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,82,73,82,73,0,0,1.957,1.957,0.0,0.065,0.0,0.065,2.022,0,passed,1,0,0,1,1,0.065
+MBPP/799,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,85,92,85,92,0,0,2.471,2.471,0.0,0.065,0.0,0.065,2.536,0,passed,1,0,0,1,1,0.065
+MBPP/807,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,76,60,76,60,0,0,1.588,1.588,0.0,0.065,0.0,0.065,1.653,0,passed,1,0,0,1,1,0.065
+MBPP/809,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 1 of 125 failed,1,0,91,94,91,94,0,0,2.492,2.492,0.0,0.065,0.0,0.065,2.557,0,test_failure,0,0,0,1,1,0.065
+MBPP/6,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,82,78,82,78,0,0,2.066,2.066,0.0,0.065,0.0,0.065,2.131,0,passed,1,0,0,1,1,0.065
+MBPP/11,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,77,117,77,117,0,0,3.145,3.145,0.0,0.065,0.0,0.065,3.21,0,passed,1,0,0,1,1,0.065
+MBPP/109,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 6 of 105 failed,1,0,88,159,88,159,0,0,4.233,4.233,0.0,0.065,0.0,0.065,4.298,0,test_failure,1,0,0,1,1,0.065
+MBPP/130,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,111,133,111,133,0,0,3.562,3.562,0.0,0.065,0.0,0.065,3.627,0,passed,1,0,0,1,1,0.065
+MBPP/296,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,78,400,78,400,0,0,10.579,10.579,0.0,0.065,0.0,0.065,10.644,0,passed,1,0,0,1,1,0.065
+MBPP/301,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 1 of 113 failed,1,0,78,73,78,73,0,0,1.913,1.913,0.0,0.165,0.0,0.165,2.078,0,test_failure,0,0,0,1,1,0.065
+MBPP/306,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 1 of 104 failed,1,0,127,293,127,293,0,0,7.665,7.665,0.0,0.065,0.0,0.065,7.73,0,test_failure,0,0,0,1,1,0.065
+MBPP/308,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,121,158,121,158,0,0,4.155,4.155,0.0,0.065,0.0,0.065,4.22,0,passed,1,0,0,1,1,0.065
+MBPP/311,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 1 of 112 failed,1,0,73,91,73,91,0,0,2.404,2.404,0.0,0.065,0.0,0.065,2.469,0,test_failure,0,0,0,1,1,0.065
+MBPP/389,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,70,101,70,101,0,0,2.666,2.666,0.0,0.065,0.0,0.065,2.732,0,passed,1,0,0,1,1,0.065
+MBPP/391,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,189,207,189,207,0,0,5.497,5.497,0.0,0.115,0.0,0.115,5.611,0,passed,1,0,0,1,1,0.065
+MBPP/421,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,87,63,87,63,0,0,1.664,1.664,0.0,0.065,0.0,0.065,1.729,0,passed,1,0,0,1,1,0.065
+MBPP/445,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 1 of 110 failed,1,0,146,140,146,140,0,0,3.719,3.719,0.0,0.065,0.0,0.065,3.784,0,test_failure,0,0,0,1,1,0.065
+MBPP/448,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 1 of 104 failed,1,0,67,98,67,98,0,0,2.585,2.585,0.0,0.065,0.0,0.065,2.65,0,test_failure,0,0,0,1,1,0.065
+MBPP/453,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,72,89,72,89,0,0,2.373,2.373,0.0,1.066,0.0,1.066,3.439,0,passed,1,0,0,1,1,0.065
+MBPP/473,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 4 of 111 failed,1,0,141,196,141,196,0,0,5.2,5.2,0.0,0.115,0.0,0.115,5.315,0,test_failure,1,0,0,1,1,0.065
+MBPP/594,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,90,165,90,165,0,0,4.316,4.316,0.0,0.065,0.0,0.065,4.381,0,passed,1,0,0,1,1,0.065
+MBPP/602,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,73,64,73,64,0,0,1.667,1.667,0.0,0.065,0.0,0.065,1.731,0,passed,1,0,0,1,1,0.065
+MBPP/605,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,67,122,67,122,0,0,3.181,3.181,0.0,0.115,0.0,0.115,3.296,0,passed,1,0,0,1,1,0.065
+MBPP/633,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,86,90,86,90,0,0,2.354,2.354,0.0,0.065,0.0,0.065,2.419,0,passed,1,0,0,1,1,0.065
+MBPP/721,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,170,342,170,342,0,0,8.997,8.997,0.0,0.065,0.0,0.065,9.062,0,passed,1,0,0,1,1,0.065
+MBPP/731,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,95,76,95,76,0,0,1.994,1.994,0.0,0.065,0.0,0.065,2.059,0,passed,1,0,0,1,1,0.065
+MBPP/745,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 51 of 107 failed,1,0,129,192,129,192,0,0,5.066,5.066,0.0,0.115,0.0,0.115,5.181,0,test_failure,1,0,0,1,1,0.065
+MBPP/752,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,132,106,132,106,0,0,2.792,2.792,0.0,0.065,0.0,0.065,2.857,0,passed,1,0,0,1,1,0.065
+MBPP/754,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,164,138,164,138,0,0,3.633,3.633,0.0,0.065,0.0,0.065,3.697,0,passed,1,0,0,1,1,0.065
+MBPP/763,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,88,138,88,138,0,0,3.637,3.637,0.0,0.065,0.0,0.065,3.702,0,passed,1,0,0,1,1,0.065
+MBPP/765,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 1 of 111 failed,1,0,77,188,77,188,0,0,4.921,4.921,0.0,0.065,0.0,0.065,4.985,0,test_failure,0,0,0,1,1,0.065
+MBPP/767,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,96,123,96,123,0,0,3.236,3.236,0.0,0.065,0.0,0.065,3.301,0,passed,1,0,0,1,1,0.065
+MBPP/771,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 4 of 106 failed,1,0,70,123,70,123,0,0,3.234,3.234,0.0,0.065,0.0,0.065,3.299,0,test_failure,1,0,0,1,1,0.065
+MBPP/797,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,77,56,77,56,0,0,1.466,1.466,0.0,0.215,0.0,0.215,1.681,0,passed,1,0,0,1,1,0.065

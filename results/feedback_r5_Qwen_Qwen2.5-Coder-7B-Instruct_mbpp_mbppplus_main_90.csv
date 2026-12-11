@@ -1,0 +1,91 @@
+task_id,difficulty,model,strategy,solved,status,error,llm_calls,repair_calls,input_tokens,output_tokens,initial_input_tokens,initial_output_tokens,repair_input_tokens,repair_output_tokens,gen_time_s,initial_gen_time_s,repair_gen_time_s,eval_exec_time_s,feedback_exec_time_s,exec_time_s,total_time_s,ambiguous_extractions,first_code_status,visible_passed,tested_final,test_runs,code_versions,distinct_code_versions,diagnostic_exec_time_s,first_status,dev_passed,stop_reason
+MBPP/14,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,74,93,74,93,0,0,2.856,2.856,0.0,0.065,0.065,0.13,2.986,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/59,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,66,35,66,35,0,0,0.858,0.858,0.0,0.065,0.065,0.13,0.988,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/72,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,0,test_failure,AssertionError: hidden test 3 of 107 failed,1,0,75,24,75,24,0,0,0.59,0.59,0.0,0.065,0.065,0.13,0.719,0,test_failure,1,1,1,1,1,0.065,test_failure,1,dev_test_passed
+MBPP/118,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,75,32,75,32,0,0,0.799,0.799,0.0,0.065,0.065,0.13,0.928,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/133,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,102,143,102,143,0,0,3.558,3.558,0.0,0.065,0.065,0.13,3.688,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/135,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,68,68,68,68,0,0,1.657,1.657,0.0,0.065,0.065,0.13,1.786,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/138,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,0,test_failure,AssertionError: hidden test 1 of 106 failed,6,5,1098,616,84,119,1014,497,15.125,2.922,12.203,0.065,0.39,0.455,15.58,0,test_failure,0,1,6,6,6,0.065,test_failure,0,max_repairs_reached
+MBPP/139,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,97,43,97,43,0,0,1.045,1.045,0.0,0.065,0.065,0.129,1.175,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/145,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,80,81,80,81,0,0,1.975,1.975,0.0,0.065,0.065,0.13,2.104,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/161,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,126,130,126,130,0,0,3.198,3.198,0.0,0.065,0.065,0.13,3.327,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/227,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,68,25,68,25,0,0,0.616,0.616,0.0,0.065,0.065,0.129,0.746,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/250,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,118,151,118,151,0,0,3.733,3.733,0.0,0.065,0.065,0.13,3.862,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/272,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,115,102,115,102,0,0,2.496,2.496,0.0,0.115,0.065,0.18,2.676,0,passed,1,1,1,1,1,0.115,passed,1,dev_test_passed
+MBPP/394,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,80,87,80,87,0,0,2.138,2.138,0.0,0.065,0.065,0.13,2.268,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/427,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,0,test_failure,AssertionError: hidden test 4 of 115 failed,1,0,91,60,91,60,0,0,1.474,1.474,0.0,0.065,0.065,0.13,1.604,0,test_failure,1,1,1,1,1,0.065,test_failure,1,dev_test_passed
+MBPP/436,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,76,36,76,36,0,0,0.883,0.883,0.0,0.065,0.065,0.13,1.013,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/441,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,70,43,70,43,0,0,1.049,1.049,0.0,0.065,0.065,0.13,1.179,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/447,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,136,35,136,35,0,0,0.867,0.867,0.0,0.065,0.065,0.13,0.996,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/454,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,0,test_failure,AssertionError: hidden test 10 of 106 failed,1,0,66,91,66,91,0,0,2.222,2.222,0.0,0.065,0.065,0.13,2.352,0,test_failure,1,1,1,1,1,0.065,test_failure,1,dev_test_passed
+MBPP/477,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,68,29,68,29,0,0,0.704,0.704,0.0,0.065,0.065,0.13,0.834,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/565,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,74,26,74,26,0,0,0.63,0.63,0.0,0.065,0.065,0.13,0.76,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/600,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,68,33,68,33,0,0,0.8,0.8,0.0,0.065,0.065,0.13,0.929,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/611,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,106,56,106,56,0,0,1.374,1.374,0.0,0.065,0.065,0.13,1.504,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/624,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,65,29,65,29,0,0,0.712,0.712,0.0,0.065,0.065,0.13,0.842,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/732,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,83,71,83,71,0,0,1.73,1.73,0.0,0.065,0.065,0.13,1.86,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/742,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,89,52,89,52,0,0,1.274,1.274,0.0,0.065,0.065,0.13,1.403,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/764,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,70,21,70,21,0,0,0.51,0.51,0.0,0.065,0.065,0.13,0.64,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/788,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,81,40,81,40,0,0,0.972,0.972,0.0,0.065,0.065,0.129,1.102,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/792,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,0,test_failure,AssertionError: hidden test 16 of 118 failed,1,0,98,34,98,34,0,0,0.835,0.835,0.0,0.115,0.065,0.18,1.014,0,test_failure,1,1,1,1,1,0.115,test_failure,1,dev_test_passed
+MBPP/808,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,83,78,83,78,0,0,1.906,1.906,0.0,0.065,0.065,0.13,2.036,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/63,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,2,1,256,126,92,80,164,46,3.096,1.957,1.139,0.065,0.13,0.195,3.291,0,runtime_error,1,1,2,2,2,0.065,runtime_error,1,dev_test_passed
+MBPP/87,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,151,188,151,188,0,0,4.623,4.623,0.0,0.115,0.065,0.18,4.803,0,passed,1,1,1,1,1,0.115,passed,1,dev_test_passed
+MBPP/98,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,101,131,101,131,0,0,3.203,3.203,0.0,0.065,0.065,0.13,3.333,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/124,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,0,test_failure,AssertionError: hidden test 1 of 119 failed,6,5,919,382,97,108,822,274,9.392,2.637,6.755,0.065,0.39,0.455,9.847,0,test_failure,0,1,6,6,2,0.065,test_failure,0,max_repairs_reached
+MBPP/222,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,86,87,86,87,0,0,2.125,2.125,0.0,0.065,0.065,0.13,2.254,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/235,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,0,test_failure,AssertionError: hidden test 1 of 105 failed,6,5,1005,547,71,139,934,408,13.456,3.39,10.066,0.065,0.39,0.455,13.91,0,test_failure,0,1,6,6,3,0.065,test_failure,0,max_repairs_reached
+MBPP/238,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,73,35,73,35,0,0,0.859,0.859,0.0,0.065,0.065,0.13,0.988,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/270,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,92,152,92,152,0,0,3.739,3.739,0.0,0.065,0.065,0.13,3.868,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/276,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,105,61,105,61,0,0,1.482,1.482,0.0,0.065,0.065,0.13,1.612,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/280,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,132,95,132,95,0,0,2.328,2.328,0.0,0.065,0.065,0.13,2.458,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/294,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,81,58,81,58,0,0,1.413,1.413,0.0,0.065,0.065,0.13,1.542,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/312,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,97,61,97,61,0,0,1.488,1.488,0.0,0.065,0.065,0.13,1.618,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/395,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,73,207,73,207,0,0,5.076,5.076,0.0,0.065,0.065,0.13,5.206,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/398,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,0,runtime_error,ValueError: invalid literal for int() with base 10: '[',1,0,76,133,76,133,0,0,3.255,3.255,0.0,0.065,0.065,0.129,3.384,0,runtime_error,1,1,1,1,1,0.065,runtime_error,1,dev_test_passed
+MBPP/585,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,122,66,122,66,0,0,1.624,1.624,0.0,0.115,0.065,0.18,1.805,0,passed,1,1,1,1,1,0.115,passed,1,dev_test_passed
+MBPP/591,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,101,108,101,108,0,0,2.635,2.635,0.0,0.115,0.065,0.18,2.815,0,passed,1,1,1,1,1,0.115,passed,1,dev_test_passed
+MBPP/597,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,0,test_failure,AssertionError: hidden test 11 of 107 failed,1,0,97,278,97,278,0,0,6.796,6.796,0.0,0.065,0.065,0.13,6.926,0,test_failure,1,1,1,1,1,0.065,test_failure,1,dev_test_passed
+MBPP/610,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,0,test_failure,AssertionError: hidden test 1 of 108 failed,2,1,341,238,114,115,227,123,5.85,2.834,3.016,0.065,0.13,0.195,6.045,0,test_failure,0,1,2,2,1,0.065,test_failure,0,repeated_code
+MBPP/618,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,85,100,85,100,0,0,2.425,2.425,0.0,0.065,0.065,0.13,2.555,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/644,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,102,99,102,99,0,0,2.404,2.404,0.0,0.065,0.065,0.13,2.533,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/723,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,122,66,122,66,0,0,1.602,1.602,0.0,0.065,0.065,0.13,1.732,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/724,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,83,172,83,172,0,0,4.217,4.217,0.0,0.065,0.065,0.13,4.347,0,passed,1,1,1,1,1,0.115,passed,1,dev_test_passed
+MBPP/730,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,141,50,141,50,0,0,1.235,1.235,0.0,0.065,0.065,0.13,1.365,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/741,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,0,test_failure,AssertionError: hidden test 4 of 104 failed,1,0,70,24,70,24,0,0,0.592,0.592,0.0,0.065,0.065,0.129,0.721,0,test_failure,1,1,1,1,1,0.065,test_failure,1,dev_test_passed
+MBPP/755,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,0,test_failure,AssertionError: hidden test 2 of 107 failed,1,0,81,140,81,140,0,0,3.434,3.434,0.0,0.115,0.065,0.18,3.614,0,test_failure,1,1,1,1,1,0.065,test_failure,1,dev_test_passed
+MBPP/760,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,75,45,75,45,0,0,1.1,1.1,0.0,0.065,0.065,0.13,1.229,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/772,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,81,76,81,76,0,0,1.85,1.85,0.0,0.065,0.065,0.13,1.98,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/799,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,83,39,83,39,0,0,0.952,0.952,0.0,0.065,0.065,0.13,1.082,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/807,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,74,43,74,43,0,0,1.056,1.056,0.0,0.065,0.065,0.131,1.186,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/809,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,90,102,90,102,0,0,2.519,2.519,0.0,0.065,0.065,0.13,2.649,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/6,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,78,104,78,104,0,0,2.53,2.53,0.0,0.065,0.065,0.13,2.66,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/11,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,76,200,76,200,0,0,4.925,4.925,0.0,0.065,0.065,0.129,5.054,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/109,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,0,test_failure,AssertionError: hidden test 6 of 105 failed,3,2,484,206,87,66,397,140,5.074,1.62,3.454,0.065,0.195,0.259,5.333,0,test_failure,1,1,3,3,3,0.065,test_failure,1,dev_test_passed
+MBPP/130,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,107,150,107,150,0,0,3.698,3.698,0.0,0.065,0.065,0.13,3.828,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/296,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,76,251,76,251,0,0,6.142,6.142,0.0,0.065,0.065,0.13,6.272,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/301,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,77,78,77,78,0,0,1.907,1.907,0.0,0.215,0.065,0.28,2.187,0,passed,1,1,1,1,1,0.215,passed,1,dev_test_passed
+MBPP/306,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,0,test_failure,AssertionError: hidden test 1 of 104 failed,2,1,397,198,126,99,271,99,4.902,2.454,2.448,0.065,0.13,0.195,5.097,0,test_failure,0,1,2,2,1,0.065,test_failure,0,repeated_code
+MBPP/308,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,2,1,367,125,120,67,247,58,3.072,1.638,1.435,0.065,0.13,0.194,3.267,0,test_failure,1,1,2,2,2,0.115,test_failure,1,dev_test_passed
+MBPP/311,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,0,test_failure,AssertionError: hidden test 1 of 112 failed,2,1,344,318,70,159,274,159,7.796,3.879,3.918,0.065,0.13,0.195,7.991,0,test_failure,0,1,2,2,1,0.065,test_failure,0,repeated_code
+MBPP/389,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,68,63,68,63,0,0,1.539,1.539,0.0,1.617,0.065,1.682,3.221,0,passed,1,1,1,1,1,1.617,passed,1,dev_test_passed
+MBPP/391,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,184,200,184,200,0,0,4.918,4.918,0.0,0.115,0.065,0.18,5.098,0,passed,1,1,1,1,1,0.115,passed,1,dev_test_passed
+MBPP/421,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,84,85,84,85,0,0,2.091,2.091,0.0,0.065,0.065,0.13,2.221,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/445,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,144,172,144,172,0,0,4.226,4.226,0.0,0.065,0.065,0.13,4.356,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/448,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,0,test_failure,AssertionError: hidden test 8 of 104 failed,1,0,67,163,67,163,0,0,4.004,4.004,0.0,0.065,0.065,0.13,4.133,0,test_failure,1,1,1,1,1,0.065,test_failure,1,dev_test_passed
+MBPP/453,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,2,1,262,225,71,127,191,98,5.533,3.116,2.416,0.065,0.13,0.195,5.727,0,test_failure,1,1,2,2,2,0.065,test_failure,1,dev_test_passed
+MBPP/473,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,137,64,137,64,0,0,1.578,1.578,0.0,0.115,0.065,0.18,1.758,0,passed,1,1,1,1,1,0.115,passed,1,dev_test_passed
+MBPP/594,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,0,test_failure,AssertionError: hidden test 7 of 109 failed,2,1,289,234,86,149,203,85,5.752,3.653,2.099,0.065,0.13,0.194,5.946,0,test_failure,1,1,2,2,2,0.065,test_failure,1,dev_test_passed
+MBPP/602,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,72,128,72,128,0,0,3.13,3.13,0.0,0.065,0.065,0.13,3.26,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/605,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,66,104,66,104,0,0,2.55,2.55,0.0,0.165,0.065,0.23,2.78,0,passed,1,1,1,1,1,0.165,passed,1,dev_test_passed
+MBPP/633,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,0,test_failure,AssertionError: hidden test 7 of 106 failed,2,1,270,175,84,57,186,118,4.318,1.411,2.907,0.065,0.13,0.194,4.512,0,test_failure,1,1,2,2,2,0.065,test_failure,1,dev_test_passed
+MBPP/721,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,167,248,167,248,0,0,6.127,6.127,0.0,0.115,0.065,0.18,6.307,0,passed,1,1,1,1,1,0.115,passed,1,dev_test_passed
+MBPP/731,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,94,74,94,74,0,0,1.827,1.827,0.0,0.065,0.065,0.13,1.957,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/745,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,0,test_failure,AssertionError: hidden test 51 of 107 failed,1,0,124,213,124,213,0,0,5.235,5.235,0.0,0.115,0.065,0.18,5.415,0,test_failure,1,1,1,1,1,0.115,test_failure,1,dev_test_passed
+MBPP/752,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,0,test_failure,AssertionError: hidden test 1 of 106 failed,6,5,1422,578,130,100,1292,478,14.265,2.463,11.802,0.065,0.39,0.455,14.72,0,test_failure,0,1,6,6,2,0.065,test_failure,0,max_repairs_reached
+MBPP/754,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,162,76,162,76,0,0,1.858,1.858,0.0,0.115,0.065,0.18,2.037,0,passed,1,1,1,1,1,0.115,passed,1,dev_test_passed
+MBPP/763,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,87,65,87,65,0,0,1.586,1.586,0.0,0.065,0.065,0.13,1.716,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/765,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,0,timeout,exceeded 10s,1,0,75,134,75,134,0,0,3.278,3.278,0.0,10.002,0.065,10.067,13.345,0,timeout,1,1,1,1,1,10.002,timeout,1,dev_test_passed
+MBPP/767,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,1,passed,,1,0,94,128,94,128,0,0,3.147,3.147,0.0,0.065,0.065,0.13,3.276,0,passed,1,1,1,1,1,0.065,passed,1,dev_test_passed
+MBPP/771,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,0,test_failure,AssertionError: hidden test 4 of 106 failed,1,0,68,252,68,252,0,0,6.179,6.179,0.0,0.065,0.065,0.13,6.309,0,test_failure,1,1,1,1,1,0.065,test_failure,1,dev_test_passed
+MBPP/797,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,B_feedback,0,test_failure,AssertionError: hidden test 2 of 105 failed,2,1,223,159,76,27,147,132,3.909,0.663,3.246,0.065,0.13,0.195,4.103,0,test_failure,1,1,2,2,2,0.065,test_failure,1,dev_test_passed
