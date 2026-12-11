@@ -1,0 +1,11 @@
+task_id,tier,criterion,evidence
+267,Medium,D inexact expected values / C inputs outside the task,"Canonical uses float division (n*(4n^2-1)/3), so expected values for large n are inexact; hidden inputs also include floats (1000000.0) although the task asks for an integer n. An exact integer solution fails."
+287,Medium,D inexact expected values,"Canonical uses float division (2n(n+1)(2n+1)/3); for n=1000000 the expected value is the rounded float 1.333335333334e+18, so an exact integer solution fails hidden test 7."
+415,Hard,B unstated choice,"Canonical skips pairs of equal values (a != b), e.g. [1e6,2e6,3e6,4e6,4e6] -> (3e6,4e6) instead of (4e6,4e6). Neither the task nor the visible test says so."
+430,Medium,A canonical contradicts the task,"The visible test (5,3,2) == -198 follows the formula c - (b^2+1)*4a, not the directrix of a parabola (c - (b^2+1)/(4a) = 1.5). A mathematically correct solution fails the visible test."
+576,Hard,B unstated choice,"Hidden tests treat 'sublist' as a non-contiguous subsequence: [1,3,5] counts as a sublist of [1,2,3,4,5]. A contiguous-sublist solution fails hidden test 7."
+589,Hard,B unstated choice,"Canonical swaps the bounds when a > b (e.g. (1,0) -> [0,1]); hidden tests include reversed ranges. Not stated in the task or the visible test."
+622,Hard,C inputs outside the task,"Hidden tests include n = 0 with one-element lists ([1],[2],0 -> 0.5), which is not a valid call for the median of two lists of size n. A correct median solution fails hidden test 16."
+739,Hard,A canonical contradicts the task,"Canonical uses a float formula round(sqrt(2*10^(n-1))), which gives the wrong index for 70 of the hidden inputs (large n). An exact solution disagrees."
+785,Hard,C inputs outside the task,"14 hidden inputs are malformed tuple strings such as '((7, 8, 9)' or '(7, 8, 9))'. A solution that parses the tuple string (ast.literal_eval) fails."
+806,Hard,A canonical contradicts the task,"Canonical returns the length of the last uppercase run, not the maximum run. A correct maximum-run solution fails hidden test 8."

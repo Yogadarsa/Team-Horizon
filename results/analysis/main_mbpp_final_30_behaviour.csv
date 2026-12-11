@@ -1,0 +1,13 @@
+model,strategy,first_correct,repaired,first_wrong,regressed,untested_final,visible_only
+Qwen,A,24,0,6,0,all (by design),-
+Qwen,B,24,3,6,0,-,-
+Qwen,C1,26,1,4,0,-,-
+Qwen,C2,24,3,6,0,-,-
+DeepSeek,A,25,0,5,0,all (by design),-
+DeepSeek,B,25,0,5,0,-,-
+DeepSeek,C1,19,1,11,1,-,-
+DeepSeek,C2,25,0,5,1,-,-
+Seed-Coder,A,25,0,5,0,all (by design),-
+Seed-Coder,B,25,0,5,0,-,-
+Seed-Coder,C1,25,1,5,1,-,-
+Seed-Coder,C2,25,0,5,0,-,-

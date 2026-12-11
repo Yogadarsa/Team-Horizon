@@ -1,0 +1,13 @@
+model,strategy,llm_calls,input_tokens,output_tokens,tokens_per_solved,code_versions,distinct_code_versions,test_runs,gen_time_s,exec_time_s
+Qwen,A,1.0,91.1,107.8,248.6,nan,nan,nan,3.479,0.055
+Qwen,B,1.2,130.1,124.0,282.4,nan,nan,nan,3.311,0.12
+Qwen,C1,4.433,2186.6,241.1,2697.4,1.2,nan,nan,10.811,0.119
+Qwen,C2,4.867,2103.3,226.2,2588.4,1.367,nan,nan,8.866,0.125
+DeepSeek,A,1.0,90.7,131.1,266.2,nan,nan,nan,37.534,0.055
+DeepSeek,B,1.367,191.6,221.2,495.4,nan,nan,nan,63.265,0.13
+DeepSeek,C1,4.4,2459.7,409.5,4530.4,2.4,nan,nan,44.54,0.101
+DeepSeek,C2,3.733,1554.8,361.9,2395.8,2.333,nan,nan,46.906,0.089
+Seed-Coder,A,1.0,93.3,116.0,251.2,nan,nan,nan,3.132,0.065
+Seed-Coder,B,1.133,125.4,156.7,338.5,nan,nan,nan,4.169,0.138
+Seed-Coder,C1,3.933,2188.2,387.0,3090.2,1.567,nan,nan,10.432,0.123
+Seed-Coder,C2,4.367,1832.4,254.4,2504.2,1.6,nan,nan,6.836,0.143

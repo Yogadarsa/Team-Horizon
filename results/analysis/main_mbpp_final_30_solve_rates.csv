@@ -1,0 +1,97 @@
+set,model,strategy,tier,solved,tasks,ci_low,ci_high
+all tasks,Qwen,A,all,24,30,0.6269,0.9049
+all tasks,Qwen,B,all,27,30,0.7438,0.9654
+all tasks,Qwen,C1,all,27,30,0.7438,0.9654
+all tasks,Qwen,C2,all,27,30,0.7438,0.9654
+all tasks,DeepSeek,A,all,25,30,0.6644,0.9266
+all tasks,DeepSeek,B,all,25,30,0.6644,0.9266
+all tasks,DeepSeek,C1,all,19,30,0.4551,0.7813
+all tasks,DeepSeek,C2,all,24,30,0.6269,0.9049
+all tasks,Seed-Coder,A,all,25,30,0.6644,0.9266
+all tasks,Seed-Coder,B,all,25,30,0.6644,0.9266
+all tasks,Seed-Coder,C1,all,25,30,0.6644,0.9266
+all tasks,Seed-Coder,C2,all,25,30,0.6644,0.9266
+all tasks,Qwen,A,Easy,9,10,0.5958,0.9821
+all tasks,Qwen,B,Easy,10,10,0.7225,1.0
+all tasks,Qwen,C1,Easy,10,10,0.7225,1.0
+all tasks,Qwen,C2,Easy,10,10,0.7225,1.0
+all tasks,Qwen,A,Medium,8,10,0.4902,0.9433
+all tasks,Qwen,B,Medium,10,10,0.7225,1.0
+all tasks,Qwen,C1,Medium,10,10,0.7225,1.0
+all tasks,Qwen,C2,Medium,10,10,0.7225,1.0
+all tasks,Qwen,A,Hard,7,10,0.3968,0.8922
+all tasks,Qwen,B,Hard,7,10,0.3968,0.8922
+all tasks,Qwen,C1,Hard,7,10,0.3968,0.8922
+all tasks,Qwen,C2,Hard,7,10,0.3968,0.8922
+all tasks,DeepSeek,A,Easy,10,10,0.7225,1.0
+all tasks,DeepSeek,B,Easy,10,10,0.7225,1.0
+all tasks,DeepSeek,C1,Easy,8,10,0.4902,0.9433
+all tasks,DeepSeek,C2,Easy,10,10,0.7225,1.0
+all tasks,DeepSeek,A,Medium,9,10,0.5958,0.9821
+all tasks,DeepSeek,B,Medium,9,10,0.5958,0.9821
+all tasks,DeepSeek,C1,Medium,7,10,0.3968,0.8922
+all tasks,DeepSeek,C2,Medium,9,10,0.5958,0.9821
+all tasks,DeepSeek,A,Hard,6,10,0.3127,0.8318
+all tasks,DeepSeek,B,Hard,6,10,0.3127,0.8318
+all tasks,DeepSeek,C1,Hard,4,10,0.1682,0.6873
+all tasks,DeepSeek,C2,Hard,5,10,0.2366,0.7634
+all tasks,Seed-Coder,A,Easy,10,10,0.7225,1.0
+all tasks,Seed-Coder,B,Easy,10,10,0.7225,1.0
+all tasks,Seed-Coder,C1,Easy,10,10,0.7225,1.0
+all tasks,Seed-Coder,C2,Easy,10,10,0.7225,1.0
+all tasks,Seed-Coder,A,Medium,10,10,0.7225,1.0
+all tasks,Seed-Coder,B,Medium,10,10,0.7225,1.0
+all tasks,Seed-Coder,C1,Medium,10,10,0.7225,1.0
+all tasks,Seed-Coder,C2,Medium,10,10,0.7225,1.0
+all tasks,Seed-Coder,A,Hard,5,10,0.2366,0.7634
+all tasks,Seed-Coder,B,Hard,5,10,0.2366,0.7634
+all tasks,Seed-Coder,C1,Hard,5,10,0.2366,0.7634
+all tasks,Seed-Coder,C2,Hard,5,10,0.2366,0.7634
+without flagged tasks,Qwen,A,all,24,28,0.6851,0.943
+without flagged tasks,Qwen,B,all,27,28,0.8229,0.9937
+without flagged tasks,Qwen,C1,all,27,28,0.8229,0.9937
+without flagged tasks,Qwen,C2,all,27,28,0.8229,0.9937
+without flagged tasks,DeepSeek,A,all,25,28,0.728,0.9629
+without flagged tasks,DeepSeek,B,all,25,28,0.728,0.9629
+without flagged tasks,DeepSeek,C1,all,19,28,0.4934,0.8207
+without flagged tasks,DeepSeek,C2,all,24,28,0.6851,0.943
+without flagged tasks,Seed-Coder,A,all,25,28,0.728,0.9629
+without flagged tasks,Seed-Coder,B,all,25,28,0.728,0.9629
+without flagged tasks,Seed-Coder,C1,all,25,28,0.728,0.9629
+without flagged tasks,Seed-Coder,C2,all,25,28,0.728,0.9629
+without flagged tasks,Qwen,A,Easy,9,10,0.5958,0.9821
+without flagged tasks,Qwen,B,Easy,10,10,0.7225,1.0
+without flagged tasks,Qwen,C1,Easy,10,10,0.7225,1.0
+without flagged tasks,Qwen,C2,Easy,10,10,0.7225,1.0
+without flagged tasks,Qwen,A,Medium,8,10,0.4902,0.9433
+without flagged tasks,Qwen,B,Medium,10,10,0.7225,1.0
+without flagged tasks,Qwen,C1,Medium,10,10,0.7225,1.0
+without flagged tasks,Qwen,C2,Medium,10,10,0.7225,1.0
+without flagged tasks,Qwen,A,Hard,7,8,0.5291,0.9776
+without flagged tasks,Qwen,B,Hard,7,8,0.5291,0.9776
+without flagged tasks,Qwen,C1,Hard,7,8,0.5291,0.9776
+without flagged tasks,Qwen,C2,Hard,7,8,0.5291,0.9776
+without flagged tasks,DeepSeek,A,Easy,10,10,0.7225,1.0
+without flagged tasks,DeepSeek,B,Easy,10,10,0.7225,1.0
+without flagged tasks,DeepSeek,C1,Easy,8,10,0.4902,0.9433
+without flagged tasks,DeepSeek,C2,Easy,10,10,0.7225,1.0
+without flagged tasks,DeepSeek,A,Medium,9,10,0.5958,0.9821
+without flagged tasks,DeepSeek,B,Medium,9,10,0.5958,0.9821
+without flagged tasks,DeepSeek,C1,Medium,7,10,0.3968,0.8922
+without flagged tasks,DeepSeek,C2,Medium,9,10,0.5958,0.9821
+without flagged tasks,DeepSeek,A,Hard,6,8,0.4093,0.9285
+without flagged tasks,DeepSeek,B,Hard,6,8,0.4093,0.9285
+without flagged tasks,DeepSeek,C1,Hard,4,8,0.2152,0.7848
+without flagged tasks,DeepSeek,C2,Hard,5,8,0.3057,0.8632
+without flagged tasks,Seed-Coder,A,Easy,10,10,0.7225,1.0
+without flagged tasks,Seed-Coder,B,Easy,10,10,0.7225,1.0
+without flagged tasks,Seed-Coder,C1,Easy,10,10,0.7225,1.0
+without flagged tasks,Seed-Coder,C2,Easy,10,10,0.7225,1.0
+without flagged tasks,Seed-Coder,A,Medium,10,10,0.7225,1.0
+without flagged tasks,Seed-Coder,B,Medium,10,10,0.7225,1.0
+without flagged tasks,Seed-Coder,C1,Medium,10,10,0.7225,1.0
+without flagged tasks,Seed-Coder,C2,Medium,10,10,0.7225,1.0
+without flagged tasks,Seed-Coder,A,Hard,5,8,0.3057,0.8632
+without flagged tasks,Seed-Coder,B,Hard,5,8,0.3057,0.8632
+without flagged tasks,Seed-Coder,C1,Hard,5,8,0.3057,0.8632
+without flagged tasks,Seed-Coder,C2,Hard,5,8,0.3057,0.8632

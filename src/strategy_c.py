@@ -66,8 +66,8 @@ ACTIONS = ("write_code", "read_code", "check_syntax", "run_tests", "submit")
 CSV_FIELDS = base.CSV_FIELDS + [
     "steps", "stop_reason", "n_write_code", "n_read_code", "n_check_syntax", "n_run_tests",
     "format_errors", "format_fixes", "code_ignored", "multi_action_replies", "tested_before_submit",
-    "first_code_status", "final_dev_passed", "start", "code_versions",
-]
+    "final_dev_passed", "start",
+]  # first_code_status and code_versions are now shared columns (base.CSV_FIELDS)
 
 
 EXAMPLES = {
@@ -139,6 +139,8 @@ def run_task(task, backend, model_label, timeout, max_steps, max_versions=6, sta
     steps, first_prompt = [], ""
     limit = getattr(backend, "max_new_tokens", 10**9)
     versions, first_step = 0, 0
+    t_diag, test_runs = 0.0, 0
+    saved = []  # every saved code version, in order
 
     if start == "a":  # C2: first LLM call = exactly A's call (same system message and prompt)
         t0 = time.perf_counter()
@@ -152,7 +154,9 @@ def run_task(task, backend, model_label, timeout, max_steps, max_versions=6, sta
         obs = "A's answer has no code."
         if code.strip():
             versions = 1
-            first_code_status = base.run_code(base.add_tests_to_code(task, code), timeout)[0]
+            saved.append(code)
+            first_code_status, _, d = base.run_code(base.add_tests_to_code(task, code), timeout)
+            t_diag += d  # diagnostic (never shown to the agent), timed separately
             obs = f"Code saved ({len(code.splitlines())} lines)."
             # shown to the agent as if its first step had been write_code with this code
             messages += [{"role": "assistant", "content": "THOUGHT: I write a first solution.\nACTION: write_code\n"
@@ -201,11 +205,13 @@ def run_task(task, backend, model_label, timeout, max_steps, max_versions=6, sta
             same = bool(code) and new.strip() == code.strip()
             same_in_row = same_in_row + 1 if same else 0
             code = new
+            saved.append(code)
             counts["n_write_code"] += 1
             counts["ambiguous_extractions"] += ext["ambiguous"]
             tested_since_write = False
-            if first_code_status is None:  # diagnostic: first written code on all tests (not timed)
-                first_code_status = base.run_code(base.add_tests_to_code(task, code), timeout)[0]
+            if first_code_status is None:  # diagnostic: first written code on all tests, timed separately
+                first_code_status, _, d = base.run_code(base.add_tests_to_code(task, code), timeout)
+                t_diag += d
             obs = f"Code saved ({len(code.splitlines())} lines)."
             if same:
                 obs += " It is exactly the same code as before."
@@ -219,9 +225,10 @@ def run_task(task, backend, model_label, timeout, max_steps, max_versions=6, sta
         elif action == "run_tests":
             counts["n_run_tests"] += 1
             if code:
-                ok, fb, dt, _ = sb.run_tester(task, code, timeout)
+                ok, fb, dt, stage = sb.run_tester(task, code, timeout)
                 obs = "PASSED: the example test passed." if ok else "FAILED: " + fb
-                tested_since_write = True
+                tested_since_write = stage.startswith("dev_")  # a compile error means the test did not run
+                test_runs += stage.startswith("dev_")
             else:
                 obs = "No code saved yet. Use write_code."
         else:  # submit
@@ -246,10 +253,11 @@ def run_task(task, backend, model_label, timeout, max_steps, max_versions=6, sta
             break
         messages.append({"role": "user", "content": "OBSERVATION: " + obs})
 
-    # final evaluation on all 3 tests (same procedure as A and B)
+    # final evaluation on all hidden tests (same procedure as A and B)
     if code.strip():
         status, err, t_eval = base.run_code(base.add_tests_to_code(task, code), timeout)
-        final_dev = int(sb.run_tester(task, code, timeout)[0])  # diagnostic, not timed
+        fd = sb.run_tester(task, code, timeout)  # diagnostic, timed separately
+        final_dev, t_diag = int(fd[0]), t_diag + fd[2]
     else:
         status, err, t_eval, final_dev = "no_code", "no code was written", 0.0, 0
     t_gen = sum(gen_t)
@@ -272,6 +280,9 @@ def run_task(task, backend, model_label, timeout, max_steps, max_versions=6, sta
         "code_ignored": counts["code_ignored"], "multi_action_replies": counts["multi_action_replies"],
         "tested_before_submit": int(tested_before_submit), "first_code_status": first_code_status or "no_code",
         "final_dev_passed": final_dev, "start": "A" if start == "a" else "own", "code_versions": versions,
+        "visible_passed": final_dev, "tested_final": int(bool(code.strip()) and tested_since_write),
+        "test_runs": test_runs, "distinct_code_versions": len({c.strip() for c in saved if c.strip()}),
+        "diagnostic_exec_time_s": round(t_diag, 3),
     }
     log = {"task_id": task["task_id"], "status": status, "error": err, "stop_reason": stop,
            "first_prompt_rendered": first_prompt, "final_code": code, "steps": steps}
@@ -486,7 +497,7 @@ def main():
                               "max_steps reached; repeated_code (same code saved 3 times in a row)",
                 "one_action_per_reply": "generation stops when a second action starts; the rest is cut off",
                 "code_extraction": base.EXTRACTION_RULE,
-                "dev_tests": "test 1 (shown in prompt), same as B", "final_tests": "all 3 tests",
+                "dev_tests": "visible test (test_list[0], shown in prompt), same as B", "final_tests": "all hidden tests (MBPP: the 3 tests; MBPP+: all base + plus inputs)",
                 "data": a.data_file,
                 "system_prompt": agent_system_prompt(a.max_steps, max_versions=a.max_code_versions),
                 "first_call_system_prompt_c2": base.SYSTEM_PROMPT if a.start == "a" else None,

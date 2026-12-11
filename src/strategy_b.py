@@ -61,20 +61,7 @@ def load_tasks(dataset, data_file):
     return tasks
 
 
-def make_dev_test(test):
-    """Turn `assert f(x) == y` into a check that also reports what the code returned."""
-    try:
-        node = ast.parse(test).body[0]
-        cmp = node.test
-        if (isinstance(node, ast.Assert) and isinstance(cmp, ast.Compare)
-                and len(cmp.ops) == 1 and isinstance(cmp.ops[0], ast.Eq)):
-            got, exp = ast.unparse(cmp.left), ast.unparse(cmp.comparators[0])
-            return (f"__got = {got}\n__exp = {exp}\n"
-                    f"if not (__got == __exp):\n"
-                    f"    raise AssertionError('expected ' + repr(__exp)[:200] + ', got ' + repr(__got)[:200])\n")
-    except (SyntaxError, IndexError, AttributeError):
-        pass
-    return test + "\n"  # other test shapes (e.g. math.isclose): plain assert
+make_dev_test = base.make_dev_test  # shared with A (diagnostic) and C
 
 
 def run_compiler(code):
@@ -95,7 +82,7 @@ def run_tester(task, code, timeout):
     err = run_compiler(code)
     if err:
         return False, err, 0.0, "compile_error"
-    program = code + "\n\n" + task["setup"] + "\n" + make_dev_test(task["dev_test"])
+    program = base.visible_program(task, code)
     status, err, dt = base.run_code(program, timeout)
     if status == "passed":
         return True, "", dt, "dev_passed"
@@ -125,6 +112,7 @@ def run_task(task, backend, model_label, timeout, max_repairs):
     code = feedback = first = ""
     dev_ok, stop = False, "max_repairs_reached"
     ambiguous = 0
+    t_diag = 0.0
     limit = getattr(backend, "max_new_tokens", 10**9)
     for gen_no in range(1 + max_repairs):  # one LLM call each: 0 = first try, 1..max_repairs = repairs
         if gen_no > 0:
@@ -147,8 +135,11 @@ def run_task(task, backend, model_label, timeout, max_repairs):
                          "code": code, "check_stage": stage, "dev_passed": dev_ok, "feedback": feedback,
                          "input_tokens": i, "output_tokens": o, "hit_token_limit": o >= limit,
                          "gen_time_s": round(g, 3), "feedback_exec_time_s": round(dt, 3)})
-        if gen_no == 0:  # attempt 1 on all tests = what Strategy A would score (diagnostic, not timed)
-            first = base.run_code(base.add_tests_to_code(task, code), timeout)[0] if code.strip() else "no_code"
+        if gen_no == 0:  # attempt 1 on all tests = what Strategy A would score (diagnostic: timed separately,
+            first = "no_code"  # never shown to the model, not part of exec_time_s)
+            if code.strip():
+                first, _, d = base.run_code(base.add_tests_to_code(task, code), timeout)
+                t_diag += d
         if dev_ok:
             stop = "dev_test_passed"
             break
@@ -156,7 +147,7 @@ def run_task(task, backend, model_label, timeout, max_repairs):
             stop = "repeated_code"  # same code + same error -> next prompt and answer would be identical
             break
 
-    # final evaluation on all 3 tests (same procedure as Strategy A)
+    # final evaluation on all hidden tests (same procedure as Strategy A)
     if code.strip():
         status, err, t_eval = base.run_code(base.add_tests_to_code(task, code), timeout)
     else:
@@ -178,6 +169,12 @@ def run_task(task, backend, model_label, timeout, max_repairs):
         "ambiguous_extractions": ambiguous,
         "first_status": first, "dev_passed": int(dev_ok),
         "stop_reason": stop,
+        "first_code_status": first, "visible_passed": int(dev_ok),
+        "tested_final": int(attempts[-1]["check_stage"].startswith("dev_")),
+        "test_runs": sum(a["check_stage"].startswith("dev_") for a in attempts),
+        "code_versions": sum(bool(a["code"].strip()) for a in attempts),
+        "distinct_code_versions": len({a["code"].strip() for a in attempts if a["code"].strip()}),
+        "diagnostic_exec_time_s": round(t_diag, 3),
     }
     return row, {"task_id": task["task_id"], "status": status, "error": err, "stop_reason": stop,
                  "attempts": attempts}
@@ -357,8 +354,8 @@ def main():
                 "mem_limit_mb": a.mem_mb, "quant": a.quant or "none", "remote_code": not a.no_remote_code,
                 "max_repairs": a.max_repairs, "max_llm_calls": 1 + a.max_repairs,
                 "stop_rules": "dev_test_passed, max_repairs_reached, repeated_code (same code + same error as before)",
-                "feedback": "compiler + dev test (test 1, shown in prompt)",
-                "final_tests": "all 3 tests", "data": a.data_file,
+                "feedback": "compiler + visible test (test_list[0], shown in prompt)",
+                "final_tests": "all hidden tests (MBPP: the 3 tests; MBPP+: all base + plus inputs)", "data": a.data_file,
                 "code_extraction": base.EXTRACTION_RULE,
                 "environment": base.env_info(backend)}
 

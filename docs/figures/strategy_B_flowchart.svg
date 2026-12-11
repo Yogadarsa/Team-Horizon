@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="790" viewBox="0 0 560 790" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1 L9,5 L0,9 z" fill="#222222"/></marker></defs>
+<rect width="560" height="790" fill="#FFFFFF"/>
+<path d="M200.0,36.0 L200.0,51.0" fill="none" stroke="#222222" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M200.0,89.0 L200.0,107.0" fill="none" stroke="#222222" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M200.0,145.0 L200.0,161.5" fill="none" stroke="#222222" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M200.0,170.5 L200.0,183.0" fill="none" stroke="#222222" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M200.0,221.0 L200.0,239.0" fill="none" stroke="#222222" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M200.0,277.0 L200.0,295.0" fill="none" stroke="#222222" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M200.0,365.0 L200.0,383.0" fill="none" stroke="#222222" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M200.0,473.0 L200.0,493.0" fill="none" stroke="#222222" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M200.0,563.0 L200.0,588.0" fill="none" stroke="#222222" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M85.0,622.0 L16.0,622.0 L16.0,166.0 L195.5,166.0" fill="none" stroke="#222222" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M290.0,330.0 L462.0,330.0 L462.0,595.5" fill="none" stroke="#222222" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M310.0,428.0 L462.0,428.0 L462.0,595.5" fill="none" stroke="#222222" stroke-width="1.3"/>
+<path d="M290.0,528.0 L462.0,528.0 L462.0,595.5" fill="none" stroke="#222222" stroke-width="1.3"/>
+<path d="M462.0,604.5 L462.0,626.0" fill="none" stroke="#222222" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M462.0,678.0 L462.0,696.0" fill="none" stroke="#222222" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M462.0,736.0 L462.0,752.0" fill="none" stroke="#222222" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="145.0" y="8.0" width="110" height="28" rx="14.0" fill="#E8EEF7" stroke="#222222" stroke-width="1.3"/><text text-anchor="middle" dominant-baseline="central" font-size="13" fill="#111111"><tspan x="200.0" y="22.0">Start</tspan></text>
+<polygon points="99.0,51.0 315.0,51.0 301.0,89.0 85.0,89.0" fill="#EEF5EA" stroke="#222222" stroke-width="1.3"/><text text-anchor="middle" dominant-baseline="central" font-size="13" fill="#111111"><tspan x="200.0" y="62.0">Task: description</tspan><tspan x="200.0" y="78.0">+ visible test</tspan></text>
+<rect x="85.0" y="107.0" width="230" height="38" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/><text text-anchor="middle" dominant-baseline="central" font-size="13" fill="#111111"><tspan x="200.0" y="118.0">Prompt = description</tspan><tspan x="200.0" y="134.0">+ visible test</tspan></text>
+<circle cx="200" cy="166" r="4.5" fill="#222222"/>
+<rect x="85.0" y="183.0" width="230" height="38" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/><line x1="94.0" y1="183.0" x2="94.0" y2="221.0" stroke="#222222" stroke-width="1.3"/><line x1="306.0" y1="183.0" x2="306.0" y2="221.0" stroke="#222222" stroke-width="1.3"/><text text-anchor="middle" dominant-baseline="central" font-size="13" fill="#111111"><tspan x="200.0" y="194.0">LLM call;</tspan><tspan x="200.0" y="210.0">extract the code</tspan></text>
+<rect x="85.0" y="239.0" width="230" height="38" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/><line x1="94.0" y1="239.0" x2="94.0" y2="277.0" stroke="#222222" stroke-width="1.3"/><line x1="306.0" y1="239.0" x2="306.0" y2="277.0" stroke="#222222" stroke-width="1.3"/><text text-anchor="middle" dominant-baseline="central" font-size="13" fill="#111111"><tspan x="200.0" y="250.0">Compile and run the</tspan><tspan x="200.0" y="266.0">visible test (sandbox)</tspan></text>
+<polygon points="200,295.0 290.0,330 200,365.0 110.0,330" fill="#FFF6E0" stroke="#222222" stroke-width="1.3"/><text text-anchor="middle" dominant-baseline="central" font-size="13" fill="#111111"><tspan x="200.0" y="322.0">Visible test</tspan><tspan x="200.0" y="338.0">passed?</tspan></text>
+<polygon points="200,383.0 310.0,428 200,473.0 90.0,428" fill="#FFF6E0" stroke="#222222" stroke-width="1.3"/><text text-anchor="middle" dominant-baseline="central" font-size="13" fill="#111111"><tspan x="200.0" y="412.0">Same code and</tspan><tspan x="200.0" y="428.0">same error as the</tspan><tspan x="200.0" y="444.0">previous attempt?</tspan></text>
+<polygon points="200,493.0 290.0,528 200,563.0 110.0,528" fill="#FFF6E0" stroke="#222222" stroke-width="1.3"/><text text-anchor="middle" dominant-baseline="central" font-size="13" fill="#111111"><tspan x="200.0" y="520.0">Repairs used</tspan><tspan x="200.0" y="536.0">&lt; 5?</tspan></text>
+<rect x="85.0" y="588.0" width="230" height="68" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/><text text-anchor="middle" dominant-baseline="central" font-size="13" fill="#111111"><tspan x="200.0" y="598.0">Repair prompt =</tspan><tspan x="200.0" y="614.0">description + visible</tspan><tspan x="200.0" y="630.0">test + last code</tspan><tspan x="200.0" y="646.0">+ error message</tspan></text>
+<circle cx="462" cy="600" r="4.5" fill="#222222"/>
+<rect x="377.0" y="626.0" width="170" height="52" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/><line x1="386.0" y1="626.0" x2="386.0" y2="678.0" stroke="#222222" stroke-width="1.3"/><line x1="538.0" y1="626.0" x2="538.0" y2="678.0" stroke="#222222" stroke-width="1.3"/><text text-anchor="middle" dominant-baseline="central" font-size="13" fill="#111111"><tspan x="462.0" y="636.0">Run the last code</tspan><tspan x="462.0" y="652.0">on the hidden tests</tspan><tspan x="462.0" y="668.0">(sandbox)</tspan></text>
+<polygon points="387.0,696.0 551.0,696.0 537.0,736.0 373.0,736.0" fill="#EEF5EA" stroke="#222222" stroke-width="1.3"/><text text-anchor="middle" dominant-baseline="central" font-size="13" fill="#111111"><tspan x="462.0" y="708.0">Record: solved, calls,</tspan><tspan x="462.0" y="724.0">tokens, time</tspan></text>
+<rect x="412.0" y="752.0" width="100" height="28" rx="14.0" fill="#E8EEF7" stroke="#222222" stroke-width="1.3"/><text text-anchor="middle" dominant-baseline="central" font-size="13" fill="#111111"><tspan x="462.0" y="766.0">End</tspan></text>
+<text text-anchor="start" dominant-baseline="central" font-size="12" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" fill="#111111"><tspan x="207.0" y="375.0">no</tspan></text>
+<text text-anchor="start" dominant-baseline="central" font-size="12" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" fill="#111111"><tspan x="207.0" y="483.0">no</tspan></text>
+<text text-anchor="start" dominant-baseline="central" font-size="12" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" fill="#111111"><tspan x="207.0" y="573.0">yes</tspan></text>
+<text text-anchor="start" dominant-baseline="central" font-size="12" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" fill="#111111"><tspan x="302.0" y="319.0">yes</tspan></text>
+<text text-anchor="start" dominant-baseline="central" font-size="12" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" fill="#111111"><tspan x="322.0" y="417.0">yes</tspan></text>
+<text text-anchor="start" dominant-baseline="central" font-size="12" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" fill="#111111"><tspan x="302.0" y="517.0">no</tspan></text>
+<text text-anchor="start" dominant-baseline="central" font-size="12" font-style="italic" fill="#111111"><tspan x="24.0" y="384.0">next</tspan><tspan x="24.0" y="400.0">attempt</tspan><tspan x="24.0" y="416.0">(repair)</tspan></text>
+<text text-anchor="start" dominant-baseline="central" font-size="12" font-style="italic" fill="#111111"><tspan x="470.0" y="372.0">end of</tspan><tspan x="470.0" y="388.0">the loop</tspan></text>
+</svg>
