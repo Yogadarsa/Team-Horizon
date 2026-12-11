@@ -317,49 +317,74 @@ for lim, val in ((resource.RLIMIT_AS, mem), (resource.RLIMIT_CPU, cpu), (resourc
 sys.dont_write_bytecode = True
 
 # Audit hook (PEP 578). Python calls it before file, process and network actions and the
-# generated code can't remove it. Only the temp folder is writable. The project folder (where the
-# hidden tests are) and private config can't be read. No subprocesses, sockets or ctypes.
+# generated code can't remove it.
+#   read:  only the temp folder and Python's own folders (standard library, site-packages)
+#   write: only the temp folder
+#   never: the project folder (hidden tests, results) and private config, even if it lies inside
+#          one of the folders above
+#   no subprocesses, sockets, ctypes, sqlite files outside the temp folder, or changing other processes
 ALLOW = os.path.realpath(os.path.dirname(path))
 PROTECTED = [os.path.realpath(p) for p in sys.argv[5:]]
+READ_ROOTS = {ALLOW}
+for p in [sys.prefix, sys.base_prefix, sys.exec_prefix, sys.base_exec_prefix] + sys.path:
+    if p:
+        READ_ROOTS.add(os.path.realpath(p))
+READ_ROOTS |= {"/dev/null", "/dev/urandom", "/dev/random", os.path.realpath("/usr/share/zoneinfo")}
+READ_ROOTS.discard("/")
 WRITE = os.O_WRONLY | os.O_RDWR | os.O_APPEND | os.O_CREAT | os.O_TRUNC
 FILE_EVENTS = {"os.remove", "os.rmdir", "os.mkdir", "os.rename", "os.replace", "os.chmod", "os.chown",
                "os.truncate", "os.utime", "os.symlink", "os.link", "shutil.rmtree", "shutil.move",
                "shutil.copyfile", "shutil.copytree"}
+READ_EVENTS = {"open", "os.listdir", "os.scandir", "glob.glob"}
 BLOCKED = {"subprocess.Popen", "os.system", "os.exec", "os.posix_spawn", "os.spawn", "os.fork",
-           "os.forkpty", "pty.spawn", "os.kill", "os.killpg", "socket.connect", "socket.bind",
-           "socket.sendto", "socket.sendmsg", "socket.getaddrinfo", "urllib.Request", "ctypes.dlopen"}
+           "os.forkpty", "pty.spawn", "os.kill", "os.killpg", "resource.prlimit", "socket.connect",
+           "socket.bind", "socket.sendto", "socket.sendmsg", "socket.getaddrinfo", "urllib.Request",
+           "ctypes.dlopen"}
+BLOCKED_IMPORTS = {"ctypes", "_ctypes", "cffi"}
 
-def inside(p):
+def real(p):
     try:
-        rp = os.path.realpath(os.fsdecode(p))
+        return os.path.realpath(os.fsdecode(p if p != "" else "."))
     except Exception:
-        return False
-    return rp == ALLOW or rp.startswith(ALLOW + os.sep)
+        return None
 
-def protected(p):
-    try:
-        rp = os.path.realpath(os.fsdecode(p))
-    except Exception:
-        return False
-    return any(rp == d or rp.startswith(d + os.sep) for d in PROTECTED)
+def under(rp, roots):
+    return rp is not None and any(rp == d or rp.startswith(d + os.sep) for d in roots)
 
 def hook(event, args):
-    if event in ("open", "os.listdir", "os.scandir", "glob.glob") and args:
+    if event in READ_EVENTS and args:
         p = args[0]
-        if p is not None and not isinstance(p, int) and protected(p if p != "" else "."):
-            raise PermissionError(f"sandbox: access to protected files is blocked ({p})")
-    if event == "open":
-        p, mode, flags = (tuple(args) + (None, None, None))[:3]
         if p is None or isinstance(p, int):
             return
-        writing = (isinstance(mode, str) and any(c in mode for c in "wax+")) or (isinstance(flags, int) and flags & WRITE)
-        if writing and not inside(p):
-            raise PermissionError(f"sandbox: writing outside the temp folder is blocked ({p})")
+        rp = real(p)
+        if under(rp, PROTECTED):
+            raise PermissionError(f"sandbox: access to protected files is blocked ({p})")
+        if event == "open":
+            mode, flags = (tuple(args) + (None, None))[1:3]
+            writing = (isinstance(mode, str) and any(c in mode for c in "wax+")) or (isinstance(flags, int) and flags & WRITE)
+            if writing and not under(rp, [ALLOW]):
+                raise PermissionError(f"sandbox: writing outside the temp folder is blocked ({p})")
+        if not under(rp, READ_ROOTS):
+            raise PermissionError(f"sandbox: reading outside the temp folder is blocked ({p})")
     elif event in FILE_EVENTS:
-        if not all(inside(a) for a in args if isinstance(a, (str, bytes, os.PathLike))):
+        if not all(under(real(a), [ALLOW]) for a in args if isinstance(a, (str, bytes, os.PathLike))):
             raise PermissionError(f"sandbox: {event} outside the temp folder is blocked")
-    elif event in BLOCKED or (event == "import" and args and args[0] in ("ctypes", "_ctypes", "cffi")):
+    elif event == "sqlite3.connect":
+        db = args[0] if args else ":memory:"
+        if db not in (":memory:", "", b":memory:", b"") and not under(real(db), [ALLOW]):
+            raise PermissionError("sandbox: sqlite files outside the temp folder are blocked")
+    elif event in BLOCKED or (event == "import" and args and args[0] in BLOCKED_IMPORTS):
         raise PermissionError(f"sandbox: {event} is blocked")
+
+# subprocess starts programs through _posixsubprocess.fork_exec, which has no audit event of its own.
+# Popen is already caught above; this also closes the direct way. "import subprocess" alone still works.
+try:
+    import _posixsubprocess
+    def _no_fork_exec(*a, **k):
+        raise PermissionError("sandbox: _posixsubprocess.fork_exec is blocked")
+    _posixsubprocess.fork_exec = _no_fork_exec
+except ImportError:
+    pass
 
 sys.addaudithook(hook)
 sys.argv = [path]
@@ -410,9 +435,10 @@ def sandbox_prefix():
 
 def sandbox_info():
     sandbox_prefix()
-    return (f"namespaces: {_SANDBOX[0]}; audit hook: no writes/deletes outside the temp folder, "
-            "no reading of the project folder (dataset, results) or private config, "
-            "no new processes, no sockets, no ctypes; limits: time, CPU, memory, file size")
+    return (f"namespaces: {_SANDBOX[0]}; audit hook: reads only in the temp folder and Python's own folders, "
+            "writes/deletes only in the temp folder, project folder (dataset, results) and private config "
+            "never readable, no new processes, no sockets, no ctypes; limits: time, CPU, memory, "
+            "file size, output size")
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent  # Team-Horizon: Dataset/ (hidden tests), results/, src/
@@ -425,32 +451,49 @@ def protected_paths():
                              home / ".git-credentials", home / ".netrc")]
 
 
+def _tail(path, n=65536):
+    """Last n bytes of a file as text (the error message is at the end of stderr)."""
+    with open(path, "rb") as f:
+        f.seek(max(0, os.path.getsize(path) - n))
+        return f.read().decode("utf-8", errors="replace")
+
+
 def run_code(program, timeout):
     """Run generated code + tests in a separate, isolated Python process with time and resource limits,
-    inside the sandbox (no network, read-only home) when available."""
-    with tempfile.TemporaryDirectory(dir="/tmp" if os.path.isdir("/tmp") else None) as d:
+    inside the sandbox (no network, own process tree) when available.
+    stdout and stderr go to files in a second temp folder that the program can't open. The file size
+    limit also applies to them, so a program that prints too much is stopped (output limit)."""
+    tmp = "/tmp" if os.path.isdir("/tmp") else None
+    with tempfile.TemporaryDirectory(dir=tmp) as d, tempfile.TemporaryDirectory(dir=tmp) as out:
         path = Path(d) / "prog.py"
         path.write_text(program, encoding="utf-8")
         cmd = sandbox_prefix() + [sys.executable, "-I", "-c", _LAUNCHER,
                str(LIMITS["mem_mb"] * 2**20), str(timeout + 1), str(LIMITS["fsize_mb"] * 2**20), str(path),
                *protected_paths()]
+        cap = LIMITS["fsize_mb"] * 2**20
+        out_path, err_path = Path(out) / "stdout", Path(out) / "stderr"
         t0 = time.perf_counter()
-        p = subprocess.Popen(cmd, cwd=d, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                             stdin=subprocess.DEVNULL, text=True, start_new_session=True)
-        try:
-            _, stderr = p.communicate(timeout=timeout)
-        except subprocess.TimeoutExpired:
+        with open(out_path, "wb") as fo, open(err_path, "wb") as fe:
+            p = subprocess.Popen(cmd, cwd=d, stdout=fo, stderr=fe, stdin=subprocess.DEVNULL,
+                                 start_new_session=True)
             try:
-                os.killpg(p.pid, signal.SIGKILL)  # kill the program and anything it started
-            except ProcessLookupError:
-                pass
-            p.communicate()
-            return "timeout", f"exceeded {timeout}s", time.perf_counter() - t0
+                p.wait(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                try:
+                    os.killpg(p.pid, signal.SIGKILL)  # kill the program and anything it started
+                except ProcessLookupError:
+                    pass
+                p.wait()
+                return "timeout", f"exceeded {timeout}s", time.perf_counter() - t0
         dt = time.perf_counter() - t0
+        too_much = max(out_path.stat().st_size, err_path.stat().st_size) >= cap
+        stderr = _tail(err_path)
     if p.returncode == 0:
         return "passed", "", dt
     if p.returncode in (-signal.SIGXCPU, 128 + signal.SIGXCPU):
         return "timeout", "CPU time limit exceeded", dt
+    if too_much:
+        return "runtime_error", f"output limit exceeded ({LIMITS['fsize_mb']} MB)", dt
     lines = stderr.strip().splitlines()
     last = lines[-1] if lines else f"killed (exit code {p.returncode})"
     if "MemoryError" in last:

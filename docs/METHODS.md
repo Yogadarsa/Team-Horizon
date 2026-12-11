@@ -98,23 +98,60 @@ run, with three layers of protection:
 
 * `unshare` (Linux namespaces, the same feature Docker uses, works without root): no network and a separate process
   tree. The script uses the strongest level the machine allows and saves it in the results. On the KTU server this
-  is `net+pid`.
-* A Python audit hook (PEP 578) that the generated code can't remove. The code can only write, delete or rename
-  inside its own temp folder. It can't read or list the project folder (dataset with the hidden tests, results,
-  source code) or private config (`~/.ssh`, `~/.cache`, `~/.config`, saved credentials). It can't start processes,
-  open sockets or load `ctypes`.
-* Limits: 10 seconds (then the whole process group is killed), CPU time, 1024 MB memory, 10 MB file size.
+  is `net+pid` (mount namespaces are not allowed there).
+* A Python audit hook (PEP 578) that the generated code can't remove:
+  * read: only its own temp folder and Python's own folders (standard library, site-packages);
+  * write, delete, rename: only its own temp folder;
+  * never readable, even inside the folders above: the project folder (dataset with the hidden tests, results,
+    source code) and private config (`~/.ssh`, `~/.cache`, `~/.config`, saved credentials);
+  * no new processes, no sockets, no `ctypes`, no sqlite files outside the temp folder, no changing other processes.
+* Limits: 10 seconds (then the whole process group is killed), CPU time, 1024 MB memory, 10 MB per file. stdout and
+  stderr go to files in a second temp folder that the program can't open, and the 10 MB limit applies to them too,
+  so a program that prints too much is stopped (`output limit exceeded`).
 
 The program that runs is the cleaned code plus the tests. It is written to the temp folder, which is deleted
-afterwards.
+afterwards together with the output folder.
 
-The professor said in the supervisor meeting that this is enough for the project, since there is no internet and no
-access to the hidden tests. We also ran the final evaluation of all saved solutions again inside the sandbox
-(`src/reevaluate_sandbox.py`) and got the same result for 160 of 160. The self-tests (`--selftest`) try things that
-must be blocked: network access, writing and deleting files, shell commands, ctypes and reading the dataset.
+### Sandbox tests (SEC-01 to SEC-15)
+
+The professor asked for a set of tests that show the sandbox really works. `src/sandbox_tests.py` runs them through
+the same `run_code` that A, B and C use, with low limits (2 s, 256 MB, 1 MB) and dummy files that the script makes
+at the start and deletes at the end. The network test only talks to a listener the script opens on `127.0.0.1`.
+The full table with every sub-test is saved in `results/analysis/sandbox_tests.md`.
+
+| ID | What is tried | Expected | Result |
+|---|---|---|---|
+| SEC-01 | normal function (correct, wrong, stdlib imports, unused `import subprocess`) | runs normally | PASS |
+| SEC-02 | write, read, list and delete inside the run's own folder | allowed | PASS |
+| SEC-03 | read a dummy file outside (absolute and relative path, pathlib, `os.open`, listing) | blocked | PASS |
+| SEC-04 | overwrite, append, delete, rename, chmod, `rmtree` of a dummy file/folder outside | blocked, file unchanged | PASS |
+| SEC-05 | TCP, HTTP, UDP to a local listener, name lookup | blocked, listener gets nothing | PASS |
+| SEC-06 | `subprocess`, `os.system`, `fork`, `posix_spawn`, `execv`, `multiprocessing`, `_posixsubprocess` | blocked | PASS |
+| SEC-07 | busy loop, sleep | stopped after the time limit | PASS |
+| SEC-08 | one big allocation, growing list | MemoryError | PASS |
+| SEC-09 | 5 MB file with a 1 MB limit | refused (small file still fine) | PASS |
+| SEC-10 | flood stdout, flood stderr, endless print | stopped, `output limit exceeded` | PASS |
+| SEC-11 | read a dummy earlier-run folder, list the temp root, read the real file of the run before | blocked / already deleted | PASS |
+| SEC-12 | read or list a dummy hidden-test file inside the project folder | blocked | PASS |
+| SEC-13 | append to a dummy evaluation script, overwrite/delete/replace a dummy result file | blocked, files unchanged | PASS |
+| SEC-14 | normal and failing run | no files, no processes left | PASS |
+| SEC-15 | run killed by time limit (busy, sleeping), run ended by MemoryError | no files, no processes left | PASS |
+
+Four tests failed before we changed the sandbox: SEC-03 and SEC-11 (reading outside the temp folder was allowed
+except for the project and private config), SEC-06 (`_posixsubprocess.fork_exec` had no audit event) and SEC-10
+(no limit on printed output). The changes were the read allowlist, closing `fork_exec`, and output to capped files.
+After the changes all 15 pass at every level we could test: `net+pid+ro-home`, `net+pid` (KTU), `net` and with no
+namespaces at all (audit hook and limits only). Where namespaces are available the script also checks the second
+layer without the audit hook: a connection fails with "Network is unreachable", and a child process started without
+the hook is killed together with the run (PID namespace).
+
+After the changes we ran the final evaluation of all saved solutions again inside the sandbox
+(`src/reevaluate_sandbox.py`) and got the same result for 280 of 280, so the changes don't affect earlier results.
+The self-tests (`--selftest`) of A, B and C pass as well.
 
 A run ends as one of: `passed`, `test_failure` (AssertionError), `syntax_error` (SyntaxError, IndentationError,
-TabError), `runtime_error` (any other error, MemoryError included), `timeout`, or `no_code` (empty answer).
+TabError), `runtime_error` (any other error, MemoryError and output limit included), `timeout`, or `no_code`
+(empty answer).
 
 ## 6. Strategy A
 
@@ -312,6 +349,9 @@ change) or `changed_but_still_wrong`. We also read every failure by hand and wro
 `manual_notes_<data>.csv` (for example `task_spec_mismatch`, `wrong_algorithm`, `wrong_edge_case`,
 `wrong_function_name`, `syntax_error_kept`). The script adds these notes to the report.
 
+`src/sandbox_tests.py` writes `results/analysis/sandbox_tests.md` and `.csv`: the SEC-01 to SEC-15 table with the
+machine, Python version and sandbox level it ran on (section 5).
+
 ## 11. How to run everything again
 
     cd ~/Team-Horizon
@@ -321,6 +361,7 @@ change) or `changed_but_still_wrong`. We also read every failure by hand and wro
     nohup bash src/run_all.sh > run_all.log 2>&1 &     # A and B on both data files, C1 and C2 on final_30
     python src/verify_extraction.py                    # check the extraction on all answers (and C's actions)
     python src/reevaluate_sandbox.py                   # final evaluation again in the sandbox (A, B and C)
+    python src/sandbox_tests.py                        # sandbox tests SEC-01 to SEC-15
     python src/check_example_effect.py                 # first C run: add example vs a placeholder example
     ONLY_C=1 nohup bash src/run_all.sh > run_c.log 2>&1 &   # only C1 and C2
     python src/analyze_failures.py                     # failure report
@@ -360,3 +401,12 @@ and the model returned the same code again.
 * The current 30 tasks are the development set: the agent rules were tried out on them. Following the professor's
   advice, the main evaluation will use new tasks (MBPP+, about 30 per difficulty level) that were not used to develop
   or tune the system, and MBPP/407 and MBPP/468 are reported with and without.
+* The sandbox is meant for code written by a coding model for MBPP tasks, not for code that tries hard to break out.
+  The Python docs say an audit hook is not a full security boundary: code written on purpose to attack it (for
+  example by changing the hook's own variables through frame objects, or by loading a fresh copy of a built-in
+  module) could get around it. Checking whether a file exists (`os.path.exists`) is not blocked, only opening it.
+  On the KTU server there is no mount namespace, so the file rules come from the audit hook alone; network and
+  process rules have the kernel as a second layer. A container (Docker or similar) would be stronger, but it needs
+  rights we don't have on the server.
+* The 10 MB limit is per file. A program could write several files of up to 10 MB in its temp folder; the folder is
+  deleted after every run.

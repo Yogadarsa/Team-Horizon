@@ -53,6 +53,8 @@ done
 echo "===== $(date '+%H:%M') checks ====="
 $PY_Q src/verify_extraction.py --quiet
 $PY_Q src/reevaluate_sandbox.py
+$PY_D src/sandbox_tests.py > /dev/null && echo "sandbox tests passed with the DeepSeek python too"
+$PY_Q src/sandbox_tests.py
 $PY_Q src/analyze_failures.py --data mbpp_final_30
 $PY_Q src/analyze_failures.py --data mbpp_initial_10
 echo "===== $(date '+%H:%M') ALL DONE ====="
