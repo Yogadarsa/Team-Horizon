@@ -6,7 +6,17 @@ saved in its JSON file under `settings`.
 
 ## 1. Tasks
 
-We use MBPP (the sanitized version). The tasks we picked are in `Dataset/`:
+**Main experiment (from protocol v1.0).** 90 new tasks from MBPP+ v0.2.0 (EvalPlus), 30 per difficulty tier, in
+`Dataset/mbppplus_main_90.jsonl`, plus 6 separate development tasks in `Dataset/mbppplus_dev_6.jsonl`. How they were
+selected, how difficulty is measured and which tasks were replaced after the review is in `docs/PROTOCOL.md`
+(section 3) and `Dataset/mbppplus_selection.csv` / `mbppplus_review.csv`; the files are built by
+`src/select_mbppplus.py`. In these rows `test_list[0]` is the assert from the MBPP+ prompt (the visible test) and
+`hidden_tests` is the final evaluation program: every MBPP+ input (base + plus, 39 to 131 per task) with the expected
+output of the reference solution, compared the way EvalPlus does. `normalize()` uses `hidden_tests` instead of
+`test_list` when it is there, so the prompts and the strategies are unchanged. Our hidden-test program gives the same
+verdict as EvalPlus's own checker on all 168 distinct pilot solutions (`src/check_mbppplus_harness.py`).
+
+**Pilot.** We used MBPP (the sanitized version). The pilot tasks are in `Dataset/`:
 
 * `mbpp_final_30.jsonl`: 30 tasks, 10 Easy, 10 Medium, 10 Hard
 * `mbpp_initial_10.jsonl`: 10 tasks we used for the first tests. All 10 are also in `final_30`, so the two files
@@ -159,7 +169,8 @@ layer without the audit hook: a connection fails with "Network is unreachable", 
 the hook is killed together with the run (PID namespace).
 
 After the changes we ran the final evaluation of all saved solutions again inside the sandbox
-(`src/reevaluate_sandbox.py`) and got the same result for 280 of 280, so the changes don't affect earlier results.
+(`src/reevaluate_sandbox.py`) and got the same result for 280 of 280 (Qwen and DeepSeek), so the changes don't
+affect earlier results.
 The same script also runs every visible-test check of B and C again, the feedback the model saw during the run.
 With the Seed-Coder runs added, all 420 final solutions and all 322 feedback checks give the same result as in the
 runs. So Qwen and DeepSeek (run with the older sandbox) and Seed-Coder (run with the new one) worked under the same
@@ -201,8 +212,9 @@ The loop stops in one of three cases, checked in this order after every LLM call
 At the end, the last code is run on all tests, the same way as in A. Passing the visible test doesn't mean passing
 the hidden ones. We count those cases as `dev_passed_but_hidden_failed`.
 
-To compare with A, B also runs attempt 1 on all tests (`first_status`). This run is only for checking: it isn't
-timed and the model never sees it.
+To compare with A, B also runs attempt 1 on all tests (`first_status`). This run is only for checking: the model
+never sees it and it is not used by the loop. In the pilot it was not timed; from protocol v1.0 its time is saved
+in its own column, `diagnostic_exec_time_s`, and it is not part of `exec_time_s` or `total_time_s`.
 
 ## 8. Strategy C (C1 and C2)
 
@@ -276,7 +288,9 @@ was checked: with and without the early stop, every task got the same status and
 of generated tokens and the time went down.
 
 For comparison with A and B, the first code (the agent's own in C1, A's in C2) is also run on all tests
-(`first_code_status`). The agent never sees this run and it isn't timed. In C2 it should match A's result.
+(`first_code_status`). The agent never sees this run. In C2 it should match A's result. As in B, from protocol
+v1.0 its time (and the time of the final visible-test check) goes to `diagnostic_exec_time_s`, not into the
+strategy's execution time.
 
 The first C runs (before the 6-version limit and before C2) are kept in `results/archive_c_before_version_limit/`.
 In those runs no task had more than 5 versions, but the limit was not checked by the code, so we ran C1 again with
@@ -318,7 +332,21 @@ Per task (CSV). A, B and C have the same columns, and B and C have some more:
 | C only: `steps`, `stop_reason`, `n_write_code`, `n_read_code`, `n_check_syntax`, `n_run_tests` | how many steps and which actions |
 | C only: `format_errors`, `format_fixes`, `code_ignored`, `multi_action_replies` | the reply problems from section 8 |
 | C only: `tested_before_submit`, `first_code_status`, `final_dev_passed` | whether the agent ran the tests before submitting, its first code on all tests, whether the final code passes the visible test |
-| C only: `start`, `code_versions` | where the first code came from (own / A) and how many versions were saved |
+| C only: `start` | where the first code came from (own / A) |
+
+From protocol v1.0 every strategy also has these columns, with the same meaning (`docs/PROTOCOL.md`, section 7):
+
+| Column | What it is |
+|---|---|
+| `first_code_status` | first code on the hidden tests (A: its only code; B: = `first_status`). Diagnostic |
+| `visible_passed` | the final code passes the visible test (for A this is a diagnostic run) |
+| `tested_final` | the strategy itself ran the visible test on the final code after its last change (A: 0). A run that stops at a compile error does not count as a test |
+| `test_runs` | visible-test runs done by the strategy (A: 0; B: attempts that compiled; C: `run_tests` on code that compiled) |
+| `code_versions`, `distinct_code_versions` | code versions produced (A: 1; B: answers with code; C: saved versions) and how many of them are different |
+| `diagnostic_exec_time_s` | time of the diagnostic runs; not part of `exec_time_s` or `total_time_s` |
+
+An LLM call in C is not necessarily a repair: `repair_calls` in C is simply every call after the first. For
+repairs, regressions and resource use the main analysis uses the columns above.
 
 Execution times include starting Python and the sandbox. The server is shared, so times can only be compared within
 the same setup. Tokens and LLM calls don't depend on the hardware, so they are the main cost numbers.
@@ -371,6 +399,13 @@ change) or `changed_but_still_wrong`. We also read every failure by hand and wro
 `src/sandbox_tests.py` writes `results/analysis/sandbox_tests.md` and `.csv`: the SEC-01 to SEC-15 table with the
 machine, Python version and sandbox level it ran on (section 5).
 
+`src/analyze_main.py` is the analysis of the main experiment fixed in the protocol: solve rates with Wilson
+intervals (overall and per tier), Cochran's Q and pairwise exact McNemar tests with Holm correction and Newcombe
+intervals, Wilcoxon tests on calls and tokens, and the behaviour table (repaired, regressed, untested final code,
+visible-only). Everything is given with and without the tasks in `Dataset/mbppplus_main_90_posthoc_flags.csv`. It
+writes `results/analysis/main_<data>.md` and four CSV files. It was tested on the pilot data
+(`--data mbpp_final_30 --flags 407,468`).
+
 ## 11. How to run everything again
 
     cd ~/Team-Horizon
@@ -387,12 +422,24 @@ machine, Python version and sandbox level it ran on (section 5).
     ONLY_C=1 nohup bash src/run_all.sh > run_c.log 2>&1 &   # only C1 and C2
     python src/analyze_failures.py                     # failure report
 
+Main experiment (protocol v1.0):
+
+    pip install evalplus                               # only needed to rebuild the task files
+    python src/select_mbppplus.py --check              # rebuild the MBPP+ task files and compare with the saved ones
+    python src/check_mbppplus_harness.py               # our hidden-test program vs EvalPlus's checker
+    PHASE=dev  nohup bash src/run_main.sh > run_dev.log 2>&1 &    # 6 dev tasks, all models and strategies
+    PHASE=main nohup bash src/run_main.sh > run_main.log 2>&1 &   # 90 tasks; stops if the frozen files changed
+    python src/analyze_main.py --data mbppplus_main_90
+
 On 22 Nov we ran all A and B experiments again with the final code. Every task in all 8 runs got the same result as
 before. Going from 1 + 4 to 1 + 5 repairs changed nothing: only one task (DeepSeek, MBPP/103) used the extra call,
 and the model returned the same code again.
 
 ## 12. Limitations
 
+* The points below are about the pilot (30 MBPP tasks). The main experiment answers the first three: 90 new MBPP+
+  tasks (30 per tier) with many more hidden tests, a difficulty rule that is the same for every task, and a review
+  of every task before the run (`docs/PROTOCOL.md`).
 * 30 tasks is only a pilot. A difference of a few tasks doesn't mean much statistically. For a journal paper the
   professor wants at least 30 tasks per difficulty level and a statistical test.
 * MBPP has only 3 tests per task, so a wrong solution can sometimes pass. MBPP+, which has more hidden tests, would

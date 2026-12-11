@@ -1,0 +1,37 @@
+set,model,pair,diff,ci_low,ci_high,b,c,p_exact,p_holm,cochran_q,cochran_p
+all tasks,Qwen,A-B,0.1,-0.0346,0.2493,0,3,0.25,1.0,5.4,0.1447
+all tasks,Qwen,A-C1,0.1,-0.065,0.269,1,4,0.375,1.0,5.4,0.1447
+all tasks,Qwen,A-C2,0.1,-0.0346,0.2493,0,3,0.25,1.0,5.4,0.1447
+all tasks,Qwen,B-C1,0.0,-0.14,0.14,1,1,1.0,1.0,5.4,0.1447
+all tasks,Qwen,B-C2,0.0,-0.1097,0.1097,0,0,1.0,1.0,5.4,0.1447
+all tasks,Qwen,C1-C2,0.0,-0.14,0.14,1,1,1.0,1.0,5.4,0.1447
+all tasks,DeepSeek,A-B,0.0,-0.0975,0.0975,0,0,1.0,1.0,11.88,0.0078
+all tasks,DeepSeek,A-C1,-0.2,-0.3737,-0.013,7,1,0.0703,0.4219,11.88,0.0078
+all tasks,DeepSeek,A-C2,-0.0333,-0.149,0.0753,1,0,1.0,1.0,11.88,0.0078
+all tasks,DeepSeek,B-C1,-0.2,-0.3737,-0.013,7,1,0.0703,0.4219,11.88,0.0078
+all tasks,DeepSeek,B-C2,-0.0333,-0.149,0.0753,1,0,1.0,1.0,11.88,0.0078
+all tasks,DeepSeek,C1-C2,0.1667,-0.0107,0.3337,1,6,0.125,0.5,11.88,0.0078
+all tasks,Seed-Coder,A-B,0.0,-0.0975,0.0975,0,0,1.0,1.0,0.0,1.0
+all tasks,Seed-Coder,A-C1,0.0,-0.0975,0.0975,0,0,1.0,1.0,0.0,1.0
+all tasks,Seed-Coder,A-C2,0.0,-0.0975,0.0975,0,0,1.0,1.0,0.0,1.0
+all tasks,Seed-Coder,B-C1,0.0,-0.0975,0.0975,0,0,1.0,1.0,0.0,1.0
+all tasks,Seed-Coder,B-C2,0.0,-0.0975,0.0975,0,0,1.0,1.0,0.0,1.0
+all tasks,Seed-Coder,C1-C2,0.0,-0.0975,0.0975,0,0,1.0,1.0,0.0,1.0
+without flagged tasks,Qwen,A-B,0.1071,-0.0432,0.2759,0,3,0.25,1.0,5.4,0.1447
+without flagged tasks,Qwen,A-C1,0.1071,-0.064,0.2839,1,4,0.375,1.0,5.4,0.1447
+without flagged tasks,Qwen,A-C2,0.1071,-0.0432,0.2759,0,3,0.25,1.0,5.4,0.1447
+without flagged tasks,Qwen,B-C1,0.0,-0.1455,0.1455,1,1,1.0,1.0,5.4,0.1447
+without flagged tasks,Qwen,B-C2,0.0,-0.1298,0.1298,0,0,1.0,1.0,5.4,0.1447
+without flagged tasks,Qwen,C1-C2,0.0,-0.1455,0.1455,1,1,1.0,1.0,5.4,0.1447
+without flagged tasks,DeepSeek,A-B,0.0,-0.1153,0.1153,0,0,1.0,1.0,11.88,0.0078
+without flagged tasks,DeepSeek,A-C1,-0.2143,-0.4034,-0.0114,7,1,0.0703,0.4219,11.88,0.0078
+without flagged tasks,DeepSeek,A-C2,-0.0357,-0.17,0.0875,1,0,1.0,1.0,11.88,0.0078
+without flagged tasks,DeepSeek,B-C1,-0.2143,-0.4034,-0.0114,7,1,0.0703,0.4219,11.88,0.0078
+without flagged tasks,DeepSeek,B-C2,-0.0357,-0.17,0.0875,1,0,1.0,1.0,11.88,0.0078
+without flagged tasks,DeepSeek,C1-C2,0.1786,-0.0133,0.3609,1,6,0.125,0.5,11.88,0.0078
+without flagged tasks,Seed-Coder,A-B,0.0,-0.1153,0.1153,0,0,1.0,1.0,0.0,1.0
+without flagged tasks,Seed-Coder,A-C1,0.0,-0.1153,0.1153,0,0,1.0,1.0,0.0,1.0
+without flagged tasks,Seed-Coder,A-C2,0.0,-0.1153,0.1153,0,0,1.0,1.0,0.0,1.0
+without flagged tasks,Seed-Coder,B-C1,0.0,-0.1153,0.1153,0,0,1.0,1.0,0.0,1.0
+without flagged tasks,Seed-Coder,B-C2,0.0,-0.1153,0.1153,0,0,1.0,1.0,0.0,1.0
+without flagged tasks,Seed-Coder,C1-C2,0.0,-0.1153,0.1153,0,0,1.0,1.0,0.0,1.0

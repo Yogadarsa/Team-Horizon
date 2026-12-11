@@ -29,7 +29,7 @@ ap.add_argument("--quiet", action="store_true")
 a = ap.parse_args()
 
 tasks = {}
-for f in glob.glob("Dataset/mbpp_*.jsonl"):
+for f in glob.glob("Dataset/mbpp_*.jsonl") + glob.glob("Dataset/mbppplus_*.jsonl"):
     for line in open(f, encoding="utf-8"):
         if line.strip():
             row = json.loads(line)

@@ -52,12 +52,21 @@ CSV_FIELDS = [
     "gen_time_s", "initial_gen_time_s", "repair_gen_time_s",
     "eval_exec_time_s", "feedback_exec_time_s", "exec_time_s", "total_time_s",
     "ambiguous_extractions",  # answers with several DIFFERENT candidate code blocks (see extract_code_info)
+    # same meaning for every strategy (see docs/PROTOCOL.md, resource accounting):
+    "first_code_status",       # first code on the final (hidden) tests; diagnostic, never shown to the model
+    "visible_passed",          # final code passes the visible test (diagnostic for A)
+    "tested_final",            # the strategy ran the visible test on the final code after its last change
+    "test_runs",               # visible-test executions done by the strategy itself
+    "code_versions",           # code versions produced (A: 1; B: one per answer with code; C: saved versions)
+    "distinct_code_versions",  # different code texts among them
+    "diagnostic_exec_time_s",  # time of the diagnostic runs; NOT part of exec_time_s / total_time_s
 ]
 INT_FIELDS = {"solved", "llm_calls", "repair_calls", "input_tokens", "output_tokens", "initial_input_tokens",
               "initial_output_tokens", "repair_input_tokens", "repair_output_tokens", "iterations",
-              "ambiguous_extractions"}
+              "ambiguous_extractions", "visible_passed", "tested_final", "test_runs", "code_versions",
+              "distinct_code_versions"}
 FLOAT_FIELDS = {"gen_time_s", "initial_gen_time_s", "repair_gen_time_s", "eval_exec_time_s",
-                "feedback_exec_time_s", "exec_time_s", "total_time_s"}
+                "feedback_exec_time_s", "exec_time_s", "total_time_s", "diagnostic_exec_time_s"}
 EXTRACTION_RULE = ("Python code blocks that define the function called in the visible test; one or identical -> "
                    "that block, several different -> the last one (flagged ambiguous); model's own top-level "
                    "test code removed")
@@ -84,13 +93,18 @@ def normalize(row, dataset):
     text = row["text"] if "text" in row else row["prompt"]
     setup = row.get("test_setup_code") or "\n".join(row.get("test_imports") or [])
     prompt = f"{text}\nYour code must pass this test:\n{row['test_list'][0]}"
+    # MBPP+ rows (src/select_mbppplus.py) carry the full hidden test program; the prompt and the visible
+    # test are built the same way as for MBPP.
+    tests = row["hidden_tests"] if row.get("hidden_tests") else "\n".join(row["test_list"])
     return {
         "task_id": f"MBPP/{row['task_id']}",
         "difficulty": row.get("difficulty", ""),
         "prompt": prompt,
         "entry_point": None,
         "func_name": called_function(row["test_list"][0]),  # used to find the right code block
-        "tests": setup + "\n" + "\n".join(row["test_list"]) + "\n",
+        "tests": setup + "\n" + tests + "\n",
+        "visible_test": row["test_list"][0],
+        "setup": setup,
         "mock_output": row.get("code", ""),
     }
 
@@ -304,6 +318,27 @@ def add_tests_to_code(task, code):
     else:
         program = task["prompt"] + "\n\n" + code if task["entry_point"] else code
     return program + "\n\n" + task["tests"]
+
+
+def make_dev_test(test):
+    """Turn `assert f(x) == y` into a check that also reports what the code returned (feedback of B and C)."""
+    try:
+        node = ast.parse(test).body[0]
+        cmp = node.test
+        if (isinstance(node, ast.Assert) and isinstance(cmp, ast.Compare)
+                and len(cmp.ops) == 1 and isinstance(cmp.ops[0], ast.Eq)):
+            got, exp = ast.unparse(cmp.left), ast.unparse(cmp.comparators[0])
+            return (f"__got = {got}\n__exp = {exp}\n"
+                    f"if not (__got == __exp):\n"
+                    f"    raise AssertionError('expected ' + repr(__exp)[:200] + ', got ' + repr(__got)[:200])\n")
+    except (SyntaxError, IndexError, AttributeError):
+        pass
+    return test + "\n"  # other test shapes (e.g. math.isclose): plain assert
+
+
+def visible_program(task, code):
+    """Code + the visible test only (the test shown in the prompt)."""
+    return code + "\n\n" + task.get("setup", "") + "\n" + make_dev_test(task["visible_test"])
 
 
 def classify(last_line):
@@ -521,10 +556,14 @@ def run_task(task, backend, model_name, timeout):
     gen_time = time.perf_counter() - t0
     extracted, ext = extract_code_info(text, task.get("func_name"))
     code = remove_model_tests(extracted)
+    visible, t_diag = 0, 0.0
     if not code.strip():
         status, err, exec_time = "no_code", "empty model output", 0.0
     else:
         status, err, exec_time = run_code(add_tests_to_code(task, code), timeout)
+        if task.get("visible_test"):  # diagnostic: A never runs a test itself
+            v = run_code(visible_program(task, code), timeout)
+            visible, t_diag = int(v[0] == "passed"), v[2]
     row = {
         "task_id": task["task_id"], "difficulty": task.get("difficulty", ""),
         "model": model_name, "strategy": STRATEGY,
@@ -537,6 +576,9 @@ def run_task(task, backend, model_name, timeout):
         "eval_exec_time_s": round(exec_time, 3), "feedback_exec_time_s": 0.0,
         "exec_time_s": round(exec_time, 3), "total_time_s": round(gen_time + exec_time, 3),
         "ambiguous_extractions": int(ext["ambiguous"]),
+        "first_code_status": status, "visible_passed": visible, "tested_final": 0, "test_runs": 0,
+        "code_versions": int(bool(code.strip())), "distinct_code_versions": int(bool(code.strip())),
+        "diagnostic_exec_time_s": round(t_diag, 3),
     }
     gen = {"task_id": task["task_id"], "status": status, "error": err,
            "prompt_rendered": getattr(backend, "last_prompt", "") or f"[system]\n{SYSTEM_PROMPT}\n[user]\n{user}",

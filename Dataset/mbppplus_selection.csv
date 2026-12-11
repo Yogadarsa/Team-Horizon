@@ -1,0 +1,379 @@
+task_id,entry_point,ast_nodes,tier,n_tests,atol,sandbox_s,excluded,order,selected
+2,similar_elements,21,,111,0.0,,special EvalPlus grading rule,,
+3,is_not_prime,48,Hard,108,0.0,0.064,,39,dev
+4,heap_queue_largest,28,Medium,109,0.0,0.064,,63,
+6,differ_At_One_Bit_Pos,44,Hard,114,0.0,0.064,,33,main
+7,find_char_long,15,,105,0.0,,special EvalPlus grading rule,,
+8,square_nums,16,Easy,106,0.0,0.064,,98,
+9,find_Rotations,60,Hard,104,0.0,0.065,,77,
+11,remove_Occ,44,Hard,106,0.0,0.064,,23,main
+12,sort_matrix,18,Easy,109,0.0,0.115,,91,
+14,find_Volume,20,Easy,111,0.0,0.065,,3,main
+16,text_lowercase_underscore,18,Easy,116,0.0,0.064,,69,
+17,square_perimeter,10,,104,0.0,,pilot task,,
+18,remove_dirty_chars,24,,107,0.0,,pilot task,,
+19,test_duplicate,20,,105,0.0,,pilot task,,
+20,is_woodall,81,Hard,104,0.0,0.064,,87,
+56,check,29,Medium,128,0.0,0.065,,65,
+57,find_Max_Num,27,Medium,105,0.0,0.067,,51,
+58,opposite_Signs,15,,109,0.0,,pilot task,,
+59,is_octagonal,21,Easy,104,0.0,0.064,,11,main
+61,count_Substrings,104,,105,0.0,,pilot task,,
+62,smallest_num,20,,104,0.0,,pilot task,,
+63,max_difference,27,Medium,124,0.0,0.066,,6,main
+64,subject_marks,22,,120,0.0,,pilot task,,
+65,recursive_list_sum,50,Hard,115,0.0,0.064,,83,
+66,pos_count,21,,110,0.0,,pilot task,,
+67,bell_number,144,,105,0.0,,pilot task,,
+68,is_Monotonic,63,,105,0.0,,pilot task,,
+69,is_sublist,66,,105,0.0,,pilot task,,
+70,get_equal,25,Medium,121,0.0,0.064,,86,
+71,comb_sort,136,Hard,111,0.0,0.066,,81,
+72,dif_Square,13,Easy,107,0.0,0.064,,6,main
+74,is_samepatterns,82,Hard,120,0.0,0.064,,46,
+75,find_tuples,37,,109,0.0,,pilot task,,
+77,is_Diff,13,Easy,119,0.0,0.064,,36,
+79,word_len,16,,105,0.0,,pilot task,,
+80,tetrahedral_number,24,Medium,104,0.0,0.064,,58,
+82,volume_sphere,24,,108,0.0001,,pilot task,,
+84,sequence,102,,111,0.0,,pilot task,,
+85,surfacearea_sphere,21,Easy,108,0.0001,0.065,,57,
+86,centered_hexagonal_number,20,Easy,104,0.0,0.064,,39,
+87,merge_dictionaries_three,29,Medium,111,0.0,0.065,,18,main
+88,freq_count,19,,106,0.0,,pilot task,,
+89,closest_num,10,Easy,105,0.0,0.064,,79,
+90,len_log,19,Easy,106,0.0,0.064,,96,
+91,find_substring,21,Easy,105,0.0,0.064,,77,
+92,is_undulating,64,Hard,104,0.0,0.065,,90,
+93,power,12,,113,0.0,,pilot task,,
+94,index_minimum,25,Medium,109,0.0,0.064,,53,
+95,Find_Min_Length,24,Medium,108,0.0,0.064,,74,
+96,divisor,31,Medium,104,0.0,0.165,,44,
+97,frequency_lists,36,,106,0.0,,pilot task,,
+98,multiply_num,29,Medium,113,0.0001,0.064,,10,main
+99,decimal_to_binary,15,Easy,107,0.0,0.064,,93,
+100,next_smallest_palindrome,316,,105,0.0,,pilot task,,
+101,kth_element,15,Easy,107,0.0,0.064,,117,
+102,snake_to_camel,27,Medium,113,0.0,0.064,,64,
+103,eulerian_num,70,,104,0.0,,pilot task,,
+104,sort_sublists,16,Easy,124,0.0,0.064,,95,
+105,count,10,,106,0.0,,pilot task,,
+106,add_lists,15,Easy,118,0.0,0.115,,123,
+108,merge_sorted_list,22,,121,0.0,,pilot task,,
+109,odd_Equivalent,39,Hard,105,0.0,0.064,,17,main
+111,common_in_nested_lists,22,,113,0.0,,special EvalPlus grading rule,,
+113,check_integer,47,Hard,124,0.0,0.064,,65,
+116,tuple_to_int,19,Easy,112,0.0,0.065,,48,
+118,string_to_list,11,Easy,109,0.0,0.064,,22,main
+119,search,40,Hard,110,0.0,0.064,,62,
+120,max_product_tuple,27,Medium,116,0.0001,0.064,,82,
+123,amicable_numbers_sum,150,,105,0.0,,canonical solution slow (2.3 s),,
+124,angle_complex,24,Medium,119,0.0001,0.064,,30,main
+125,find_length,54,,105,0.0,,pilot task,,
+126,sum,88,,110,0.0,,visible test does not call the entry point,,
+127,multiply_int,12,,107,0.0,,pilot task,,
+128,long_words,30,Medium,107,0.0,0.064,,36,
+129,magic_square_test,152,,107,0.0,,pilot task,,
+130,max_occurrences,39,Hard,105,0.0,0.064,,8,main
+131,reverse_vowels,68,Hard,105,0.0,0.064,,41,
+132,tup_string,11,Easy,105,0.0,0.067,,71,
+133,sum_negativenum,21,Easy,111,0.0,0.064,,5,main
+135,hexagonal_num,17,Easy,106,0.0,0.064,,27,main
+137,zero_count,55,,114,0.0001,,outputs are not exact Python literals,,
+138,is_Sum_Of_Powers_Of_Two,20,Easy,106,0.0,0.064,,24,main
+139,circle_circumference,18,Easy,104,0.0001,0.064,,26,main
+140,extract_singly,21,,112,0.0,,special EvalPlus grading rule,,
+141,pancake_sort,105,Hard,111,0.0,0.064,,40,
+142,count_samepair,38,Hard,113,0.0,0.065,,107,
+145,max_Abs_Diff,17,Easy,109,0.0,0.066,,20,main
+160,find_solution,68,Hard,106,0.0,0.066,,76,
+161,remove_elements,20,Easy,118,0.0,0.065,,2,main
+162,sum_series,40,Hard,109,0.0,0.721,,72,
+165,count_char_position,39,Hard,110,0.0,0.065,,53,
+166,find_even_pair,57,Hard,109,0.0,0.064,,101,
+167,next_power_of_2,46,Hard,115,0.0,0.064,,71,
+168,frequency,13,Easy,105,0.0,0.065,,63,
+170,sum_range_list,22,Medium,110,0.0,0.064,,54,
+171,perimeter_pentagon,10,Easy,108,0.0,0.065,,86,
+172,count_occurance,11,Easy,106,0.0,0.065,,56,
+222,check_type,27,Medium,131,0.0,0.065,,23,main
+223,is_majority,52,Hard,104,0.0,0.065,,102,
+224,count_Set_Bits,18,Easy,105,0.0,0.065,,115,
+226,odd_values_string,29,Medium,107,0.0,0.065,,48,
+227,min_of_three,16,Easy,108,0.0,0.064,,1,main
+230,replace_blank,14,Easy,107,0.0,0.065,,99,
+232,larg_nnum,17,,106,0.0,,special EvalPlus grading rule,,
+233,lateralsuface_cylinder,23,Medium,104,0.0001,0.065,,67,
+234,volume_cube,10,Easy,104,0.0,0.064,,59,
+235,even_bit_set_number,29,Medium,105,0.0,0.064,,7,main
+237,check_occurences,27,Medium,114,0.0,0.065,,42,
+238,number_of_substrings,25,Medium,105,0.0,0.064,,29,main
+239,get_total_number_of_sequences,171,Hard,107,0.0,0.115,,84,
+240,replace_list,18,Easy,118,0.0,0.064,,84,
+242,count_charac,10,Easy,106,0.0,0.065,,49,
+244,next_Perfect_Square,39,Hard,112,0.0,0.064,,70,
+245,max_sum,246,Hard,104,0.0,0.065,,79,
+247,lps,171,Hard,107,0.0,0.165,,86,
+250,count_X,13,Easy,115,0.0,0.065,,29,main
+251,insert_element,28,Medium,107,0.0,0.064,,45,
+252,convert,14,Easy,125,0.0,0.064,,60,
+253,count_integer,21,Easy,117,0.0,0.064,,94,
+255,combinations_colors,18,,112,0.0,,canonical solution failed (MemoryError),,
+256,count_Primes_nums,40,Hard,104,0.0,0.165,,98,
+257,swap_numbers,12,Easy,112,0.0,0.064,,74,
+259,maximize_elements,48,Hard,104,0.0,0.064,,74,
+260,newman_prime,68,Hard,107,0.0,0.065,,47,
+261,division_elements,30,Medium,104,0.0,0.064,,77,
+262,split_two_parts,22,Medium,112,0.0,0.066,,69,
+264,dog_age,35,Hard,106,0.0,0.064,,92,
+265,list_split,24,Medium,114,0.0,0.064,,96,
+266,lateralsurface_cube,14,Easy,107,0.0,0.064,,52,
+267,square_Sum,24,Medium,122,0.0,0.064,flawed (manual review),20,
+268,find_star_num,20,Easy,106,0.0,0.066,,70,
+269,ascii_value,10,Easy,85,0.0,0.065,,122,
+270,sum_even_and_even_index,28,Medium,108,0.0,0.064,,11,main
+271,even_Power_Sum,30,,110,0.0,,canonical solution slow (3.2 s),,
+272,rear_extract,18,Easy,118,0.0,0.065,,7,main
+273,substract_elements,30,Medium,106,0.0,0.064,,62,
+274,even_binomial_Coeff_Sum,15,Easy,106,0.0,0.066,,37,
+276,volume_cylinder,24,Medium,108,0.0001,0.064,,22,main
+277,dict_filter,29,Medium,109,0.0,0.069,,35,dev
+278,count_first_elements,28,Medium,124,0.0,0.064,,39,
+279,is_num_decagonal,21,Easy,114,0.0,0.064,,78,
+280,sequential_search,31,Medium,111,0.0,0.065,,33,main
+281,all_unique,20,Easy,106,0.0,0.064,,83,
+282,sub_list,27,Medium,107,0.0,0.067,,95,
+283,validate,42,Hard,107,0.0,0.064,,48,
+284,check_element,21,Easy,106,0.0,0.064,,82,
+285,text_match_two_three,23,Medium,104,0.0,0.065,,73,
+286,max_sub_array_sum_repeated,59,Hard,105,0.0,0.065,,57,
+287,square_Sum,30,Medium,109,0.0,0.065,flawed (manual review),13,
+290,max_length,32,Medium,112,0.0,0.067,,40,
+292,find,12,Easy,104,0.0,0.064,,67,
+293,otherside_rightangle,27,Medium,106,0.0001,0.065,,85,
+294,max_val,28,Medium,111,0.0,0.064,,25,main
+296,get_Inv_Count,58,Hard,109,0.0,0.064,,12,main
+297,flatten_list,44,Hard,120,0.0,0.064,,49,
+299,max_aggregate,51,Hard,108,0.0,0.065,,68,
+300,count_binary_seq,57,,116,0.0001,,outputs are not exact Python literals,,
+301,dict_depth,44,Hard,113,0.0,0.215,,27,main
+305,start_withp,31,Medium,110,0.0,0.065,,57,
+306,max_sum_increasing_subseq,258,Hard,104,0.0,0.065,,6,main
+308,large_product,39,Hard,104,0.0,0.064,,30,main
+309,maximum,13,Easy,112,0.0,0.064,,68,
+310,string_to_tuple,28,Medium,116,0.0,0.064,,84,
+311,set_left_most_unset_bit,70,Hard,112,0.0,0.064,,7,main
+312,volume_cone,30,Medium,111,0.0001,0.064,,17,main
+388,highest_Power_of_2,32,Medium,106,0.0,0.064,,47,
+389,find_lucas,39,Hard,39,0.0,1.522,,2,main
+390,add_string,19,Easy,108,0.0,0.067,,81,
+391,convert_list_dictionary,39,Hard,107,0.0,0.065,,5,main
+392,get_max_sum,82,,109,0.0,,canonical solution slow (2.8 s),,
+394,check_distinct,20,Easy,52,0.0,0.064,,16,main
+395,first_non_repeating_character,25,Medium,104,0.0,0.064,,24,main
+397,median_numbers,21,Easy,109,0.0,0.064,,85,
+398,sum_of_digits,32,Medium,108,0.0,0.065,,19,main
+404,minimum,13,,126,0.0,,pilot task,,
+405,check_tuplex,12,Easy,110,0.0,0.066,,54,
+406,find_Parity,13,Easy,110,0.0,0.065,,43,
+409,min_product_tuple,24,Medium,114,0.0,0.067,,34,dev
+410,min_val,28,Medium,107,0.0,0.064,,97,
+412,remove_odd,21,Easy,112,0.0,0.064,,111,
+413,extract_nth_element,18,Easy,108,0.0,0.064,,65,
+414,overlapping,21,Easy,107,0.0,0.067,,58,
+415,max_Product,52,Hard,116,0.0,0.064,flawed (manual review),24,
+418,Find_Max,13,Easy,113,0.0,0.065,,100,
+419,round_and_sum,31,Medium,110,0.0,0.065,,71,
+420,cube_Sum,23,Medium,105,0.0,0.064,,50,
+421,concatenate_tuple,56,Hard,115,0.0,0.064,,28,main
+422,find_Average_Of_Cube,30,Medium,106,0.0,0.067,,37,
+424,extract_rear,18,Easy,123,0.0,0.065,,92,
+425,count_element_in_list,21,Easy,111,0.0,0.064,,72,
+426,filter_oddnumbers,21,Easy,106,0.0,0.064,,66,
+427,change_date_format,16,Easy,115,0.0,0.066,,28,main
+428,shell_sort,111,Hard,110,0.0,0.064,,95,
+429,and_tuples,30,Medium,116,0.0,0.064,,56,
+430,parabola_directrix,30,Medium,105,0.0,0.064,flawed (manual review),5,
+432,median_trapezium,16,Easy,109,0.0,0.064,,35,
+433,check_greater,21,Easy,106,0.0,0.064,,104,
+435,last_Digit,23,Medium,106,0.0,0.064,,68,
+436,neg_nos,18,Easy,114,0.0,0.064,,4,main
+437,remove_odd,12,Easy,106,0.0,0.064,,121,
+439,multiple_to_single,19,Easy,107,0.0,0.064,,120,
+440,find_adverb_position,36,Hard,106,0.0,0.066,,44,
+441,surfacearea_cube,14,Easy,124,0.0,0.065,,8,main
+445,index_multiplication,48,Hard,110,0.0,0.064,,4,main
+446,count_Occurrence,24,Medium,107,0.0,0.064,,59,
+447,cube_nums,16,Easy,108,0.0,0.064,,17,main
+448,cal_sum,94,Hard,104,0.0,0.064,,10,main
+450,extract_string,23,Medium,108,0.0,0.065,,76,
+451,remove_whitespaces,14,Easy,112,0.0,0.064,,75,
+453,sumofFactors,55,Hard,108,0.0,0.416,,25,main
+454,text_match_wordz,12,Easy,106,0.0,0.065,,25,main
+455,check_monthnumb_number,18,Easy,16,0.0,0.064,,108,
+456,reverse_string_list,19,Easy,109,0.0,0.065,,112,
+457,Find_Min,13,Easy,124,0.0,0.064,,46,
+458,rectangle_area,12,Easy,106,0.0,0.065,,109,
+459,remove_uppercase,22,Medium,106,0.0,0.065,,89,
+460,Extract,16,Easy,123,0.0,0.065,,38,
+462,combinations_list,57,Hard,107,0.0,0.265,,45,
+463,max_subarray_product,81,,108,0.0,,pilot task,,
+465,drop_empty,32,Medium,113,0.0,0.065,,81,
+468,max_product,157,,113,0.0,,pilot task,,
+470,add_pairwise,33,Hard,112,0.0,0.064,,69,
+471,find_remainder,27,Medium,104,0.0,0.065,,78,
+472,check_Consecutive,31,Medium,104,0.0,0.064,,83,
+473,tuple_intersection,42,Hard,111,0.0,0.065,,34,main
+474,replace_char,16,Easy,107,0.0,0.064,,101,
+475,sort_counter,24,Medium,114,0.0,0.064,,92,
+476,big_sum,17,Easy,104,0.0,0.066,,114,
+477,is_lower,10,Easy,113,0.0,0.064,,18,main
+478,remove_lowercase,16,Easy,107,0.0,0.064,,97,
+479,first_Digit,16,Easy,106,0.0,0.065,,113,
+554,Split,24,Medium,107,0.0,0.064,,41,
+555,difference,34,Hard,106,0.0,0.064,,88,
+556,find_Odd_Pair,60,Hard,106,0.0,0.064,,55,
+557,toggle_string,10,Easy,105,0.0,0.065,,53,
+558,digit_distance_nums,45,,146,0.0,,special EvalPlus grading rule,,
+559,max_sub_array_sum,60,Hard,112,0.0,0.065,,66,
+560,union_elements,21,Easy,132,0.0,0.065,,41,
+562,Find_Max_Length,16,Easy,109,0.0,0.064,,119,
+563,extract_values,15,Easy,109,0.0,0.064,,55,
+564,count_Pairs,53,Hard,112,0.0,0.064,,67,
+565,split,10,Easy,112,0.0,0.064,,12,main
+566,sum_digits,18,Easy,116,0.0,0.064,,47,
+567,issort_list,33,Hard,108,0.0,0.064,,97,
+568,empty_list,15,Easy,104,0.0,0.065,,88,
+569,sort_sublists,15,Easy,107,0.0,0.064,,90,
+572,two_unique_nums,23,Medium,109,0.0,0.064,,75,
+573,unique_product,25,Medium,104,0.0,0.064,,93,
+576,is_Sub_Array,74,Hard,113,0.0,0.069,flawed (manual review),3,
+577,last_Digit_Factorial,39,Hard,108,0.0,0.064,,80,
+578,interleave_lists,27,Medium,113,0.0,0.064,,90,
+579,find_dissimilar,21,,132,0.0,,special EvalPlus grading rule,,
+580,extract_even,63,Hard,107,0.0,0.065,,94,
+581,surface_Area,23,,106,0.0,,special EvalPlus grading rule,,
+583,catalan_number,50,Hard,21,0.0,0.717,,105,
+585,expensive_items,31,Medium,106,0.0,0.065,,15,main
+586,split_Arr,22,Medium,107,0.0,0.064,,91,
+587,list_tuple,10,Easy,116,0.0,0.064,,50,
+588,big_diff,17,Easy,104,0.0,0.064,,32,dev
+589,perfect_squares,76,Hard,106,0.0,1.219,flawed (manual review),32,
+590,polar_rect,42,Hard,104,0.0,0.064,,78,
+591,swap_List,32,Medium,108,0.0,0.064,,32,main
+592,sum_Of_product,102,,106,0.0,,canonical solution slow (2.1 s),,
+593,removezero_ip,16,Easy,104,0.0,0.064,,42,
+594,diff_even_odd,61,Hard,109,0.0,0.064,,22,main
+596,tuple_size,14,Easy,124,0.0,0.065,,62,
+597,find_kth,23,Medium,107,0.0,0.064,,1,main
+598,armstrong_number,41,Hard,104,0.0,0.067,,106,
+599,sum_average,35,,91,0.0,,canonical solution slow (23.3 s),,
+600,is_Even,13,Easy,107,0.0,0.064,,19,main
+602,first_repeated_char,40,Hard,108,0.0,0.064,,15,main
+603,get_ludic,103,,106,0.0,,canonical solution slow (2.1 s),,
+604,reverse_words,17,Easy,116,0.0,0.064,,107,
+605,prime_num,48,Hard,108,0.0,0.114,,35,main
+606,radian_degree,18,Easy,107,0.0,0.064,,40,
+607,find_literals,56,Hard,104,0.0,0.064,,99,
+608,bell_Number,144,Hard,108,0.0,0.066,,75,
+610,remove_kth_element,25,Medium,108,0.0,0.064,,3,main
+611,max_of_nth,21,Easy,104,0.0,0.064,,10,main
+612,merge,24,Medium,107,0.0,0.065,,55,
+614,cummulative_sum,15,Easy,113,0.0,0.064,,103,
+615,average_tuple,33,Hard,150,0.0,0.065,,64,
+616,tuple_modulo,35,Hard,108,0.0,0.064,,82,
+618,div_list,31,Medium,106,0.0,0.064,,14,main
+619,move_num,53,Hard,107,0.0,0.065,,89,
+620,largest_subset,139,Hard,109,0.0,0.064,,43,
+622,get_median,150,Hard,114,0.0,0.064,flawed (manual review),26,
+623,nth_nums,28,Medium,110,0.0,0.068,,88,
+624,is_upper,10,Easy,112,0.0,0.065,,9,main
+626,triangle_area,19,Easy,108,0.0,0.064,,105,
+628,replace_spaces,12,Easy,120,0.0,0.064,,106,
+629,Split,21,Easy,106,0.0,0.065,,110,
+630,get_coordinates,75,,123,0.0,,canonical fails the hidden tests in the sandbox (MemoryError (limit 1024 MB)),,
+631,replace_spaces,31,Medium,109,0.0,0.067,,60,
+632,move_zero,41,Hard,109,0.0,0.065,,104,
+633,pair_xor_Sum,55,Hard,106,0.0,0.065,,9,main
+635,heap_sort,34,Hard,115,0.0,0.065,,100,
+637,noprofit_noloss,12,Easy,106,0.0,0.067,,45,
+638,wind_chill,58,Hard,105,0.0,0.065,,93,
+639,sample_nam,47,Hard,114,0.0,0.067,,60,
+641,is_nonagonal,23,Medium,105,0.0,0.064,,38,
+643,text_match_wordz_middle,18,Easy,106,0.0,0.064,,33,
+644,reverse_Array_Upto_K,28,Medium,105,0.0,0.064,,4,main
+720,add_dict_to_tuple,14,Easy,109,0.0,0.064,,89,
+721,maxAverageOfPath,238,Hard,105,0.0,0.065,,20,main
+722,filter_data,44,Hard,112,0.0,0.065,,103,
+723,count_same_pair,25,Medium,113,0.0,0.064,,21,main
+724,power_base_sum,28,Medium,109,0.0,0.064,,2,main
+725,extract_quotation,15,Easy,116,0.0,0.064,,102,
+726,multiply_elements,33,Hard,110,0.0,0.064,,42,
+728,sum_list,27,Medium,112,0.0,0.064,,66,
+730,consecutive_duplicates,22,Medium,112,0.0,0.064,,8,main
+731,lateralsurface_cone,42,Hard,106,0.0,0.064,,18,main
+732,replace_specialchar,16,Easy,115,0.0,0.064,,30,main
+733,find_first_occurrence,102,Hard,105,0.0,0.064,,85,
+734,sum_Of_Subarray_Prod,51,Hard,107,0.0,0.066,,61,
+735,toggle_middle_bits,67,Hard,112,0.0,0.064,,38,dev
+736,left_insertion,17,Easy,107,0.0,0.064,,73,
+737,check_str,20,,110,0.0,,special EvalPlus grading rule,,
+739,find_Index,34,Hard,106,0.0,0.067,flawed (manual review),19,
+740,tuple_to_dict,34,Hard,69,0.0,0.064,,91,
+741,all_Characters_Same,27,Medium,104,0.0,0.065,,28,main
+742,area_tetrahedron,21,Easy,107,0.0001,0.064,,15,main
+743,rotate_right,26,Medium,118,0.0,0.065,,52,
+744,check_none,19,Easy,131,0.0,0.065,,61,
+745,divisible_by_digits,60,Hard,107,0.0,0.165,,37,main
+748,capital_words_spaces,16,Easy,113,0.0,0.064,,51,
+749,sort_numeric_strings,19,Easy,107,0.0,0.065,,118,
+750,add_tuple,15,Easy,105,0.0,0.065,,76,
+751,check_min_heap,133,Hard,108,0.0,0.064,,50,
+752,jacobsthal_num,80,Hard,106,0.0,0.064,,21,main
+753,min_k,30,Medium,106,0.0,0.065,,70,
+754,extract_index_list,37,Hard,119,0.0,0.065,,11,main
+755,second_smallest,32,Medium,107,0.0,0.065,,12,main
+757,count_reverse_pairs,42,Hard,113,0.0,0.064,,58,
+758,unique_sublists,23,Medium,116,0.0,0.064,,46,
+759,is_decimal,26,Medium,115,0.0,0.064,,87,
+760,unique_Element,22,Medium,108,0.0,0.064,,27,main
+762,check_monthnumber_number,27,Medium,16,0.0,0.064,,61,
+763,find_min_diff,76,Hard,104,0.0,0.064,,13,main
+764,number_ctr,19,Easy,109,0.0,0.065,,14,main
+765,is_polite,40,Hard,111,0.0,0.064,,1,main
+766,pair_wise,19,Easy,115,0.0,0.067,,116,
+767,get_pairs_count,51,Hard,107,0.0,0.064,,29,main
+769,Diff,38,,112,0.0,,special EvalPlus grading rule,,
+770,odd_num_sum,59,Hard,104,0.0,0.065,,52,
+771,check_expression,148,Hard,106,0.0,0.065,,16,main
+772,remove_length,30,Medium,109,0.0,0.066,,9,main
+773,occurance_substring,53,Hard,105,0.0,0.064,,54,
+775,odd_position,27,Medium,105,0.0,0.064,,94,
+777,find_sum,13,Easy,113,0.0,0.064,,31,dev
+778,pack_consecutive_duplicates,25,Medium,110,0.0,0.065,,72,
+780,find_combinations,32,Medium,123,0.0,0.064,,80,
+781,count_divisors,76,Hard,116,0.0,0.065,,73,
+782,odd_length_sum,63,Hard,108,0.0,0.064,,59,
+784,mul_even_odd,61,Hard,105,0.0,0.065,,63,
+785,tuple_str_int,38,Hard,121,0.0,0.064,flawed (manual review),36,
+786,right_insertion,17,Easy,106,0.0,0.065,,64,
+787,text_match_three,20,,105,0.0,,special EvalPlus grading rule,,
+788,new_tuple,17,Easy,104,0.0,0.064,,13,main
+790,even_position,36,Hard,114,0.0,0.065,,96,
+791,remove_nested,25,Medium,112,0.0,0.066,,49,
+792,count_list,21,Easy,118,0.0,0.066,,21,main
+793,last,29,Medium,3,0.0,0.065,,43,
+794,text_starta_endb,20,,106,0.0,,special EvalPlus grading rule,,
+796,return_sum,13,Easy,106,0.0,0.065,,34,
+797,sum_in_range,47,Hard,105,0.0,0.064,,31,main
+798,_sum,10,Easy,104,0.0,0.065,,80,
+799,left_rotate,28,Medium,108,0.0,0.065,,31,main
+800,remove_all_spaces,12,Easy,124,0.0,0.064,,44,
+801,test_three_equal,44,Hard,113,0.0,0.064,,51,
+803,is_perfect_square,34,Hard,112,0.0,0.065,,56,
+804,is_product_even,22,Medium,112,0.0,0.064,,79,
+805,max_sum_list,13,Easy,128,0.0,0.066,,87,
+806,max_run_uppercase,72,Hard,105,0.0,0.065,flawed (manual review),14,
+807,first_odd,30,Medium,108,0.0,0.064,,26,main
+808,check_K,12,Easy,124,0.0,0.064,,23,main
+809,check_smaller,30,Medium,125,0.0,0.066,,16,main
