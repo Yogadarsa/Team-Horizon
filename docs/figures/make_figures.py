@@ -211,7 +211,7 @@ def fig_a():
 
 
 def fig_b():
-    f = Fig("Strategy B", 560, 744)
+    f = Fig("Strategy B", 560, 790)
     L, M, R = 16, 200, 462           # loop-return lane, main column, exit column
     f.node("start", "terminator", M, 22, 110, 28, "Start")
     f.node("task", "io", M, 70, 230, 38, "Task: description\n+ visible test")
@@ -226,7 +226,7 @@ def fig_b():
     f.node("join", "connector", R, 600, 9, 9)
     f.node("eval", "subroutine", R, 652, 170, 52, "Run the last code\non the hidden tests\n(sandbox)")
     f.node("rec", "io", R, 716, 178, 40, "Record: solved, calls,\ntokens, time")
-    f.node("end", "terminator", M, 716, 100, 28, "End")
+    f.node("end", "terminator", R, 766, 100, 28, "End")
     for a, b in [("start", "task"), ("task", "prompt"), ("prompt", "loop"), ("loop", "llm"), ("llm", "vis"),
                  ("vis", "pass")]:
         f.edge((a, "bottom"), (b, "top"))
@@ -241,12 +241,12 @@ def fig_b():
     f.note(R + 8, 380, "end of\nthe loop", italic=True)
     f.edge(("join", "bottom"), ("eval", "top"))
     f.edge(("eval", "bottom"), ("rec", "top"))
-    f.edge(("rec", "left"), ("end", "right"))
+    f.edge(("rec", "bottom"), ("end", "top"))
     return f
 
 
 def fig_c():
-    f = Fig("Strategy C", 616, 952)
+    f = Fig("Strategy C", 620, 1040)
     L0, L1, LC, M, R = 12, 30, 112, 340, 530
     f.node("start", "terminator", M, 22, 110, 28, "Start")
     f.node("task", "io", M, 74, 250, 36, "Task: description\n+ visible test")
@@ -266,9 +266,9 @@ def fig_c():
     f.node("rep", "decision", M, 850, 200, 72, "Same code saved\n3 times in a row?")
     f.node("obs", "process", LC, 850, 150, 52, "Add the\nobservation to the\nconversation")
     f.node("join", "connector", R, 850, 9, 9)
-    f.node("eval", "subroutine", R, 922, 166, 44, "Hidden tests on the\nsaved code (sandbox)")
-    f.node("rec", "io", M + 14, 922, 178, 40, "Record: solved, steps,\ntokens, time")
-    f.node("end", "terminator", LC + 14, 922, 90, 28, "End")
+    f.node("eval", "subroutine", R, 900, 164, 44, "Hidden tests on the\nsaved code (sandbox)")
+    f.node("rec", "io", R, 962, 172, 40, "Record: solved, steps,\ntokens, time")
+    f.node("end", "terminator", R, 1018, 90, 28, "End")
 
     for a, b in [("start", "task"), ("task", "conv"), ("conv", "var")]:
         f.edge((a, "bottom"), (b, "top"))
@@ -296,8 +296,8 @@ def fig_c():
     f.edge(("rep", "right"), ("join", "left"), label="yes")
     f.note(R + 8, 470, "end of\nthe loop", italic=True)
     f.edge(("join", "bottom"), ("eval", "top"))
-    f.edge(("eval", "left"), ("rec", "right"))
-    f.edge(("rec", "left"), ("end", "right"))
+    f.edge(("eval", "bottom"), ("rec", "top"))
+    f.edge(("rec", "bottom"), ("end", "top"))
     return f
 
 
