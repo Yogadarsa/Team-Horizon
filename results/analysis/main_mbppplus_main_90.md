@@ -1,6 +1,6 @@
 # Main analysis: mbppplus_main_90
 
-Models: Qwen, DeepSeek, Seed-Coder. Tasks: 90 (same tasks for every model and strategy). Flagged after the run: 8 (MBPP/109, MBPP/311, MBPP/398, MBPP/427, MBPP/448, MBPP/597, MBPP/771, MBPP/792).
+Models: Qwen, DeepSeek, Seed-Coder. Tasks: 90 (same tasks for every model and strategy). Flagged after the run: 11 (MBPP/109, MBPP/294, MBPP/311, MBPP/391, MBPP/398, MBPP/427, MBPP/448, MBPP/597, MBPP/755, MBPP/771, MBPP/792).
 
 ## 1. Effectiveness
 
@@ -26,27 +26,27 @@ Models: Qwen, DeepSeek, Seed-Coder. Tasks: 90 (same tasks for every model and st
 | Seed-Coder | Medium | 22/30 (73%) | 22/30 (73%) | 22/30 (73%) | 23/30 (77%) |
 | Seed-Coder | Hard | 20/30 (67%) | 21/30 (70%) | 21/30 (70%) | 21/30 (70%) |
 
-### Solve rate (without flagged tasks, 82 tasks)
+### Solve rate (without flagged tasks, 79 tasks)
 
 | Model | A | B | C1 | C2 |
 |---|---|---|---|---|
-| Qwen | 64/82 (78%)<br>CI 68–86% | 67/82 (82%)<br>CI 72–89% | 68/82 (83%)<br>CI 73–90% | 69/82 (84%)<br>CI 75–90% |
-| DeepSeek | 59/82 (72%)<br>CI 61–81% | 60/82 (73%)<br>CI 63–82% | 50/82 (61%)<br>CI 50–71% | 59/82 (72%)<br>CI 61–81% |
-| Seed-Coder | 65/82 (79%)<br>CI 69–87% | 66/82 (80%)<br>CI 71–88% | 68/82 (83%)<br>CI 73–90% | 68/82 (83%)<br>CI 73–90% |
+| Qwen | 62/79 (78%)<br>CI 68–86% | 65/79 (82%)<br>CI 72–89% | 68/79 (86%)<br>CI 77–92% | 67/79 (85%)<br>CI 75–91% |
+| DeepSeek | 57/79 (72%)<br>CI 61–81% | 58/79 (73%)<br>CI 63–82% | 50/79 (63%)<br>CI 52–73% | 57/79 (72%)<br>CI 61–81% |
+| Seed-Coder | 64/79 (81%)<br>CI 71–88% | 65/79 (82%)<br>CI 72–89% | 66/79 (84%)<br>CI 74–90% | 67/79 (85%)<br>CI 75–91% |
 
 ### Solve rate by difficulty (without flagged tasks)
 
 | Model | Tier | A | B | C1 | C2 |
 |---|---|---|---|---|---|
 | Qwen | Easy | 25/28 (89%) | 25/28 (89%) | 26/28 (93%) | 25/28 (89%) |
-| Qwen | Medium | 22/28 (79%) | 23/28 (82%) | 22/28 (79%) | 23/28 (82%) |
-| Qwen | Hard | 17/26 (65%) | 19/26 (73%) | 20/26 (77%) | 21/26 (81%) |
+| Qwen | Medium | 21/26 (81%) | 22/26 (85%) | 22/26 (85%) | 22/26 (85%) |
+| Qwen | Hard | 16/25 (64%) | 18/25 (72%) | 20/25 (80%) | 20/25 (80%) |
 | DeepSeek | Easy | 21/28 (75%) | 21/28 (75%) | 20/28 (71%) | 21/28 (75%) |
-| DeepSeek | Medium | 25/28 (89%) | 25/28 (89%) | 21/28 (75%) | 24/28 (86%) |
-| DeepSeek | Hard | 13/26 (50%) | 14/26 (54%) | 9/26 (35%) | 14/26 (54%) |
+| DeepSeek | Medium | 23/26 (88%) | 23/26 (88%) | 21/26 (81%) | 22/26 (85%) |
+| DeepSeek | Hard | 13/25 (52%) | 14/25 (56%) | 9/25 (36%) | 14/25 (56%) |
 | Seed-Coder | Easy | 23/28 (82%) | 23/28 (82%) | 25/28 (89%) | 24/28 (86%) |
-| Seed-Coder | Medium | 22/28 (79%) | 22/28 (79%) | 22/28 (79%) | 23/28 (82%) |
-| Seed-Coder | Hard | 20/26 (77%) | 21/26 (81%) | 21/26 (81%) | 21/26 (81%) |
+| Seed-Coder | Medium | 22/26 (85%) | 22/26 (85%) | 21/26 (81%) | 23/26 (88%) |
+| Seed-Coder | Hard | 19/25 (76%) | 20/25 (80%) | 20/25 (80%) | 20/25 (80%) |
 
 ## 2. Statistical comparison
 
@@ -91,38 +91,38 @@ Cochran's Q over the four strategies, then exact McNemar tests for every pair wi
 
 Cochran's Q over the four strategies, then exact McNemar tests for every pair with Holm correction (6 pairs per model). Difference = second minus first, with 95% Newcombe interval; b = only the first solved, c = only the second solved.
 
-**Qwen**: Cochran's Q = 4.42, df = 3, p = 0.219
+**Qwen**: Cochran's Q = 7.88, df = 3, p = 0.049
 
 | Pair | Difference | 95% CI | b | c | p (exact) | p (Holm) |
 |---|---|---|---|---|---|---|
-| A vs B | +3.7 pp | -1.4 to +9.2 | 0 | 3 | 0.250 | 1.000 |
-| A vs C1 | +4.9 pp | -3.8 to +13.7 | 4 | 8 | 0.388 | 1.000 |
-| A vs C2 | +6.1 pp | +0.2 to +12.6 | 0 | 5 | 0.062 | 0.375 |
-| B vs C1 | +1.2 pp | -6.7 to +9.2 | 4 | 5 | 1.000 | 1.000 |
-| B vs C2 | +2.4 pp | -2.3 to +7.6 | 0 | 2 | 0.500 | 1.000 |
-| C1 vs C2 | +1.2 pp | -6.0 to +8.5 | 3 | 4 | 1.000 | 1.000 |
+| A vs B | +3.8 pp | -1.5 to +9.6 | 0 | 3 | 0.250 | 1.000 |
+| A vs C1 | +7.6 pp | -0.6 to +16.2 | 2 | 8 | 0.109 | 0.547 |
+| A vs C2 | +6.3 pp | +0.2 to +13.1 | 0 | 5 | 0.062 | 0.375 |
+| B vs C1 | +3.8 pp | -3.5 to +11.5 | 2 | 5 | 0.453 | 1.000 |
+| B vs C2 | +2.5 pp | -2.4 to +8.0 | 0 | 2 | 0.500 | 1.000 |
+| C1 vs C2 | -1.3 pp | -8.1 to +5.4 | 3 | 2 | 1.000 | 1.000 |
 
-**DeepSeek**: Cochran's Q = 11.00, df = 3, p = 0.012
-
-| Pair | Difference | 95% CI | b | c | p (exact) | p (Holm) |
-|---|---|---|---|---|---|---|
-| A vs B | +1.2 pp | -2.6 to +5.1 | 0 | 1 | 1.000 | 1.000 |
-| A vs C1 | -11.0 pp | -21.1 to -0.5 | 14 | 5 | 0.064 | 0.254 |
-| A vs C2 | +0.0 pp | -7.3 to +7.3 | 4 | 4 | 1.000 | 1.000 |
-| B vs C1 | -12.2 pp | -22.0 to -2.1 | 14 | 4 | 0.031 | 0.185 |
-| B vs C2 | -1.2 pp | -8.9 to +6.4 | 5 | 4 | 1.000 | 1.000 |
-| C1 vs C2 | +11.0 pp | +1.1 to +20.6 | 4 | 13 | 0.049 | 0.245 |
-
-**Seed-Coder**: Cochran's Q = 2.79, df = 3, p = 0.425
+**DeepSeek**: Cochran's Q = 7.45, df = 3, p = 0.059
 
 | Pair | Difference | 95% CI | b | c | p (exact) | p (Holm) |
 |---|---|---|---|---|---|---|
-| A vs B | +1.2 pp | -2.9 to +5.6 | 0 | 1 | 1.000 | 1.000 |
-| A vs C1 | +3.7 pp | -4.1 to +11.6 | 3 | 6 | 0.508 | 1.000 |
-| A vs C2 | +3.7 pp | -1.5 to +9.3 | 0 | 3 | 0.250 | 1.000 |
-| B vs C1 | +2.4 pp | -5.0 to +10.1 | 3 | 5 | 0.727 | 1.000 |
-| B vs C2 | +2.4 pp | -2.3 to +7.5 | 0 | 2 | 0.500 | 1.000 |
-| C1 vs C2 | +0.0 pp | -6.8 to +6.8 | 3 | 3 | 1.000 | 1.000 |
+| A vs B | +1.3 pp | -2.7 to +5.3 | 0 | 1 | 1.000 | 1.000 |
+| A vs C1 | -8.9 pp | -19.0 to +1.5 | 12 | 5 | 0.143 | 0.592 |
+| A vs C2 | +0.0 pp | -7.6 to +7.6 | 4 | 4 | 1.000 | 1.000 |
+| B vs C1 | -10.1 pp | -19.9 to -0.1 | 12 | 4 | 0.077 | 0.461 |
+| B vs C2 | -1.3 pp | -9.2 to +6.7 | 5 | 4 | 1.000 | 1.000 |
+| C1 vs C2 | +8.9 pp | -0.9 to +18.4 | 4 | 11 | 0.118 | 0.592 |
+
+**Seed-Coder**: Cochran's Q = 2.31, df = 3, p = 0.511
+
+| Pair | Difference | 95% CI | b | c | p (exact) | p (Holm) |
+|---|---|---|---|---|---|---|
+| A vs B | +1.3 pp | -3.1 to +5.9 | 0 | 1 | 1.000 | 1.000 |
+| A vs C1 | +2.5 pp | -5.2 to +10.5 | 3 | 5 | 0.727 | 1.000 |
+| A vs C2 | +3.8 pp | -1.6 to +9.7 | 0 | 3 | 0.250 | 1.000 |
+| B vs C1 | +1.3 pp | -6.2 to +8.8 | 3 | 4 | 1.000 | 1.000 |
+| B vs C2 | +2.5 pp | -2.4 to +8.0 | 0 | 2 | 0.500 | 1.000 |
+| C1 vs C2 | +1.3 pp | -5.4 to +8.1 | 2 | 3 | 1.000 | 1.000 |
 
 ## 3. Cost
 

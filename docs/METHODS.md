@@ -281,7 +281,7 @@ How the replies are handled:
 * Code written under another action (for example under `run_tests`) is not saved, and the agent is told so.
 * When the agent saves the same code again, the observation says "It is exactly the same code as before."
 
-These rules came from a pilot on `mbpp_initial_10` with both models (see the limitations in section 12). The changes
+These rules came from a pilot on `mbpp_initial_10` with both models (see the limitations in section 13). The changes
 were general and not made for any single task: the format example, the clear message for `write_code` without code,
 running only the first action, the `repeated_code` stop, and the budget of 24 steps. Running only the first action
 was checked: with and without the early stop, every task got the same status and the same actions; only the number
@@ -386,7 +386,7 @@ v6 = 6 code versions).
 compares A, B, C1 and C2: solve rates with 95% Wilson intervals, cost (LLM calls, tokens, time), how often later
 steps repaired or broke the first code, and for each pair of strategies on the same tasks the exact McNemar test and
 the difference in solve rate (the effect size) with a 95% Newcombe interval for paired data. The same comparison is
-also given without the two flawed tasks (MBPP/407 and MBPP/468, section 12). A short table gives one row per
+also given without the two flawed tasks (MBPP/407 and MBPP/468, section 13). A short table gives one row per
 model: how often its first code is right, whether it uses the feedback, how it behaves as an agent and what the
 agent costs compared with B. It also shows results by difficulty,
 stop reasons, how the agent behaved, and every task for every model and strategy. It puts each task still
@@ -435,7 +435,32 @@ On 22 Nov we ran all A and B experiments again with the final code. Every task i
 before. Going from 1 + 4 to 1 + 5 repairs changed nothing: only one task (DeepSeek, MBPP/103) used the extra call,
 and the model returned the same code again.
 
-## 12. Limitations
+## 12. Main experiment (MBPP+, protocol v1.0)
+
+The main experiment follows `docs/PROTOCOL.md` exactly: 90 MBPP+ tasks (30 Easy, 30 Medium, 30 Hard), 3 models,
+4 strategies (A, B, C1, C2), 1,080 runs, greedy decoding, the frozen files in `docs/FROZEN.sha256`. All runs
+finished. The analysis is `results/analysis/main_mbppplus_main_90.md` (made by `src/analyze_main.py`); the
+figures come from `src/charts_main.py`.
+
+Solved tasks out of 90 (A / B / C1 / C2): Qwen 64 / 67 / 68 / 69, DeepSeek 59 / 60 / 50 / 59, Seed-Coder
+65 / 66 / 68 / 68. Cochran's Q: Qwen p = 0.219, DeepSeek p = 0.012, Seed-Coder p = 0.425. No pairwise difference
+is significant after Holm's correction (the largest: DeepSeek B vs C1, −11.1 points, exact p = 0.031, Holm 0.185).
+The agent used 3.8–5.3 LLM calls and 1,852–2,846 input tokens per task (A: 1 call, about 93 input tokens; B: 1.2–1.5
+calls, 133–192 tokens); every cost difference between the agent and A or B is significant (Wilcoxon, Holm
+p < 0.001).
+
+Tasks flagged after the run: 11 (`Dataset/mbppplus_main_90_posthoc_flags.csv`; 8 solved by no run, 3 from a
+second review). Without them (79 tasks) the solve rates are 63–86%, Cochran's Q is p = 0.049 (Qwen), 0.059
+(DeepSeek) and 0.511 (Seed-Coder), and again no pairwise difference survives Holm's correction.
+
+Manual failure analysis: we read all 317 failed runs and wrote the reason for each in
+`results/analysis/manual_notes_mbppplus_main_90.csv` (columns task_id, model, strategy, cause, note). Causes:
+`task_spec_mismatch` 115, `wrong_algorithm` 101, `wrong_edge_case` 54, `wrong_function_name` 18,
+`wrong_signature` 13, `syntax_error_kept` 7, `regression` 6, `too_slow` 3. The table per model and strategy and a
+short explanation per task are in `results/analysis/failure_analysis_mbppplus_main_90.md`. A summary for the team
+is `results/analysis/CONCLUSIONS_mbppplus_main_90.html`.
+
+## 13. Limitations
 
 * The points below are about the pilot (30 MBPP tasks). The main experiment answers the first three: 90 new MBPP+
   tasks (30 per tier) with many more hidden tests, a difficulty rule that is the same for every task, and a review

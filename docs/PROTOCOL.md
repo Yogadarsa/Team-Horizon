@@ -89,6 +89,12 @@ MBPP/267, 287, 415, 430, 576, 589, 622, 739, 785, 806. Reasons and evidence are 
 Tasks found flawed **after** the run are not replaced or removed; they are listed in
 `Dataset/mbppplus_main_90_posthoc_flags.csv` with the criterion, and every result is reported with and without them.
 
+*Added after the run (outcome of the rule above, the rule itself is unchanged):* 11 tasks were flagged. Eight were
+solved by no model and no strategy (MBPP/109, 311, 771, 792: criterion B; MBPP/398, 427, 448, 597: criterion C).
+A second review of all 90 tasks, using the same criteria, added three more (MBPP/294 and 755: criterion B;
+MBPP/391: criterion C). Together with the ten tasks replaced before the run, 21 of the 100 drawn tasks had tests
+that contradict or go beyond their description.
+
 Final set: reference solutions have 10–21 AST nodes (Easy, median 17), 22–32 (Medium, median 28) and 33–258
 (Hard, median 48); each task has 39–131 hidden test inputs (median 108).
 
