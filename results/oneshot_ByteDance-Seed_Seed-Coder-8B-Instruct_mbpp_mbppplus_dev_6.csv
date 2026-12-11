@@ -1,0 +1,7 @@
+task_id,difficulty,model,strategy,solved,status,error,llm_calls,repair_calls,input_tokens,output_tokens,initial_input_tokens,initial_output_tokens,repair_input_tokens,repair_output_tokens,gen_time_s,initial_gen_time_s,repair_gen_time_s,eval_exec_time_s,feedback_exec_time_s,exec_time_s,total_time_s,ambiguous_extractions,first_code_status,visible_passed,tested_final,test_runs,code_versions,distinct_code_versions,diagnostic_exec_time_s
+MBPP/588,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,78,57,78,57,0,0,2.041,2.041,0.0,0.065,0.0,0.065,2.106,0,passed,1,0,0,1,1,0.065
+MBPP/777,Easy,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 1 of 113 failed,1,0,87,146,87,146,0,0,3.984,3.984,0.0,0.065,0.0,0.065,4.049,0,test_failure,0,0,0,1,1,0.065
+MBPP/277,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,151,117,151,117,0,0,3.18,3.18,0.0,0.065,0.0,0.065,3.246,0,passed,1,0,0,1,1,0.065
+MBPP/409,Medium,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,96,70,96,70,0,0,1.892,1.892,0.0,0.065,0.0,0.065,1.957,0,passed,1,0,0,1,1,0.065
+MBPP/3,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,1,passed,,1,0,66,126,66,126,0,0,3.397,3.397,0.0,0.065,0.0,0.065,3.462,0,passed,1,0,0,1,1,0.065
+MBPP/735,Hard,ByteDance-Seed/Seed-Coder-8B-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 1 of 112 failed,1,0,75,147,75,147,0,0,3.955,3.955,0.0,0.065,0.0,0.065,4.02,0,test_failure,0,0,0,1,1,0.065

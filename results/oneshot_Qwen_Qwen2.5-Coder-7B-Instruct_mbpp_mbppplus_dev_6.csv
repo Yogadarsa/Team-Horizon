@@ -1,0 +1,7 @@
+task_id,difficulty,model,strategy,solved,status,error,llm_calls,repair_calls,input_tokens,output_tokens,initial_input_tokens,initial_output_tokens,repair_input_tokens,repair_output_tokens,gen_time_s,initial_gen_time_s,repair_gen_time_s,eval_exec_time_s,feedback_exec_time_s,exec_time_s,total_time_s,ambiguous_extractions,first_code_status,visible_passed,tested_final,test_runs,code_versions,distinct_code_versions,diagnostic_exec_time_s
+MBPP/588,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,A_oneshot,1,passed,,1,0,77,63,77,63,0,0,2.111,2.111,0.0,0.065,0.0,0.065,2.176,0,passed,1,0,0,1,1,0.065
+MBPP/777,Easy,Qwen/Qwen2.5-Coder-7B-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 1 of 113 failed,1,0,86,87,86,87,0,0,2.17,2.17,0.0,0.065,0.0,0.065,2.235,0,test_failure,0,0,0,1,1,0.065
+MBPP/277,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,A_oneshot,1,passed,,1,0,154,147,154,147,0,0,3.652,3.652,0.0,0.065,0.0,0.065,3.717,0,passed,1,0,0,1,1,0.065
+MBPP/409,Medium,Qwen/Qwen2.5-Coder-7B-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 9 of 114 failed,1,0,93,90,93,90,0,0,2.233,2.233,0.0,0.065,0.0,0.065,2.298,0,test_failure,1,0,0,1,1,0.065
+MBPP/3,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,A_oneshot,1,passed,,1,0,64,105,64,105,0,0,2.607,2.607,0.0,0.065,0.0,0.065,2.672,0,passed,1,0,0,1,1,0.065
+MBPP/735,Hard,Qwen/Qwen2.5-Coder-7B-Instruct,A_oneshot,0,runtime_error,NameError: name 'log2' is not defined,1,0,73,93,73,93,0,0,2.299,2.299,0.0,0.065,0.0,0.065,2.364,0,runtime_error,0,0,0,1,1,0.065

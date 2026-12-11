@@ -1,0 +1,7 @@
+task_id,difficulty,model,strategy,solved,status,error,llm_calls,repair_calls,input_tokens,output_tokens,initial_input_tokens,initial_output_tokens,repair_input_tokens,repair_output_tokens,gen_time_s,initial_gen_time_s,repair_gen_time_s,eval_exec_time_s,feedback_exec_time_s,exec_time_s,total_time_s,ambiguous_extractions,first_code_status,visible_passed,tested_final,test_runs,code_versions,distinct_code_versions,diagnostic_exec_time_s
+MBPP/588,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,76,52,76,52,0,0,6.642,6.642,0.0,0.065,0.0,0.065,6.707,0,passed,1,0,0,1,1,0.065
+MBPP/777,Easy,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 1 of 113 failed,1,0,85,143,85,143,0,0,15.594,15.594,0.0,0.065,0.0,0.065,15.659,0,test_failure,0,0,0,1,1,0.065
+MBPP/277,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,149,124,149,124,0,0,13.559,13.559,0.0,0.116,0.0,0.116,13.675,0,passed,1,0,0,1,1,0.065
+MBPP/409,Medium,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,94,101,94,101,0,0,11.023,11.023,0.0,0.065,0.0,0.065,11.088,0,passed,1,0,0,1,1,0.065
+MBPP/3,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,1,passed,,1,0,64,84,64,84,0,0,9.292,9.292,0.0,0.065,0.0,0.065,9.357,0,passed,1,0,0,1,1,0.065
+MBPP/735,Hard,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,A_oneshot,0,test_failure,AssertionError: hidden test 20 of 112 failed,1,0,73,89,73,89,0,0,9.861,9.861,0.0,0.065,0.0,0.065,9.926,0,test_failure,1,0,0,1,1,0.065
