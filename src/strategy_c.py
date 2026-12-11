@@ -253,7 +253,7 @@ def run_task(task, backend, model_label, timeout, max_steps, max_versions=6, sta
             break
         messages.append({"role": "user", "content": "OBSERVATION: " + obs})
 
-    # final evaluation on all 3 tests (same procedure as A and B)
+    # final evaluation on all hidden tests (same procedure as A and B)
     if code.strip():
         status, err, t_eval = base.run_code(base.add_tests_to_code(task, code), timeout)
         fd = sb.run_tester(task, code, timeout)  # diagnostic, timed separately
@@ -497,7 +497,7 @@ def main():
                               "max_steps reached; repeated_code (same code saved 3 times in a row)",
                 "one_action_per_reply": "generation stops when a second action starts; the rest is cut off",
                 "code_extraction": base.EXTRACTION_RULE,
-                "dev_tests": "test 1 (shown in prompt), same as B", "final_tests": "all 3 tests",
+                "dev_tests": "visible test (test_list[0], shown in prompt), same as B", "final_tests": "all hidden tests (MBPP: the 3 tests; MBPP+: all base + plus inputs)",
                 "data": a.data_file,
                 "system_prompt": agent_system_prompt(a.max_steps, max_versions=a.max_code_versions),
                 "first_call_system_prompt_c2": base.SYSTEM_PROMPT if a.start == "a" else None,

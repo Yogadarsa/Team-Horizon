@@ -147,7 +147,7 @@ def run_task(task, backend, model_label, timeout, max_repairs):
             stop = "repeated_code"  # same code + same error -> next prompt and answer would be identical
             break
 
-    # final evaluation on all 3 tests (same procedure as Strategy A)
+    # final evaluation on all hidden tests (same procedure as Strategy A)
     if code.strip():
         status, err, t_eval = base.run_code(base.add_tests_to_code(task, code), timeout)
     else:
@@ -354,8 +354,8 @@ def main():
                 "mem_limit_mb": a.mem_mb, "quant": a.quant or "none", "remote_code": not a.no_remote_code,
                 "max_repairs": a.max_repairs, "max_llm_calls": 1 + a.max_repairs,
                 "stop_rules": "dev_test_passed, max_repairs_reached, repeated_code (same code + same error as before)",
-                "feedback": "compiler + dev test (test 1, shown in prompt)",
-                "final_tests": "all 3 tests", "data": a.data_file,
+                "feedback": "compiler + visible test (test_list[0], shown in prompt)",
+                "final_tests": "all hidden tests (MBPP: the 3 tests; MBPP+: all base + plus inputs)", "data": a.data_file,
                 "code_extraction": base.EXTRACTION_RULE,
                 "environment": base.env_info(backend)}
 
