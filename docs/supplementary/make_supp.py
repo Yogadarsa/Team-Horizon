@@ -76,20 +76,27 @@ A("# S5. Tasks\n")
 flags = {int(r["task_id"]): r for r in csv.DictReader(open(R / "Dataset" / "mbppplus_main_90_posthoc_flags.csv"))}
 rows = [json.loads(l) for l in open(R / "Dataset" / "mbppplus_main_90.jsonl")]
 A("## S5.1 The 90 main tasks\n")
-A("| Task | Tier | AST nodes | Hidden inputs | Flagged after the run |\n|---|---|---|---|---|")
-for r in rows:
-    fl = flags.get(r["task_id"], {}).get("criterion", "")
-    A(f"| MBPP/{r['task_id']} | {r['difficulty']} | {r['ast_nodes']} | {r['n_hidden_inputs']} | {fl} |")
-A("")
+nh = [r["n_hidden_inputs"] for r in rows]
+A(f"MBPP+ task IDs per tier, with the AST-node count of the reference solution in brackets; * marks the 11 tasks "
+  f"flagged after the run (S5.3). Each task has {min(nh)}–{max(nh)} hidden test inputs. MBPP+ keeps the original MBPP "
+  "inputs, so in 89 of the 90 tasks the input of the visible test is also one of the hidden inputs, and 18 tasks repeat "
+  "an input; without these, 35–129 distinct new inputs remain per task (`results/analysis/hidden_inputs_mbppplus_main_90.csv`, "
+  "made by `src/check_hidden_inputs.py`). The full list with all fields is "
+  "`Dataset/mbppplus_main_90.jsonl`.\n")
+for tier in ["Easy", "Medium", "Hard"]:
+    ts = sorted((r for r in rows if r["difficulty"] == tier), key=lambda r: r["task_id"])
+    A(f"**{tier}** ({len(ts)} tasks): " + ", ".join(f"{r['task_id']}{'*' if r['task_id'] in flags else ''} ({r['ast_nodes']})" for r in ts) + "\n")
 A("## S5.2 Tasks replaced before the run (manual review)\n")
-A("| Task | Tier | Criterion | Evidence |\n|---|---|---|---|")
+A("Criteria: A reference solution contradicts the description; B tests depend on a choice the description leaves open; "
+  "C hidden inputs lie outside the described task; D inexact expected values. Each task was replaced by the next task "
+  "of the same tier in the seeded order.\n")
 for r in csv.DictReader(open(R / "Dataset" / "mbppplus_review.csv")):
-    A(f"| MBPP/{r['task_id']} | {r['tier']} | {r['criterion']} | {r['evidence'].replace('|', '/')} |")
+    A(f"- **MBPP/{r['task_id']}** ({r['tier']}; {r['criterion']}): {r['evidence']}")
 A("")
 A("## S5.3 Tasks flagged after the run\n")
-A("| Task | Criterion | Evidence |\n|---|---|---|")
+A("These tasks were kept and are reported with and without them (S7).\n")
 for k, r in sorted(flags.items()):
-    A(f"| MBPP/{k} | {r['criterion']} | {r['evidence'].replace('|', '/')} |")
+    A(f"- **MBPP/{k}** (criterion {r['criterion']}): {r['evidence']}")
 A("")
 
 # S6 examples
@@ -122,18 +129,61 @@ for f in glob.glob(str(R / "results" / "agent_c2_*deepseek*mbppplus_main_90_code
 
 # S7 tables
 A("# S7. Additional result tables\n")
-main = (R / "results" / "analysis" / "main_mbppplus_main_90.md").read_text()
-main = main.split("\n", 2)[2].replace("<br>", " ")
-main = re.sub(r"^## ", "## S7.", main, flags=re.M).replace("## S7.1. ", "## S7.1 ").replace("### ", "#### ")
-main = re.sub(r"## S7\.(\d)\. ", r"## S7.\1 ", main)
-A(main)
+A("Tables that are not in the paper. The complete analysis, including per-tier results without the flagged tasks and "
+  "all Wilcoxon tests, is `results/analysis/main_mbppplus_main_90.md`.\n")
+main = (R / "results" / "analysis" / "main_mbppplus_main_90.md").read_text().replace("<br>", " ")
+sub = {}
+for blk in re.split(r"\n(?=### )", main):
+    if blk.startswith("### "):
+        title = blk.split("\n", 1)[0][4:].strip()
+        sub[title] = re.split(r"\n(?=## )", blk.split("\n", 1)[1])[0].strip()
+def table_only(t, keep_intro=True):
+    out = re.split(r"\n\nPaired Wilcoxon", t)[0]
+    return out
+A("## S7.1 Solve rates with 95% Wilson intervals\n")
+A("**All 90 tasks**\n"); A(sub["Solve rate (all tasks, 90 tasks)"] + "\n")
+A("**Without the 11 flagged tasks (79 tasks)**\n"); A(sub["Solve rate (without flagged tasks, 79 tasks)"] + "\n")
+A("**By difficulty (all 90 tasks)**\n"); A(sub["Solve rate by difficulty (all tasks)"] + "\n")
+A("## S7.2 Paired comparisons (Cochran's Q, exact McNemar with Holm correction)\n")
+A("**All 90 tasks.** " + sub["Paired comparisons (all tasks)"] + "\n")
+A("**Without the 11 flagged tasks.** " + sub["Paired comparisons (without flagged tasks)"] + "\n")
+A("## S7.3 Cost per task (means over 90 tasks)\n")
+A(table_only(sub["Cost per task (all tasks, means)"]) + "\n")
+A("All differences in LLM calls and input tokens between the agent (C1, C2) and A or B are significant (paired Wilcoxon, "
+  "Holm-corrected p < 0.001); the median paired differences are 2–3 calls and 1,234–1,533 input tokens per task.\n")
+A("## S7.4 Behaviour\n"); A(sub["Behaviour"] + "\n")
+runs_all = list(csv.DictReader(open(R / "results" / "analysis" / "all_runs_mbppplus_main_90.csv")))
+reg = [r for r in runs_all if r["first_code_status"] == "passed" and r["solved"] != "1"]
+A(f"**Regressions.** The {len(reg)} runs in which a correct first solution ended wrong. None ended with a submit "
+  "action: the controller stopped the run and the last saved version was evaluated.\n")
+A("| Task | Model | Strategy | Stop reason | Final status |\n|---|---|---|---|---|")
+for r in reg:
+    A(f"| {r['task_id']} | {r['model'].split('/')[1]} | {r['strategy']} | {r['stop_reason']} | {r['status']} |")
+A("")
+A("**Untested final code.** The column *Untested final* repeats the logged flag `tested_final`, which counts a test only "
+  "if it came after the last `write_code` action; saving identical code again resets it. *Final code never tested* "
+  "checks whether the exact final code was run on the visible test at any step (`src/analyze_main.py`, "
+  "`final_code_ever_tested`). The paper reports the second measure.\n")
 fa = (R / "results" / "analysis" / "failure_analysis_mbppplus_main_90.md").read_text().split("\n", 2)[2]
-A("## S7.5 Manual failure analysis\n"); A(fa.replace("## Per task", "#### Per task"))
+fa = fa.split("## Per task")[0].strip()
+A("## S7.5 Manual failure analysis\n"); A(fa + "\n")
+A("A short explanation for every failed task is in `results/analysis/failure_analysis_mbppplus_main_90.md`, and the "
+  "note for each of the 317 failed runs in `results/analysis/manual_notes_mbppplus_main_90.csv`.\n")
 
 # S8 sandbox
 A("# S8. Sandbox validation (SEC-01 to SEC-15)\n")
-sb = (R / "results" / "analysis" / "sandbox_tests.md").read_text().split("\n", 1)[1].replace("# ", "#### ")
-A(sb)
+A("Fifteen tests with harmless dummy files and deliberately low limits (2 s, 256 MB, 1 MB per file and output stream) "
+  "were run on the university server. The sandbox runs generated code in a new process with network and PID "
+  "namespaces and a Python audit hook that allows reading only Python's own folders and the run's temporary folder, "
+  "and writing only there; project files (dataset, results, hidden tests) are never readable. All 15 tests passed. "
+  "Remaining limitation: the server does not allow mount namespaces, so file isolation relies on the audit hook "
+  "rather than the kernel. The full output of every check is in `results/analysis/sandbox_tests.md`.\n")
+A("| ID | Test | Expected | Result |\n|---|---|---|---|")
+for l in (R / "results" / "analysis" / "sandbox_tests.md").read_text().splitlines():
+    if l.startswith("| SEC-"):
+        c = [x.strip() for x in l.strip("|").split("|")]
+        A(f"| {c[0]} | {c[1]} | {c[2]} | {c[4]} |")
+A("")
 
 # S9 reproduction
 A("# S9. Reproduction\n")

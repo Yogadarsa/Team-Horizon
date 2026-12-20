@@ -1,14 +1,12 @@
 #!/bin/bash
-# Main experiment (docs/PROTOCOL.md): A, B, C1, C2 x Qwen, DeepSeek, Seed-Coder on the MBPP+ tasks.
-# Same settings, prompts and limits as the pilot (src/run_all.sh); only the task file changes.
+# Main experiment (docs/PROTOCOL.md): A, B, C1 and C2 for Qwen, DeepSeek and Seed-Coder on the MBPP+ tasks.
 #
 #   cd ~/Team-Horizon
-#   PHASE=dev  GPU=1 GPU_D=0 GPU_S=1 nohup bash src/run_main.sh > run_dev.log 2>&1 &    # 6 dev tasks: integration check
-#   PHASE=main GPU=1 GPU_D=0 GPU_S=1 nohup bash src/run_main.sh > run_main.log 2>&1 &   # 90 tasks: 1080 runs
-#   MODELS=seed PHASE=main ... (one model per GPU account is fine; RESUME=--resume continues a stopped run)
+#   PHASE=dev  GPU=1 GPU_D=0 GPU_S=1 nohup bash src/run_main.sh > run_dev.log 2>&1 &    # 6 dev tasks
+#   PHASE=main GPU=1 GPU_D=0 GPU_S=1 nohup bash src/run_main.sh > run_main.log 2>&1 &   # 90 tasks, 1,080 runs
+#   MODELS=seed PHASE=main ...    one model only; RESUME=--resume continues a stopped run
 #
-# The script stops if the task file or the code differs from the frozen version (see FROZEN below),
-# so the main run can only be made with the protocol version of everything.
+# Stops if the task file or the strategy code differs from docs/FROZEN.sha256.
 set -e
 cd ~/Team-Horizon
 PHASE=${PHASE:-dev}
@@ -33,7 +31,7 @@ case $PHASE in
   *)    echo "PHASE must be dev or main"; exit 1 ;;
 esac
 
-# ---- frozen inputs: task files and strategy code must match docs/PROTOCOL.md ----
+# the task file and strategy code must match the frozen version
 FROZEN=docs/FROZEN.sha256
 if [ "$PHASE" = main ]; then
   sha256sum -c $FROZEN || { echo "Files differ from the frozen protocol version: stop."; exit 1; }

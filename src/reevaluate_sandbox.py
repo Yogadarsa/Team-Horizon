@@ -1,9 +1,6 @@
 #!/usr/bin/env python3
-"""
-Runs the final evaluation of all saved solutions again inside the sandbox and compares
-with the CSV results. Then runs every visible-test check of B and C again (the feedback the model saw
-during the run) and compares the feedback text. If everything matches, the old runs are still valid
-with the current sandbox.
+"""Runs all saved solutions and all visible-test checks of B and C again in the current sandbox and
+compares them with the saved results. If everything matches, the old runs are still valid.
 
     python src/reevaluate_sandbox.py
 """

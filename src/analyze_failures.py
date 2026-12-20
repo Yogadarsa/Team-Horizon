@@ -1,27 +1,12 @@
 #!/usr/bin/env python3
-"""
-Failure report for A, B, C1 and C2 (no model needed).
+"""Failure report for A, B, C1 and C2 on one data file (no model needed).
 
-Reads the runs of one data file (A = oneshot_*, B = feedback_r*, C1 = agent_c1_*, C2 = agent_c2_*; the C runs
-are optional, and older C runs without the version limit, agent_s*, are shown as "C") and writes to
-results/analysis/:
-    failure_report_<data>.md   comparison tables + every failed task with its history
-    failures_<data>.csv        one row per failed task (B and C)
+Writes results/analysis/failure_report_<data>.md (tables, and every failed task with its history) and
+failures_<data>.csv. Our notes on each failure (manual_notes_<data>.csv) are added to both.
+Tasks still wrong at the end are labelled passes_visible_fails_hidden, never_tested (C only),
+feedback_ignored or changed_but_still_wrong.
 
-Our notes on why each task failed go in results/analysis/manual_notes_<data>.csv
-(task_id, model, strategy, cause, note). They are added to the report and the CSV.
-
-Categories for tasks still wrong at the end:
-    passes_visible_fails_hidden  passes test 1 but fails the hidden tests
-    never_tested                 C only: the agent never ran its code (no run_tests / check_syntax)
-
-Statistics: solve rate with a 95% Wilson interval; for every pair of strategies the exact McNemar test and
-the difference in solve rate (effect size) with a 95% Newcombe interval for paired data. The tables are also
-given without the two tasks whose tests don't match their description (FLAWED).
-    feedback_ignored             the model kept returning the same program after the feedback
-    changed_but_still_wrong      the code changed but never passed test 1
-
-    python src/analyze_failures.py                        # mbpp_final_30
+    python src/analyze_failures.py                          # mbpp_final_30
     python src/analyze_failures.py --data mbpp_initial_10
 """
 import argparse
@@ -152,7 +137,7 @@ def mcnemar(x, y):
     return b, c, round(p, 3)
 
 
-# ---- find runs per model: A, B (feedback_r* preferred), C1/C2 (agent_c1_*, agent_c2_*), older C (agent_s*)
+# find the runs of each model
 runs = {}
 for f in sorted(glob.glob(str(R / f"oneshot_*_mbpp_{D}.csv"))):
     label = Path(f).stem[len("oneshot_"):-len(f"_mbpp_{D}")]
@@ -188,7 +173,7 @@ tids = sorted(next(iter(data.values()))["A"][0],
               key=lambda t: (ORDER.get(next(iter(data.values()))["A"][0][t]["difficulty"], 9), int(t.split("/")[-1])))
 solved = {(m, s): {t: data[m][s][0][t]["solved"] == "1" for t in tids} for m in data for s in strategies}
 
-# ---- 1. overview
+# 1. overview
 md += ["", "## 1. Overview", "",
        "| Model | Strategy | Solved | 95% CI | First code wrong | Repaired | Still wrong | Broken by later steps | "
        "Avg LLM calls | Avg input tokens | Avg output tokens | Avg gen. time (s) | Ambiguous extractions |",
@@ -223,7 +208,7 @@ for m in data:
 if "C" in strategies or "C1" in strategies:
     md += ["", "C/C1 uses its own system prompt (the agent rules), so its first code can differ from A's."]
 
-# ---- 1b. one row per model: the behaviour behind the numbers
+# 1b. one row per model: the behaviour behind the numbers
 if all(x in strategies for x in ("A", "B", "C1", "C2")):
     md += ["", "## 1b. How each model behaves", "",
            "| Model | First code right (A) | B: repaired / first code wrong | B: same code sent back | "
@@ -250,7 +235,7 @@ if all(x in strategies for x in ("A", "B", "C1", "C2")):
            "prompt, compared with A. Never ran run_tests = tasks where the agent never "
            "ran the visible test (in brackets: how many of them ended wrong)."]
 
-# ---- 2. paired comparison
+# 2. paired comparison
 def paired_table(task_ids, header):
     out = ["", header, "",
            "| Model | Comparison | Solved only by the first | Solved only by the second | Difference (second - first) "
@@ -272,7 +257,7 @@ md += ["", "Only the tasks where the two strategies disagree count for McNemar. 
        "(percentage points) is the effect size; its 95% interval uses Newcombe's method for paired data. "
        "p < 0.05, or an interval that does not include 0, would mean the difference is unlikely to be chance."]
 
-# ---- 2b. without the flawed tasks
+# 2b. without the flawed tasks
 kept = [t for t in tids if t not in FLAWED]
 md += ["", f"## 2b. Without the two flawed tasks ({', '.join(sorted(FLAWED))})", "",
        "Their tests don't match the task description, so no model can solve them by following the text "
@@ -285,7 +270,7 @@ for m in data:
         md += [f"| {m} | {s} | {pct(k, len(kept))} | {100 * lo:.0f}-{100 * hi:.0f}% |"]
 md += paired_table(kept, "Paired comparison without the flawed tasks:")
 
-# ---- 3. by difficulty
+# 3. by difficulty
 levels = sorted({data[m]["A"][0][t]["difficulty"] for m in data for t in tids}, key=lambda x: ORDER.get(x, 9))
 md += ["", "## 3. Solved by difficulty", "", "| Model | Strategy | " + " | ".join(levels) + " |",
        "|---|---|" + "---|" * len(levels)]
@@ -298,7 +283,7 @@ for m in data:
             cells.append(pct(sum(int(r["solved"]) for r in sub), len(sub)))
         md += [f"| {m} | {s} | " + " | ".join(cells) + " |"]
 
-# ---- 4. B repairs by first error
+# 4. B repairs by first error
 md += ["", "## 4. B: what happened to each kind of first error", "",
        "| Model | first error (on all tests) | tasks | repaired | still wrong |", "|---|---|---|---|---|"]
 for m in data:
@@ -310,7 +295,7 @@ for m in data:
         rep = sum(int(r["solved"]) for r in v)
         md += [f"| {m} | {k} | {len(v)} | {rep} | {len(v) - rep} |"]
 
-# ---- 5. stop reasons
+# 5. stop reasons
 md += ["", "## 5. Why the loop stopped", "", "| Model | Strategy | stop reason | tasks | solved in the end |",
        "|---|---|---|---|---|"]
 for m in data:
@@ -321,7 +306,7 @@ for m in data:
         for k, v in sorted(by.items()):
             md += [f"| {m} | {s} | {k} | {len(v)} | {sum(int(r['solved']) for r in v)} |"]
 
-# ---- 6. C behaviour
+# 6. C behaviour
 if agents:
     md += ["", "## 6. C: how the agent behaved", "",
            "| Model | Strategy | Avg steps | Code versions | write_code | check_syntax | run_tests | read_code | "
@@ -347,7 +332,7 @@ if agents:
            "tasks. A fixed loop like B would always give the same order; a low number means the model chose to "
            "behave almost like a fixed loop."]
 
-# ---- 7. task matrix
+# 7. task matrix
 md += ["", "## 7. Every task (S = solved, x = not solved)", "",
        "| Task | Difficulty | " + " | ".join(f"{m} {s}" for m in data for s in strategies) + " |",
        "|---|---|" + "---|" * (len(data) * len(strategies))]
@@ -357,7 +342,7 @@ for t in tids:
 all_fail = [t for t in tids if not any(solved[(m, s)][t] for m in data for s in strategies)]
 md += ["", f"Not solved by any model or strategy: {', '.join(all_fail) if all_fail else 'none'}"]
 
-# ---- 8/9. failed tasks with history
+# 8/9. failed tasks with history
 fail_rows, cat_count = [], Counter()
 
 
@@ -417,7 +402,7 @@ for sc_ in agents:
                    f"* final error on all tests: `{(r['error'] or '').strip()[:160]}`", ""]
             add_fail(m, sc_, t, cat, r, r["llm_calls"], codes, hist, {})
 
-# ---- manual notes
+# manual notes
 notes_file = OUT / f"manual_notes_{D}.csv"
 notes = {}
 if notes_file.exists():

@@ -340,7 +340,8 @@ From protocol v1.0 every strategy also has these columns, with the same meaning 
 |---|---|
 | `first_code_status` | first code on the hidden tests (A: its only code; B: = `first_status`). Diagnostic |
 | `visible_passed` | the final code passes the visible test (for A this is a diagnostic run) |
-| `tested_final` | the strategy itself ran the visible test on the final code after its last change (A: 0). A run that stops at a compile error does not count as a test |
+| `tested_final` | the strategy itself ran the visible test on the final code after its last change (A: 0). A run that stops at a compile error does not count as a test. For the agent, saving identical code again counts as a change, so this flag can say "untested" for code that was tested earlier |
+| `final_code_ever_tested` | agent only, computed from the log by `src/analyze_main.py` and in `all_runs_mbppplus_main_90.csv`: the exact final code was run on the visible test at some step. The paper reports this measure |
 | `test_runs` | visible-test runs done by the strategy (A: 0; B: attempts that compiled; C: `run_tests` on code that compiled) |
 | `code_versions`, `distinct_code_versions` | code versions produced (A: 1; B: answers with code; C: saved versions) and how many of them are different |
 | `diagnostic_exec_time_s` | time of the diagnostic runs; not part of `exec_time_s` or `total_time_s` |
@@ -459,6 +460,19 @@ Manual failure analysis: we read all 317 failed runs and wrote the reason for ea
 `wrong_signature` 13, `syntax_error_kept` 7, `regression` 6, `too_slow` 3. The table per model and strategy and a
 short explanation per task are in `results/analysis/failure_analysis_mbppplus_main_90.md`. A summary for the team
 is `results/analysis/CONCLUSIONS_mbppplus_main_90.html`.
+
+### Checks after the supervisor's review (December 2026)
+
+- Hidden inputs: MBPP+ keeps the original MBPP inputs, so in 89 of 90 tasks the visible test's input is also one of
+  the 39–131 hidden inputs, and 18 tasks repeat an input. Without these, 35–129 distinct new inputs remain per task
+  (`src/check_hidden_inputs.py`, `results/analysis/hidden_inputs_mbppplus_main_90.csv`).
+- Regressions: all six (DeepSeek C1 742, 797; C2 222, 454, 742, 797) ended when the controller stopped the run
+  (3 at the version limit, 3 at the repetition limit); none ended with `submit`. The last saved version is evaluated.
+- Untested final code: `tested_final` resets on every `write_code`, even for identical code. The exact final code was
+  never tested in 35 / 37 runs for DeepSeek (C1 / C2), 32 / 0 for Seed-Coder and 0 / 0 for Qwen; the logged flag
+  gives 49 / 48, 40 / 22 and 7 / 4.
+- Cost: tokens per solved task = all input and output tokens of the 90 runs (failed runs included) / solved tasks.
+  Relative to A: B 1.3–1.8, C1 11.3–15.7, C2 10.0–14.3; C2 relative to B: 7.2–9.8.
 
 ## 13. Limitations
 

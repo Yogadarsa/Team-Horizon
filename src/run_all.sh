@@ -1,7 +1,6 @@
 #!/bin/bash
-# Runs A and B (1 + 5 repairs) for every model on both datasets, then C1 and C2 (agent, at most 6 code
-# versions and 24 steps) on final_30.
-# At the end it runs the checks and writes the failure reports to results/analysis/.
+# Pilot: A and B for every model on both datasets, then C1 and C2 on final_30; at the end the checks and
+# the failure reports (results/analysis/).
 #
 #   cd ~/Team-Horizon
 #   GPU=1 GPU_D=0 GPU_S=1 nohup bash src/run_all.sh > run_all.log 2>&1 &

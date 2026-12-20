@@ -128,22 +128,22 @@ Cochran's Q over the four strategies, then exact McNemar tests for every pair wi
 
 ### Cost per task (all tasks, means)
 
-LLM calls = generate calls (C2 includes A's call). Code versions = code texts produced; test runs = visible-test executions by the strategy itself. Diagnostic runs are not included in the times.
+LLM calls = generate calls (C2 includes A's call). Code versions = code texts produced; test runs = visible-test executions by the strategy itself. Diagnostic runs are not included in the times. Tokens / solved = all input and output tokens of all runs (failed runs included) divided by the number of solved tasks; x A = the same, relative to A for the same model.
 
-| Model | Strategy | LLM calls | Input tok | Output tok | Tokens / solved | Code versions (distinct) | Test runs | Gen s | Exec s |
-|---|---|---|---|---|---|---|---|---|---|
-| Qwen | A | 1.00 | 93 | 97 | 267 | 1.00 (1.00) | 0.00 | 2.41 | 0.21 |
-| Qwen | B | 1.34 | 164 | 127 | 391 | 1.34 (1.19) | 1.34 | 3.13 | 0.29 |
-| Qwen | C1 | 5.07 | 2846 | 272 | 4126 | 1.43 (1.22) | 1.34 | 7.01 | 0.19 |
-| Qwen | C2 | 5.29 | 2675 | 250 | 3815 | 1.48 (1.33) | 1.40 | 6.23 | 0.30 |
-| DeepSeek | A | 1.00 | 93 | 96 | 288 | 1.00 (1.00) | 0.00 | 10.51 | 0.09 |
-| DeepSeek | B | 1.46 | 192 | 157 | 524 | 1.46 (1.06) | 1.40 | 17.31 | 0.18 |
-| DeepSeek | C1 | 4.20 | 2202 | 314 | 4529 | 2.30 (1.21) | 0.89 | 34.78 | 0.13 |
-| DeepSeek | C2 | 4.44 | 2142 | 339 | 3785 | 2.69 (1.56) | 0.83 | 37.43 | 0.14 |
-| Seed-Coder | A | 1.00 | 95 | 104 | 275 | 1.00 (1.00) | 0.00 | 2.74 | 0.09 |
-| Seed-Coder | B | 1.19 | 133 | 128 | 356 | 1.19 (1.04) | 1.19 | 3.34 | 0.16 |
-| Seed-Coder | C1 | 3.80 | 2042 | 297 | 3096 | 1.42 (1.16) | 0.82 | 8.01 | 0.14 |
-| Seed-Coder | C2 | 4.39 | 1852 | 232 | 2758 | 1.67 (1.20) | 1.29 | 6.19 | 0.17 |
+| Model | Strategy | LLM calls | Input tok | Output tok | Tokens / solved | x A | Code versions (distinct) | Test runs | Gen s | Exec s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen | A | 1.00 | 93 | 97 | 267 | 1.0 | 1.00 (1.00) | 0.00 | 2.41 | 0.21 |
+| Qwen | B | 1.34 | 164 | 127 | 391 | 1.5 | 1.34 (1.19) | 1.34 | 3.13 | 0.29 |
+| Qwen | C1 | 5.07 | 2846 | 272 | 4126 | 15.5 | 1.43 (1.22) | 1.34 | 7.01 | 0.19 |
+| Qwen | C2 | 5.29 | 2675 | 250 | 3815 | 14.3 | 1.48 (1.33) | 1.40 | 6.23 | 0.30 |
+| DeepSeek | A | 1.00 | 93 | 96 | 288 | 1.0 | 1.00 (1.00) | 0.00 | 10.51 | 0.09 |
+| DeepSeek | B | 1.46 | 192 | 157 | 524 | 1.8 | 1.46 (1.06) | 1.40 | 17.31 | 0.18 |
+| DeepSeek | C1 | 4.20 | 2202 | 314 | 4529 | 15.7 | 2.30 (1.21) | 0.89 | 34.78 | 0.13 |
+| DeepSeek | C2 | 4.44 | 2142 | 339 | 3785 | 13.1 | 2.69 (1.56) | 0.83 | 37.43 | 0.14 |
+| Seed-Coder | A | 1.00 | 95 | 104 | 275 | 1.0 | 1.00 (1.00) | 0.00 | 2.74 | 0.09 |
+| Seed-Coder | B | 1.19 | 133 | 128 | 356 | 1.3 | 1.19 (1.04) | 1.19 | 3.34 | 0.16 |
+| Seed-Coder | C1 | 3.80 | 2042 | 297 | 3096 | 11.3 | 1.42 (1.16) | 0.82 | 8.01 | 0.14 |
+| Seed-Coder | C2 | 4.39 | 1852 | 232 | 2758 | 10.0 | 1.67 (1.20) | 1.29 | 6.19 | 0.17 |
 
 Paired Wilcoxon signed-rank tests on per-task cost (Holm over the 6 pairs per model and metric); median difference = second minus first.
 
@@ -190,20 +190,22 @@ Paired Wilcoxon signed-rank tests on per-task cost (Holm over the 6 pairs per mo
 
 ### Behaviour
 
-First correct = first code passes all hidden tests. Repaired = first code wrong, final correct. Regressed = first code correct, final wrong. Untested final = the strategy did not run the visible test on the final code after its last change (A never tests). Visible-only = final code passes the visible test but fails the hidden tests.
+First correct = first code passes all hidden tests. Repaired = first code wrong, final correct. Regressed = first code correct, final wrong. Untested final = no visible test after the last write_code action (as logged; saving the same code again counts as a change). Final code never tested = the exact final code was never run on the visible test at any step (agent only). A never tests. Visible-only = final code passes the visible test but fails the hidden tests.
 
-| Model | Strategy | First correct | Repaired / first wrong | Regressed / first correct | Untested final | Visible-only |
-|---|---|---|---|---|---|---|
-| Qwen | A | 64/90 (71%) | 0 / 26 | 0 / 64 | all (by design) | 12 |
-| Qwen | B | 64/90 (71%) | 3 / 26 | 0 / 64 | 0 | 16 |
-| Qwen | C1 | 66/90 (73%) | 2 / 24 | 0 / 66 | 7 | 13 |
-| Qwen | C2 | 64/90 (71%) | 5 / 26 | 0 / 64 | 4 | 14 |
-| DeepSeek | A | 59/90 (66%) | 0 / 31 | 0 / 59 | all (by design) | 11 |
-| DeepSeek | B | 59/90 (66%) | 1 / 31 | 0 / 59 | 2 | 11 |
-| DeepSeek | C1 | 52/90 (58%) | 0 / 38 | 2 / 52 | 49 | 12 |
-| DeepSeek | C2 | 59/90 (66%) | 4 / 31 | 4 / 59 | 48 | 13 |
-| Seed-Coder | A | 65/90 (72%) | 0 / 25 | 0 / 65 | all (by design) | 13 |
-| Seed-Coder | B | 65/90 (72%) | 1 / 25 | 0 / 65 | 0 | 13 |
-| Seed-Coder | C1 | 66/90 (73%) | 2 / 24 | 0 / 66 | 40 | 11 |
-| Seed-Coder | C2 | 65/90 (72%) | 3 / 25 | 0 / 65 | 22 | 13 |
+| Model | Strategy | First correct | Repaired / first wrong | Regressed / first correct | Untested final | Final code never tested | Visible-only |
+|---|---|---|---|---|---|---|---|
+| Qwen | A | 64/90 (71%) | 0 / 26 | 0 / 64 | all (by design) | - | 12 |
+| Qwen | B | 64/90 (71%) | 3 / 26 | 0 / 64 | 0 | - | 16 |
+| Qwen | C1 | 66/90 (73%) | 2 / 24 | 0 / 66 | 7 | 0 | 13 |
+| Qwen | C2 | 64/90 (71%) | 5 / 26 | 0 / 64 | 4 | 0 | 14 |
+| DeepSeek | A | 59/90 (66%) | 0 / 31 | 0 / 59 | all (by design) | - | 11 |
+| DeepSeek | B | 59/90 (66%) | 1 / 31 | 0 / 59 | 2 | - | 11 |
+| DeepSeek | C1 | 52/90 (58%) | 0 / 38 | 2 / 52 | 49 | 35 | 12 |
+| DeepSeek | C2 | 59/90 (66%) | 4 / 31 | 4 / 59 | 48 | 37 | 13 |
+| Seed-Coder | A | 65/90 (72%) | 0 / 25 | 0 / 65 | all (by design) | - | 13 |
+| Seed-Coder | B | 65/90 (72%) | 1 / 25 | 0 / 65 | 0 | - | 13 |
+| Seed-Coder | C1 | 66/90 (73%) | 2 / 24 | 0 / 66 | 40 | 32 | 11 |
+| Seed-Coder | C2 | 65/90 (72%) | 3 / 25 | 0 / 65 | 22 | 0 | 13 |
+
+How the regressed runs ended (stop reason): max_versions_reached 3, repeated_code 3.
 
