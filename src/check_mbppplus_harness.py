@@ -1,14 +1,9 @@
-"""Integration check of the MBPP+ hidden-test program (offline, no LLM needed).
+"""Checks our MBPP+ hidden-test program against EvalPlus's own checker (no LLM needed).
 
-Takes every distinct code the three models wrote in the pilot (A, B attempts, C versions; final_30),
-builds the MBPP+ hidden-test program for those pilot tasks with the same template as
-select_mbppplus.py, and grades each code twice:
-  1. our way: the program runs in our sandbox (baseline_oneshot.run_code), as in the experiment;
-  2. EvalPlus's own checker (evalplus.eval.untrusted_check) on the same inputs and expected outputs.
-The two verdicts must agree. It also reports how many pilot codes pass the 3 original MBPP tests but
-fail MBPP+ (the stricter hidden tests).
+Every distinct code from the pilot is graded twice: in our sandbox and with evalplus.eval.untrusted_check. The two
+verdicts must agree. It also counts codes that pass the 3 original MBPP tests but fail MBPP+.
 
-    python src/check_mbppplus_harness.py       # writes results/analysis/mbppplus_harness_check.{md,csv}
+    python src/check_mbppplus_harness.py   # writes results/analysis/mbppplus_harness_check.{md,csv}
 """
 import csv
 import glob

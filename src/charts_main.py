@@ -23,7 +23,8 @@ for m in MODELS:
         f = [x for x in glob.glob(f"{RES}/{PRE[s]}*mbppplus_main_90.csv") if KEY[m] in x][0]
         rows = list(csv.DictReader(open(f)))
         S[m].append(sum(int(r["solved"]) for r in rows))
-        T[m].append(sum(float(r["input_tokens"]) for r in rows) / len(rows))
+        # all tokens (input + output) of all 90 runs, failed runs included, divided by the solved tasks
+        T[m].append(sum(float(r["input_tokens"]) + float(r["output_tokens"]) for r in rows) / S[m][-1])
 N = 90
 fig, ax = plt.subplots(figsize=(6.3, 3.3), dpi=300)
 w = 0.26
@@ -50,18 +51,20 @@ for ax, m in zip(axes, MODELS):
     x, y = T[m], [100 * v / N for v in S[m]]
     ax.plot(x[:2], y[:2], color=COL[m], linewidth=1.2, zorder=2)
     for j in (2, 3): ax.plot([x[1], x[j]], [y[1], y[j]], color=COL[m], linewidth=1.2, linestyle=(0, (3, 2)), zorder=2)
-    ax.scatter(x, y, s=34, color=COL[m], edgecolor="white", linewidth=1.2, zorder=3)
+    for j, mk in enumerate(("o", "s", "^", "D")):
+        ax.scatter(x[j], y[j], s=38 if mk != "D" else 30, marker=mk, color=COL[m], edgecolor="white", linewidth=1.0,
+                   zorder=3 + (j == 3))
     order = sorted(range(2, 4), key=lambda j: y[j])
     offs = {0: (-2, 7), 1: (4, 7), order[0]: (0, -14), order[1]: (0, 7)}
     for j, s in enumerate(STRAT):
         ax.annotate(s, (x[j], y[j]), textcoords="offset points", xytext=offs[j], ha="center", fontsize=8.5)
-    ax.set_xscale("log"); ax.set_xlim(60, 5000)
-    ax.xaxis.set_major_locator(FixedLocator([100, 300, 1000, 3000])); ax.xaxis.set_minor_locator(NullLocator())
-    ax.set_xticklabels(["100", "300", "1k", "3k"])
+    ax.set_xscale("log"); ax.set_xlim(180, 7000)
+    ax.xaxis.set_major_locator(FixedLocator([300, 1000, 3000])); ax.xaxis.set_minor_locator(NullLocator())
+    ax.set_xticklabels(["300", "1k", "3k"])
     ax.set_title(m, fontsize=10, color="#191919"); ax.set_ylim(50, 85)
     ax.grid(color="#eeeeee", linewidth=0.6, zorder=0)
     for s in ("top", "right"): ax.spines[s].set_visible(False)
 axes[0].set_ylabel("Solved tasks (%)")
-axes[1].set_xlabel("Average input tokens per task (log scale)")
+axes[1].set_xlabel("Total tokens per solved task (input + output, log scale)")
 fig.tight_layout(); fig.savefig(f"{OUT}/fig_main_cost.png")
 print(S, {m: [round(t) for t in T[m]] for m in MODELS})

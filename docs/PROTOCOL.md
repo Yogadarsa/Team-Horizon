@@ -97,6 +97,8 @@ that contradict or go beyond their description.
 
 Final set: reference solutions have 10–21 AST nodes (Easy, median 17), 22–32 (Medium, median 28) and 33–258
 (Hard, median 48); each task has 39–131 hidden test inputs (median 108).
+*Note added after the run:* MBPP+ keeps the original MBPP inputs, so in 89 of the 90 tasks one hidden input is the
+input of the visible test; without it and repeated inputs, 35–129 distinct new inputs remain per task.
 
 ## 4. Tests: visible, diagnostic, hidden
 
@@ -185,7 +187,9 @@ time is reported but tokens and calls are the main cost measures.
 * repaired: first code fails the hidden tests, final code passes;
 * regressed: first code passes the hidden tests, final code fails;
 * untested final submission: the strategy did not run the visible test on the final code after its last change
-  (A never tests; B always tests unless the last answer had no code or did not compile);
+  (A never tests; B always tests unless the last answer had no code or did not compile); *note added after the run:*
+  for the agent the paper reports whether the exact final code was tested at any step, because saving identical
+  code again counts as a change in the logged flag;
 * visible-only: final code passes the visible test but fails the hidden tests;
 * agent actions: counts per tool, action sequences, format errors, stop reasons.
 

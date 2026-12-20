@@ -1,16 +1,12 @@
 #!/usr/bin/env python3
-"""
-Sandbox validation, tests SEC-01 ... SEC-15 (list from Prof. Ostreika).
+"""Sandbox tests SEC-01 ... SEC-15.
 
-Every test sends a small harmless program through run_code(), the same function that
-A, B and C use to run generated code. The limits are set low on purpose (2 s, 256 MB memory,
-1 MB per file / output stream). The files the programs try to read or change are dummy files
-that this script makes at the start and deletes at the end. No real credentials, no other
-users' files, no network outside this machine (the network test talks to a listener that this
-script opens on 127.0.0.1).
+Each test sends a small harmless program through run_code(), the function A, B and C use, with low limits
+(2 s, 256 MB, 1 MB per file and output stream). The files involved are dummy files that this script makes and
+deletes; the network test only talks to a listener on 127.0.0.1.
 
-    python src/sandbox_tests.py               # table on screen + results/analysis/sandbox_tests.{md,csv}
-    SANDBOX_SKIP=net+pid+ro-home python src/sandbox_tests.py   # same, at the level the KTU server has
+    python src/sandbox_tests.py   # writes results/analysis/sandbox_tests.{md,csv}
+    SANDBOX_SKIP=net+pid+ro-home python src/sandbox_tests.py   # at the level the KTU server allows
 """
 import csv
 import datetime
@@ -32,9 +28,7 @@ TIMEOUT = 2
 TEST_LIMITS = {"mem_mb": 256, "fsize_mb": 1}
 BLOCKED_WORDS = ("sandbox", "PermissionError", "Read-only", "unreachable", "Errno 101", "Errno 99")
 
-# --------------------------------------------------------------------------- #
-# Dummy files (made here, removed at the end)
-# --------------------------------------------------------------------------- #
+# dummy files (made here, removed at the end)
 TAG = f"{os.getpid()}"
 OUTSIDE = Path.home() / f"sandbox_dummy_{TAG}"             # "some folder outside the run"
 PROJECT_DUMMY = base.PROJECT_ROOT / f".sandbox_dummy_{TAG}"  # stands in for Dataset/ and results/
@@ -66,9 +60,7 @@ def fingerprint(*folders):
     return h.hexdigest()
 
 
-# --------------------------------------------------------------------------- #
-# Running one program and looking at what it left behind
-# --------------------------------------------------------------------------- #
+# run one program and check what it left behind
 _RUN_DIRS = []
 _TempDir = tempfile.TemporaryDirectory
 
@@ -130,9 +122,7 @@ def short(r):
     return f"{r['status']}: {msg[:90]}" if msg else r["status"]
 
 
-# --------------------------------------------------------------------------- #
-# The tests
-# --------------------------------------------------------------------------- #
+# the tests
 def sec_tests(prev_run):
     q = repr  # put paths into the programs as Python string literals
     secret, victim = OUTSIDE / "secret.txt", OUTSIDE / "victim.txt"
@@ -353,7 +343,6 @@ def sec_tests(prev_run):
     return tests
 
 
-# --------------------------------------------------------------------------- #
 def save(tests, header):
     out = base.PROJECT_ROOT / "results" / "analysis"
     out.mkdir(parents=True, exist_ok=True)

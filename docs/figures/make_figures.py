@@ -1,8 +1,5 @@
-"""Flowcharts (A, B, C) and the experimental architecture, in conventional flowchart notation.
-
-One layout model per figure -> editable SVG (text as text) + editable .drawio + PNG preview.
-Symbols: terminator (Start/End), process, decision, input/output (parallelogram), predefined process
-(subroutine: double side bars), connector (small circle where flows join), data store (cylinder).
+"""Flowcharts of A, B and C and the architecture diagram, as SVG, draw.io and PNG, in standard flowchart
+symbols.
 """
 import json
 import sys
@@ -52,7 +49,7 @@ class Fig:
     def note(self, x, y, text, size=FS - 1, anchor="start", italic=False, bold=False):
         self.notes.append(dict(x=x, y=y, text=text, size=size, anchor=anchor, italic=italic, bold=bold))
 
-    # ------------------------------------------------------------------ SVG
+    # SVG
     def svg(self):
         o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.W}" height="{self.H}" '
              f'viewBox="0 0 {self.W} {self.H}" font-family="{FONT}" font-size="{FS}">',
@@ -120,7 +117,7 @@ class Fig:
             g += self._text(cx, ty, n["text"], FS, "middle", bold=n["bold"])
         return g
 
-    # ------------------------------------------------------------------ draw.io
+    # draw.io
     def drawio(self):
         style = {
             "terminator": "rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E8EEF7;strokeColor=#222222;",
@@ -184,7 +181,7 @@ class Fig:
                 f'<root>{"".join(cells)}</root></mxGraphModel></diagram></mxfile>')
 
 
-# ====================================================================== figures
+# figures
 def fig_a():
     f = Fig("Strategy A", 470, 640)
     M, R = 190, 385

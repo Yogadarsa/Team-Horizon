@@ -1,12 +1,8 @@
 #!/usr/bin/env python3
-"""
-Does the write_code example in C's system message change how the model names its function?
+"""Does the write_code example in C's system message change how the model names its function?
 
-Compares the first C run (example: def add(a, b), before the 6-version limit was added, now in
-results/archive_c_before_version_limit/) with the run that uses a placeholder example (no real function,
---example placeholder, saved in results/ablation_example/). For each model:
-solved tasks, first code correct, how often the saved code does not define the function from the
-test (wrong function name), format errors, and the tasks that changed.
+Compares the first C run (example def add(a, b), results/archive_c_before_version_limit/) with a run that uses
+a placeholder example (results/ablation_example/): solved tasks, wrong function names and format errors.
 
     python src/check_example_effect.py
 """

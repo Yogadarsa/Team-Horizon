@@ -1,10 +1,6 @@
 #!/usr/bin/env python3
-"""
-Quick check of a model before we download it (no GPU, only small files are downloaded).
-
-Shows: size on disk, whether access must be requested (gated), whether it needs remote code,
-and whether its chat template takes a system message. A and B send a system message, so a model
-whose template drops or refuses it would not run under the same conditions.
+"""Quick check of a model before downloading it: size, gated access, remote code, and whether its chat
+template accepts a system message (A and B need one).
 
     HF_HUB_CACHE=/tmp/hf_cache python src/check_model.py ByteDance-Seed/Seed-Coder-8B-Instruct
 """

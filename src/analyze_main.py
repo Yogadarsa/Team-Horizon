@@ -1,25 +1,16 @@
-"""Analysis of the main experiment, as fixed in docs/PROTOCOL.md (section 9). Written before the run.
+"""Analysis of the main experiment, as fixed in docs/PROTOCOL.md (section 9) before the run.
 
-For every model and strategy (A, B, C1, C2) on the same tasks:
-  1. Effectiveness: solve rate with 95% Wilson interval, overall and per difficulty tier.
-  2. Statistics per model: Cochran's Q over the four strategies; pairwise exact McNemar tests with
-     Holm correction; effect size = paired difference in solve rate with 95% Newcombe interval, plus
-     the discordant counts (only first solved / only second solved).
-  3. Cost: LLM calls, input/output tokens, tokens per solved task, code versions, test runs,
-     generation and execution time; paired Wilcoxon signed-rank tests (Holm) for LLM calls and tokens,
-     with the median paired difference.
-  4. Behaviour: first code correct, repaired, regressed, final code not tested after its last change,
-     visible test passed but hidden tests failed.
-Everything is reported with and without the tasks flagged as problematic after the run
-(--flags, default Dataset/<data>_posthoc_flags.csv, column task_id); tasks are never removed silently.
+For each model: solve rates with Wilson intervals (overall and per tier), Cochran's Q, exact McNemar tests with
+Holm correction and Newcombe intervals, cost (calls, tokens, versions, test runs, time) with Wilcoxon tests, and
+behaviour (repairs, regressions, untested final code, visible-only passes). Everything is reported with and
+without the tasks flagged after the run (--flags).
 
     python src/analyze_main.py --data mbppplus_main_90
-    python src/analyze_main.py --data mbpp_final_30 --flags 407,468     # dry run on the pilot
-Output: results/analysis/main_<data>.md and main_<data>_*.csv
 """
 import argparse
 import csv
 import glob
+import json
 import statistics
 from math import comb
 from pathlib import Path
@@ -32,9 +23,7 @@ MODEL_ORDER = ["Qwen", "DeepSeek", "Seed-Coder"]
 TIERS = ["Easy", "Medium", "Hard"]
 
 
-# --------------------------------------------------------------------------- #
 # statistics
-# --------------------------------------------------------------------------- #
 def wilson(k, n):
     if not n:
         return 0.0, 0.0
@@ -100,9 +89,7 @@ def wilcoxon(x, y):
     return float(st.wilcoxon(x, y, zero_method="wilcox").pvalue), statistics.median(d)
 
 
-# --------------------------------------------------------------------------- #
 # data
-# --------------------------------------------------------------------------- #
 def short_model(label):
     for key in MODEL_ORDER:
         if key in label:
@@ -137,18 +124,42 @@ def first_correct(s, r):
     return v == "passed"
 
 
+def final_code_ever_tested(log):
+    """Agent log: was the final code (same text) run on the visible test at any step?
+
+    tested_final in the CSV only counts a test after the last write_code, so saving the same code again
+    after a test makes it look untested. This checks the code itself."""
+    code, tested = "", set()
+    for step in log["steps"]:
+        obs = (step.get("observation") or "").split("\n")[0]
+        if step.get("action") in ("write_code", "start_code_from_A") and obs.startswith("Code saved"):
+            code = step["code"]
+        elif step.get("action") == "run_tests" and code and (obs.startswith("PASSED") or (
+                obs.startswith("FAILED:") and not any(e in obs for e in ("SyntaxError", "IndentationError", "TabError")))):
+            tested.add(code.strip())
+    final = (log.get("final_code") or "").strip()
+    return int(bool(final) and final in tested)
+
+
 def load(runs):
     data = {}
     for m, files in runs.items():
         data[m] = {}
         for s, f in files.items():
             data[m][s] = {r["task_id"]: r for r in csv.DictReader(open(f, encoding="utf-8"))}
+            log = Path(f[:-4] + "_code.jsonl")
+            if log.exists():
+                for line in open(log, encoding="utf-8"):
+                    rec = json.loads(line)
+                    row = data[m][s].get(rec["task_id"])
+                    if row is not None:
+                        row["stop_reason"] = rec.get("stop_reason") or "single_call"
+                        if s in ("C1", "C2"):
+                            row["final_code_ever_tested"] = final_code_ever_tested(rec)
     return data
 
 
-# --------------------------------------------------------------------------- #
 # report
-# --------------------------------------------------------------------------- #
 def pct(k, n):
     return f"{k}/{n} ({100 * k / n:.0f}%)" if n else "-"
 
@@ -216,10 +227,13 @@ def statistics_section(data, tasks, md, out_rows, label):
 def cost_section(data, tasks, md, out_rows):
     md += ["### Cost per task (all tasks, means)", "",
            "LLM calls = generate calls (C2 includes A's call). Code versions = code texts produced; test runs = "
-           "visible-test executions by the strategy itself. Diagnostic runs are not included in the times.", "",
-           "| Model | Strategy | LLM calls | Input tok | Output tok | Tokens / solved | Code versions (distinct) | "
-           "Test runs | Gen s | Exec s |", "|---|---|---|---|---|---|---|---|---|---|"]
+           "visible-test executions by the strategy itself. Diagnostic runs are not included in the times. "
+           "Tokens / solved = all input and output tokens of all runs (failed runs included) divided by the "
+           "number of solved tasks; x A = the same, relative to A for the same model.", "",
+           "| Model | Strategy | LLM calls | Input tok | Output tok | Tokens / solved | x A | Code versions (distinct) | "
+           "Test runs | Gen s | Exec s |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     for m, d in data.items():
+        base_tps = None
         for s in STRATS:
             rows = [d[s][t] for t in tasks]
             n = len(rows)
@@ -230,13 +244,17 @@ def cost_section(data, tasks, md, out_rows):
             distinct = mean("distinct_code_versions") if rows[0].get("distinct_code_versions") not in (None, "") else float("nan")
             tests = mean("test_runs") if rows[0].get("test_runs") not in (None, "") else float("nan")
             f2 = lambda v: "-" if v != v else f"{v:.2f}"  # nan (field missing in older runs) -> "-"
+            tps = tok / solved if solved else float("nan")
+            base_tps = tps if s == "A" else base_tps
             md.append(f"| {m} | {s} | {mean('llm_calls'):.2f} | {mean('input_tokens'):.0f} | {mean('output_tokens'):.0f} | "
-                      f"{tok / solved:.0f} | {f2(versions)} ({f2(distinct)}) | {f2(tests)} | "
+                      f"{tps:.0f} | {tps / base_tps:.1f} | {f2(versions)} ({f2(distinct)}) | {f2(tests)} | "
                       f"{mean('gen_time_s'):.2f} | {mean('exec_time_s'):.2f} |" if solved else
-                      f"| {m} | {s} | {mean('llm_calls'):.2f} | - | - | - | - | - | - | - |")
+                      f"| {m} | {s} | {mean('llm_calls'):.2f} | - | - | - | - | - | - | - | - |")
             out_rows.append({"model": m, "strategy": s, "llm_calls": round(mean("llm_calls"), 3),
                              "input_tokens": round(mean("input_tokens"), 1), "output_tokens": round(mean("output_tokens"), 1),
-                             "tokens_per_solved": round(tok / solved, 1) if solved else "", "code_versions": round(versions, 3),
+                             "tokens_per_solved": round(tok / solved, 1) if solved else "",
+                             "tokens_per_solved_vs_A": round(tps / base_tps, 2) if solved else "",
+                             "code_versions": round(versions, 3),
                              "distinct_code_versions": round(distinct, 3), "test_runs": round(tests, 3),
                              "gen_time_s": round(mean("gen_time_s"), 3), "exec_time_s": round(mean("exec_time_s"), 3)})
     md += ["", "Paired Wilcoxon signed-rank tests on per-task cost (Holm over the 6 pairs per model and metric); "
@@ -255,11 +273,13 @@ def cost_section(data, tasks, md, out_rows):
 def behaviour_section(data, tasks, md, out_rows):
     md += ["### Behaviour", "",
            "First correct = first code passes all hidden tests. Repaired = first code wrong, final correct. "
-           "Regressed = first code correct, final wrong. Untested final = the strategy did not run the visible "
-           "test on the final code after its last change (A never tests). Visible-only = final code passes the "
-           "visible test but fails the hidden tests.", "",
+           "Regressed = first code correct, final wrong. Untested final = no visible test after the last "
+           "write_code action (as logged; saving the same code again counts as a change). Final code never "
+           "tested = the exact final code was never run on the visible test at any step (agent only). A never "
+           "tests. Visible-only = final code passes the visible test but fails the hidden tests.", "",
            "| Model | Strategy | First correct | Repaired / first wrong | Regressed / first correct | Untested final | "
-           "Visible-only |", "|---|---|---|---|---|---|---|"]
+           "Final code never tested | Visible-only |", "|---|---|---|---|---|---|---|---|"]
+    stops = {}
     for m, d in data.items():
         for s in STRATS:
             rows = [d[s][t] for t in tasks]
@@ -271,12 +291,19 @@ def behaviour_section(data, tasks, md, out_rows):
             untested = ("all (by design)" if s == "A" else
                         str(sum(not int(num(r, "tested_final")) for r in rows)) if rows[0].get("tested_final") not in (None, "") else "-")
             vis_only = sum(int(num(r, "visible_passed")) and not int(r["solved"]) for r in rows) if has_vis else "-"
+            never = (str(sum(1 - r["final_code_ever_tested"] for r in rows))
+                     if s in ("C1", "C2") and "final_code_ever_tested" in rows[0] else "-")
+            for f, v, r in zip(fc, sol, rows):
+                if f and not v:
+                    stops[r.get("stop_reason", "?")] = stops.get(r.get("stop_reason", "?"), 0) + 1
             md.append(f"| {m} | {s} | {pct(sum(fc), len(rows))} | {rep} / {len(rows) - sum(fc)} | "
-                      f"{reg} / {sum(fc)} | {untested} | {vis_only} |")
+                      f"{reg} / {sum(fc)} | {untested} | {never} | {vis_only} |")
             out_rows.append({"model": m, "strategy": s, "first_correct": sum(fc), "repaired": rep,
                              "first_wrong": len(rows) - sum(fc), "regressed": reg, "untested_final": untested,
+                             "final_code_never_tested": never,
                              "visible_only": vis_only})
-    md.append("")
+    md += ["", "How the regressed runs ended (stop reason): "
+           + (", ".join(f"{k} {v}" for k, v in sorted(stops.items())) or "none") + ".", ""]
 
 
 def write_csv(path, rows):

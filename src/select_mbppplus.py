@@ -1,33 +1,17 @@
-"""Build the task files for the main experiment from MBPP+ (EvalPlus), in a fixed, documented way.
+"""Builds the task files of the main experiment from MBPP+ v0.2.0 (EvalPlus). Every decision is written
+to Dataset/mbppplus_selection.csv.
 
-What it does (every step is recorded in Dataset/mbppplus_selection.csv):
-  1. Loads MBPP+ v0.2.0 through the evalplus package and checks the file's SHA-256.
-  2. Excludes the 30 pilot tasks (Dataset/mbpp_final_30.jsonl; the 10 initial tasks are a subset).
-  3. Excludes tasks that EvalPlus grades with a special rule (set comparison, "not None", custom oracle),
-     so that every task uses the same comparison rule.
-  4. Computes the expected outputs by running the canonical solution once on every input (as EvalPlus
-     does), and excludes tasks whose inputs or outputs can't be written back exactly as Python literals,
-     or whose canonical solution is slow (> SLOW_S seconds for all inputs).
-  5. Checks every remaining task inside our sandbox: the canonical solution must pass the visible test
-     and the full hidden test program within the normal limits.
-  6. Difficulty: number of AST nodes of the canonical solution (calibrated on the 28 pilot tasks that are
-     in MBPP+: Spearman 0.85 with our manual labels). Easy / Medium / Hard = lower / middle / upper third
-     of the eligible pool.
-  7. Draws 30 tasks per tier with a fixed seed (main set), then 2 per tier from the rest (dev set for the
-     integration check). Tasks found flawed in the manual review are replaced by the next task of the
-     same tier in the same random order (see --flawed).
+Steps: check the file's SHA-256; drop the pilot tasks; drop tasks that EvalPlus grades with a special rule;
+compute the expected outputs with the reference solution and drop tasks whose values are not exact Python
+literals or that are slow; check the reference solution in our sandbox; split the rest into thirds by AST nodes
+(Easy, Medium, Hard); draw 30 main and 2 dev tasks per tier with a fixed seed. Tasks found flawed in the manual
+review are replaced by the next task of the same tier (--flawed).
 
-Output (Dataset/): mbppplus_main_90.jsonl, mbppplus_dev_6.jsonl, mbppplus_selection.csv,
-mbppplus_selection.json (versions, hash, cut-points, counts).
+test_list[0] is the visible test; hidden_tests holds the final evaluation program (all base + plus inputs).
 
-The task rows keep the team format (task_id, prompt, test_imports, test_list, difficulty), so the
-strategies are unchanged: test_list[0] is the visible test from the MBPP+ prompt (shown to the model and
-used for feedback). The field hidden_tests holds the final evaluation program (all base + plus inputs);
-baseline_oneshot.normalize() uses it instead of test_list when it is present.
-
-    python src/select_mbppplus.py                      # build the files
-    python src/select_mbppplus.py --flawed 123,456     # rebuild after the manual review
-    python src/select_mbppplus.py --check              # rebuild in memory and compare with the files
+    python src/select_mbppplus.py                    # build the files
+    python src/select_mbppplus.py --flawed 123,456   # rebuild after the manual review
+    python src/select_mbppplus.py --check            # rebuild in memory and compare
 """
 import argparse
 import ast

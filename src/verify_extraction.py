@@ -1,15 +1,9 @@
 #!/usr/bin/env python3
-"""
-Checks the code extraction on all saved answers (no model needed).
+"""Applies the code-extraction rule again to every saved answer and checks that the run used the same
+code; for C it also checks every parsed action. Answers with two different versions of the function are listed,
+and each version is run to see whether another choice would change the result.
 
-For every answer it applies the extraction rule again and checks that the run used the
-same code. For C it also checks every agent reply: the action and the saved code must be
-exactly what the rules (first_action, parse_action) give. Answers with two different versions of the function (ambiguous) are listed,
-and every version is run on test 1 and on all tests, so we can see if picking another
-block would have changed anything.
-
-    python src/verify_extraction.py
-    python src/verify_extraction.py --quiet     # only the counts
+    python src/verify_extraction.py [--quiet]
 """
 import argparse
 import glob
